@@ -1,0 +1,12 @@
+{
+  "tensorflow": "2.22.0",
+  "fp32_tflite_bytes": 6180,
+  "int8_tflite_bytes": 3808,
+  "keras_max_abs_diff": 5.960464477539063e-08,
+  "tflite_fp32_max_abs_diff": 1.1175870895385742e-08,
+  "tflite_fp32_argmax_agree": 16,
+  "tflite_int8_max_abs_diff": 0.0039060115814208984,
+  "tflite_int8_argmax_agree": 16,
+  "images": 16,
+  "note": "INT8 calibrated only on the 16 golden images (no real dataset available)"
+}

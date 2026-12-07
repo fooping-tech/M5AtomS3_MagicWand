@@ -1,0 +1,1047 @@
+{
+ "minutes": 20.0,
+ "samples": [
+  {
+   "host_t": 1796662188.158459,
+   "diag": {
+    "uptime_ms": "40820",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "392"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "256",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1656"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662248.221347,
+   "diag": {
+    "uptime_ms": "100890",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "993"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1666"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662308.3392808,
+   "diag": {
+    "uptime_ms": "161001",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "1594"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1658"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662368.440568,
+   "diag": {
+    "uptime_ms": "221101",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "2195"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1664"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662428.522676,
+   "diag": {
+    "uptime_ms": "281262",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "2797"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "602",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1660"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662488.5421371,
+   "diag": {
+    "uptime_ms": "341282",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "3397"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "600",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1673"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662548.54428,
+   "diag": {
+    "uptime_ms": "401282",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "3997"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "600",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1661"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662608.597912,
+   "diag": {
+    "uptime_ms": "461342",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "4598"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1657"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662668.692907,
+   "diag": {
+    "uptime_ms": "521443",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "5199"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1666"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662728.795747,
+   "diag": {
+    "uptime_ms": "581544",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "5800"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1665"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662788.8619,
+   "diag": {
+    "uptime_ms": "641605",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "6400"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "600",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1657"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662848.917113,
+   "diag": {
+    "uptime_ms": "701665",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "7001"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1660"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662908.9897778,
+   "diag": {
+    "uptime_ms": "761736",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "7601"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "600",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1658"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796662968.99679,
+   "diag": {
+    "uptime_ms": "821736",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "8201"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "600",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1660"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796663029.031886,
+   "diag": {
+    "uptime_ms": "881787",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "8802"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1664"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796663089.0894442,
+   "diag": {
+    "uptime_ms": "941847",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "9403"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "400",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99996",
+    "period_max_us": "100004",
+    "sensor_work_max_us": "1656"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796663149.149821,
+   "diag": {
+    "uptime_ms": "1001908",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "10003"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "432",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "600",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1671"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796663209.2690518,
+   "diag": {
+    "uptime_ms": "1061978",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "10604"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "432",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1661"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796663269.327119,
+   "diag": {
+    "uptime_ms": "1122049",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "11205"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "448",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "601",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1658"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  },
+  {
+   "host_t": 1796663329.399086,
+   "diag": {
+    "uptime_ms": "1182130",
+    "imu_errors": "0",
+    "pose_drops": "0",
+    "sensor_overruns": "0",
+    "strokes": "11805"
+   },
+   "stacks": {
+    "sensor": {
+     "size": "2048",
+     "used": "1088",
+     "ret": "0"
+    },
+    "canvas": {
+     "size": "1024",
+     "used": "400",
+     "ret": "0"
+    },
+    "infer": {
+     "size": "2048",
+     "used": "448",
+     "ret": "0"
+    },
+    "display": {
+     "size": "2048",
+     "used": "896",
+     "ret": "0"
+    },
+    "event": {
+     "size": "3072",
+     "used": "800",
+     "ret": "0"
+    },
+    "self(event)": {
+     "unused": "2272"
+    }
+   },
+   "timing": {
+    "periods": "600",
+    "period_min_us": "99997",
+    "period_max_us": "100003",
+    "sensor_work_max_us": "1658"
+   },
+   "heap": {
+    "size": "4096",
+    "free": "4024",
+    "allocated": "60",
+    "max_allocated": "72"
+   }
+  }
+ ],
+ "problems": [],
+ "result": "PASS"
+}

@@ -1,0 +1,18 @@
+{
+  "samples": {
+    "EIGHT": 30,
+    "CIRCLE": 29,
+    "MINUS": 30,
+    "NON": 30
+  },
+  "train_samples": 119,
+  "val_samples": 0,
+  "train_images": 6255,
+  "replay_mismatch": [
+    "real/3000"
+  ],
+  "epochs": 60,
+  "aug": 40,
+  "seed": 0,
+  "export_max_abs_diff": 5.960464477539063e-08
+}

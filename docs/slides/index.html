@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>魔法の杖を ATOMS3 × Zephyr で作る — はじめての解説スライド</title>
+<style>
+:root{
+  --bg:#0f1220; --panel:#171b2e; --ink:#e9ecf5; --sub:#a9b0c7; --dim:#6f7690;
+  --acc:#ffd84d; --acc2:#5ad1ff; --acc3:#7cf29a; --warn:#ff8a65; --line:#2a3050;
+  --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070d;color:var(--ink);font-family:var(--font)}
+#deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;width:1280px;height:720px;background:var(--bg);padding:56px 72px;
+  display:none;flex-direction:column;overflow:hidden;transform-origin:center center}
+.slide.active{display:flex}
+.slide h1{font-size:54px;line-height:1.2;margin:0 0 18px;letter-spacing:.01em}
+.slide h2{font-size:38px;margin:0 0 26px;color:var(--acc);letter-spacing:.02em}
+.slide h2 small{font-size:20px;color:var(--dim);font-weight:400;margin-left:14px}
+.slide p,.slide li{font-size:24px;line-height:1.6;color:var(--ink)}
+.slide ul{margin:0;padding-left:1.2em}
+.slide li{margin:4px 0}
+.sub{color:var(--sub)}
+.dim{color:var(--dim)}
+.acc{color:var(--acc)} .acc2{color:var(--acc2)} .acc3{color:var(--acc3)} .warn{color:var(--warn)}
+.row{display:flex;gap:36px;align-items:flex-start;flex:1;min-height:0}
+.col{flex:1;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.card h3{margin:0 0 8px;font-size:22px;color:var(--acc2)}
+.card p,.card li{font-size:19px;line-height:1.55;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+table{border-collapse:collapse;width:100%;font-size:19px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--acc2);font-weight:600}
+td.num{text-align:right;font-family:var(--mono)}
+code{font-family:var(--mono);font-size:.9em;background:#0b0e19;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+pre{font-family:var(--mono);font-size:17px;line-height:1.5;background:#0b0e19;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:#cfe3ff;white-space:pre}
+.tag{display:inline-block;font-size:15px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--sub);margin-right:6px}
+.big{font-size:64px;font-weight:700;color:var(--acc);line-height:1}
+.kpi{text-align:center}
+.kpi .v{font-size:44px;font-weight:700;color:var(--acc);font-family:var(--mono)}
+.kpi .l{font-size:17px;color:var(--sub);margin-top:6px}
+.slide .note{font-size:17px;line-height:1.5;color:var(--dim);margin:auto 0 0;padding-top:10px;padding-bottom:18px}
+.foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:14px;color:var(--dim)}
+.title-slide{justify-content:center;background:radial-gradient(1200px 600px at 80% 20%,#22305a 0%,var(--bg) 60%)}
+.title-slide h1{font-size:64px}
+.section{justify-content:center;background:linear-gradient(135deg,#141a33,#0f1220)}
+.section .num{font-family:var(--mono);color:var(--acc2);font-size:26px}
+.section h1{font-size:60px}
+svg text{font-family:var(--font)}
+.px{display:inline-block}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.flow .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center;font-size:18px;min-width:120px}
+.flow .box b{display:block;color:var(--acc2);font-size:19px;margin-bottom:2px}
+.flow .arr{color:var(--acc);font-size:26px}
+#progress{position:fixed;left:0;top:0;height:4px;background:var(--acc);transition:width .2s;z-index:10}
+#nav{position:fixed;right:14px;top:10px;z-index:10;display:flex;gap:6px;opacity:.6}
+#nav a,#nav button{font:12px var(--font);color:#889;background:#0b0e19;border:1px solid #223;border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:var(--bg)}
+  #deck{position:static;display:block}
+  .slide{display:flex!important;position:relative;transform:none!important;page-break-after:always;break-after:page}
+  #progress,#hint,#nav{display:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="deck">
+
+<!-- 1 ─────────────────────────────── -->
+<section class="slide title-slide">
+  <div class="tag">はじめての人向け解説</div>
+  <h1>杖を振って、<br><span class="acc">形</span>を当てる。</h1>
+  <p class="sub" style="font-size:28px;margin:0">M5Stack <b>ATOMS3</b> × <b>Zephyr RTOS</b> × 小さな <b>CNN</b> で作る「魔法の杖」</p>
+  <p class="dim" style="font-size:20px;margin-top:40px">元ネタ: Spresense Magic Wand（Sony Spresense + 6軸IMUアドオン）を、ATOMS3 と Zephyr に移植しました</p>
+  <p class="dim" style="font-size:16px;margin-top:8px">→ / スペース / クリックで次へ　← で前へ　F で全画面</p>
+</section>
+
+<!-- 2 ─────────────────────────────── -->
+<section class="slide">
+  <h2>何ができるの？</h2>
+  <div class="flow" style="margin:10px 0 30px">
+    <div class="box"><b>① 振る</b>空中に<br>形を描く</div><div class="arr">→</div>
+    <div class="box"><b>② 測る</b>6軸センサで<br>傾きと回転</div><div class="arr">→</div>
+    <div class="box"><b>③ 描く</b>動きを<br>28×28の絵に</div><div class="arr">→</div>
+    <div class="box"><b>④ 当てる</b>CNN が<br>形を判定</div><div class="arr">→</div>
+    <div class="box"><b>⑤ 出す</b>画面・BLE・<br>（赤外線）</div>
+  </div>
+  <div class="grid4" id="samples"></div>
+  <p class="note">↑ 実機で描いて保存した本物の 28×28 画像。判定できるのはこの 4 種類。</p>
+</section>
+
+<!-- 2b ────────────────────────────── -->
+<section class="slide">
+  <h2>実際に認識しているところ</h2>
+  <div class="grid3" style="gap:22px">
+    <div class="card" style="padding:10px;text-align:center"><img src="../img/demo_circle.jpg" alt="CIRCLE 97%" style="width:100%;height:430px;object-fit:cover;border-radius:10px"><p style="margin-top:8px"><b class="acc">CIRCLE 97%</b>　1.45 ms</p></div>
+    <div class="card" style="padding:10px;text-align:center"><img src="../img/demo_eight.jpg" alt="EIGHT 94%" style="width:100%;height:430px;object-fit:cover;border-radius:10px"><p style="margin-top:8px"><b class="acc">EIGHT 94%</b>　1.58 ms</p></div>
+    <div class="card" style="padding:10px;text-align:center"><img src="../img/demo_minus.jpg" alt="MINUS 100%" style="width:100%;height:430px;object-fit:cover;border-radius:10px"><p style="margin-top:8px"><b class="acc">MINUS 100%</b>　0.89 ms</p></div>
+  </div>
+  <p class="note">左上：28×28 の軌跡（3倍表示）／ 右上：状態と線のマス数 ／ 下：判定・確信度・推論時間（写真は配色修正前）</p>
+</section>
+
+<!-- 3 ─────────────────────────────── -->
+<section class="slide">
+  <h2>元ネタ：Spresense Magic Wand</h2>
+  <div class="row">
+    <div class="col">
+      <ul>
+        <li><b>Sony Spresense</b>（マルチコアの低消費電力マイコンボード）＋ 自作の <b>6軸IMU アドオン基板</b>（Bosch BMI270）</li>
+        <li>杖の動き → 姿勢推定（Madgwick フィルタ）→ <b>28×28 の軌跡画像</b> → 小さな CNN で判定</li>
+        <li>CNN は Sony の <b>Neural Network Console</b> で学習し、<b>DNNRT</b>（NNabla C Runtime）で実行。モデルは SD カードの <code>model.nnb</code></li>
+        <li>応用例：判定結果を<b>赤外線で送信</b>するバージョンも</li>
+      </ul>
+      <p class="sub" style="font-size:19px;margin-top:18px">github.com/fooping-tech/Spresense_6dof_add_on</p>
+    </div>
+    <div class="col" style="flex:.8">
+      <div class="card">
+        <h3>今回やったこと</h3>
+        <ul>
+          <li>アルゴリズムはそのまま、<b>ハードと OS を入れ替え</b></li>
+          <li>Arduino → <b>Zephyr RTOS</b></li>
+          <li>Spresense + BMI270 → <b>ATOMS3 + MPU6886</b></li>
+          <li>実装の中身が元と同じか<b>ビット単位で検証</b></li>
+          <li>実機でデータを集めて <b>4クラスに再学習</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 section ─────────────────────── -->
+<section class="slide section"><div class="num">PART 1</div><h1>道具の紹介<br><span class="sub" style="font-size:36px">ATOMS3 と Zephyr</span></h1></section>
+
+<!-- 5 ─────────────────────────────── -->
+<section class="slide">
+  <h2>ATOMS3 とは<small>M5Stack の 24mm 角マイコン</small></h2>
+  <div class="row">
+    <div class="col" style="flex:.85">
+      <svg viewBox="0 0 360 360" width="380" height="380" aria-label="ATOMS3 の模式図">
+        <rect x="20" y="20" width="320" height="320" rx="38" fill="#2b2f3a" stroke="#4a5166" stroke-width="3"/>
+        <rect x="70" y="60" width="220" height="220" rx="10" fill="#0b0e19" stroke="#5ad1ff" stroke-width="2"/>
+        <text x="180" y="165" text-anchor="middle" fill="#5ad1ff" font-size="22">LCD 128×128</text>
+        <text x="180" y="195" text-anchor="middle" fill="#a9b0c7" font-size="16">（画面全体がボタン）</text>
+        <rect x="150" y="320" width="60" height="22" rx="6" fill="#7a8199"/>
+        <text x="180" y="358" text-anchor="middle" fill="#a9b0c7" font-size="15">USB-C</text>
+      </svg>
+    </div>
+    <div class="col">
+      <table>
+        <tr><th>CPU</th><td>ESP32-S3（Xtensa LX7 ×2, 最大 240 MHz）</td></tr>
+        <tr><th>メモリ</th><td>SRAM 512 KB、Flash 8 MB、<b>PSRAM なし</b></td></tr>
+        <tr><th>センサ</th><td>6軸 IMU <b>MPU6886</b>（加速度＋ジャイロ）</td></tr>
+        <tr><th>表示</th><td>0.85インチ 128×128 カラー LCD</td></tr>
+        <tr><th>入出力</th><td>ボタン（画面）、赤外線送信 LED、USB-C、拡張ピン</td></tr>
+        <tr><th>無線</th><td>Wi-Fi / Bluetooth LE</td></tr>
+        <tr><th>大きさ</th><td>約 24 × 24 mm</td></tr>
+      </table>
+      <p class="sub" style="font-size:19px;margin-top:14px">センサ・画面・ボタン・無線が全部入りで、<b>杖の先に付けるのにちょうどいい</b>。ただし RAM は少なめ → 工夫が必要。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ─────────────────────────────── -->
+<section class="slide">
+  <h2>Zephyr とは<small>組込み向けのオープンソース RTOS</small></h2>
+  <div class="row">
+    <div class="col">
+      <ul>
+        <li><b>RTOS</b> = リアルタイム OS。複数の仕事（スレッド）を<b>決まった時間に確実に</b>動かす</li>
+        <li>Linux Foundation のプロジェクト、Apache-2.0 ライセンス</li>
+        <li><b>同じコードで多くのボード</b>を動かせる（ESP32、nRF、STM32 …）</li>
+        <li>ハードの違いは <b>Devicetree</b>（どこに何が付いているか）と <b>Kconfig</b>（機能の ON/OFF）で吸収</li>
+        <li>センサ・ディスプレイ・Bluetooth などの<b>共通 API</b></li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.9">
+      <div class="card">
+        <h3>Arduino との違い（ざっくり）</h3>
+        <table>
+          <tr><th></th><th>Arduino</th><th>Zephyr</th></tr>
+          <tr><td>書き方</td><td>setup / loop</td><td>スレッド＋同期部品</td></tr>
+          <tr><td>時間</td><td>loop の速さ次第</td><td>タイマーで正確</td></tr>
+          <tr><td>ボード差</td><td>ライブラリ次第</td><td>Devicetree で切替</td></tr>
+          <tr><td>はじめやすさ</td><td class="acc3">◎</td><td>○（慣れが要る）</td></tr>
+          <tr><td>大きな製品</td><td>△</td><td class="acc3">◎</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ─────────────────────────────── -->
+<section class="slide">
+  <h2>Zephyr の「設定ファイル」3兄弟</h2>
+  <div class="grid3">
+    <div class="card"><h3>Devicetree <code>.overlay</code></h3>
+      <p>「I2C の 0x68 番地に MPU6886 がいる」などの<b>配線情報</b></p>
+<pre style="margin-top:10px;font-size:14px">&amp;mpu6886 {
+  compatible = "invensense,mpu6886";
+  accel-fs = &lt;2&gt;;
+  gyro-fs = &lt;2000&gt;;
+  odr-hz = &lt;100&gt;;
+};</pre></div>
+    <div class="card"><h3>Kconfig <code>prj.conf</code></h3>
+      <p>使う機能の <b>ON / OFF と数値</b></p>
+<pre style="margin-top:10px;font-size:14px">CONFIG_SENSOR=y
+CONFIG_DISPLAY=y
+CONFIG_FPU_SHARING=y
+CONFIG_APP_IMU_PERIOD_MS=100
+CONFIG_APP_SHAKE_RESET=y</pre></div>
+    <div class="card"><h3>west <code>west.yml</code></h3>
+      <p>Zephyr 本体と必要なモジュールの<b>バージョン固定</b></p>
+<pre style="margin-top:10px;font-size:14px">zephyr: v4.4.2
+hal_espressif
+mbedtls (BLE 用)
+nnabla-c-runtime (比較用)</pre></div>
+  </div>
+  <p class="sub" style="margin-top:26px">ビルドは <code>west build -b m5stack_atoms3/esp32s3/procpu</code>、書き込みは <code>west flash</code>。<br>ボード名を変えれば、同じアプリを別のマイコンで動かす道が開ける。</p>
+</section>
+
+<!-- 8 section ─────────────────────── -->
+<section class="slide section"><div class="num">PART 2</div><h1>今回の Zephyr 実装</h1></section>
+
+<!-- 9 ─────────────────────────────── -->
+<section class="slide">
+  <h2>全体の流れ</h2>
+  <svg viewBox="0 0 1136 470" width="1136" height="470" aria-label="データの流れ">
+    <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd84d"/></marker></defs>
+    <g font-size="19" fill="#e9ecf5">
+      <rect x="10" y="40" width="190" height="90" rx="12" fill="#171b2e" stroke="#5ad1ff"/><text x="105" y="78" text-anchor="middle" fill="#5ad1ff">MPU6886</text><text x="105" y="106" text-anchor="middle" font-size="16" fill="#a9b0c7">加速度・ジャイロ</text>
+      <rect x="250" y="40" width="210" height="90" rx="12" fill="#171b2e" stroke="#5ad1ff"/><text x="355" y="78" text-anchor="middle" fill="#5ad1ff">姿勢推定</text><text x="355" y="106" text-anchor="middle" font-size="16" fill="#a9b0c7">Madgwick（10 Hz）</text>
+      <rect x="510" y="40" width="210" height="90" rx="12" fill="#171b2e" stroke="#5ad1ff"/><text x="615" y="78" text-anchor="middle" fill="#5ad1ff">キャンバス</text><text x="615" y="106" text-anchor="middle" font-size="16" fill="#a9b0c7">28×28 = 784 バイト</text>
+      <rect x="770" y="40" width="190" height="90" rx="12" fill="#171b2e" stroke="#ffd84d"/><text x="865" y="78" text-anchor="middle" fill="#ffd84d">CNN</text><text x="865" y="106" text-anchor="middle" font-size="16" fill="#a9b0c7">0.5〜12 ms</text>
+      <rect x="1000" y="10" width="126" height="56" rx="10" fill="#171b2e" stroke="#7cf29a"/><text x="1063" y="45" text-anchor="middle" fill="#7cf29a">LCD</text>
+      <rect x="1000" y="76" width="126" height="56" rx="10" fill="#171b2e" stroke="#7cf29a"/><text x="1063" y="111" text-anchor="middle" fill="#7cf29a">BLE</text>
+      <rect x="1000" y="142" width="126" height="56" rx="10" fill="#171b2e" stroke="#7cf29a"/><text x="1063" y="177" text-anchor="middle" fill="#7cf29a">シリアル</text>
+    </g>
+    <g stroke="#ffd84d" stroke-width="2.5" fill="none" marker-end="url(#a)">
+      <path d="M200,85 H245"/><path d="M460,85 H505"/><path d="M720,85 H765"/>
+      <path d="M960,70 L995,40"/><path d="M960,85 H995"/><path d="M960,100 L995,165"/>
+    </g>
+    <g font-size="18" fill="#a9b0c7">
+      <text x="10" y="200">heading（左右の向き）→ 絵の横方向</text>
+      <text x="10" y="230">roll（上下の傾き）→ 絵の縦方向</text>
+      <text x="10" y="260">240×240 の仮想キャンバスに線を引き、28×28 に縮めて記録（元の実装と同じ計算）</text>
+    </g>
+    <g font-size="18">
+      <rect x="10" y="300" width="530" height="150" rx="12" fill="#171b2e" stroke="#2a3050"/>
+      <text x="30" y="335" fill="#ffd84d">ボタン短押し</text><text x="190" y="335" fill="#e9ecf5">判定を確定してリセット</text>
+      <text x="30" y="370" fill="#ffd84d">強く振る</text><text x="190" y="370" fill="#e9ecf5">保存せずにリセット</text>
+      <text x="30" y="405" fill="#ffd84d">長押し</text><text x="190" y="405" fill="#e9ecf5">ジャイロ再校正</text>
+      <text x="30" y="440" fill="#ffd84d">ダブルクリック</text><text x="190" y="440" fill="#e9ecf5">デバッグ表示</text>
+      <rect x="580" y="300" width="546" height="150" rx="12" fill="#171b2e" stroke="#2a3050"/>
+      <text x="600" y="335" fill="#5ad1ff">持ち方</text>
+      <text x="600" y="370" fill="#e9ecf5">画面を上、USB-C を手前にして前を指す</text>
+      <text x="600" y="405" fill="#e9ecf5">先端を左右・上下に「振って」描く</text>
+      <text x="600" y="440" fill="#a9b0c7" font-size="16">（左右に「傾ける」動きは描画に使わない）</text>
+    </g>
+  </svg>
+</section>
+
+<!-- 10 ────────────────────────────── -->
+<section class="slide">
+  <h2>仕事を5つのスレッドに分ける</h2>
+  <div class="row">
+    <div class="col">
+      <table>
+        <tr><th>スレッド</th><th>優先度</th><th>仕事</th></tr>
+        <tr><td class="acc">sensor</td><td>最高</td><td>100 ms ごとにセンサを読む・姿勢を計算・振り検出</td></tr>
+        <tr><td>canvas</td><td>高</td><td>姿勢を受け取って線を引く</td></tr>
+        <tr><td>event</td><td>中</td><td>ボタン・シリアル命令・データ送信</td></tr>
+        <tr><td>inference</td><td>低</td><td>絵をコピーして CNN 判定</td></tr>
+        <tr><td>display</td><td>最低</td><td>変わったところだけ画面更新</td></tr>
+      </table>
+    </div>
+    <div class="col" style="flex:.85">
+      <div class="card" style="margin-bottom:14px"><h3>部品（Zephyr の同期機構）</h3>
+        <p><code>k_timer</code> 正確な 100 ms の合図<br><code>k_msgq</code> 姿勢を順番どおり渡す<br><code>k_mutex</code> 共有データを守る<br><code>k_event</code> 「リセットして」等の依頼</p></div>
+      <div class="card"><h3>元コードの問題も直した</h3>
+        <p>割り込みの中で重い計算 → スレッドへ<br>リセットごとの <code>new</code>（メモリリーク）→ 静的確保<br>共有変数の取り合い → mutex / キュー</p></div>
+    </div>
+  </div>
+  <p class="note">結果：20分連続運転で センサ周期 99.996〜100.004 ms、取りこぼし 0、ヒープ使用量の増加 0</p>
+</section>
+
+<!-- 11 section ────────────────────── -->
+<section class="slide section"><div class="num">PART 3</div><h1>CNN のしくみ<br><span class="sub" style="font-size:36px">画像を見分ける小さな脳</span></h1></section>
+
+<!-- 12 ────────────────────────────── -->
+<section class="slide">
+  <h2>CNN ① たたみこみ（Convolution）</h2>
+  <div class="row">
+    <div class="col" style="flex:.95">
+      <svg viewBox="0 0 470 430" width="470" height="430" id="convsvg" aria-label="たたみこみの図"></svg>
+    </div>
+    <div class="col">
+      <ul>
+        <li>小さな<b>フィルタ</b>（例：7×7 の数字の表）を画像の上で<b>少しずつずらしながら</b>重ねる</li>
+        <li>重なった所で「画素 × 重み」を足し合わせ、1つの数にする</li>
+        <li>フィルタごとに「斜めの線」「カーブ」など<b>反応する模様</b>が違う</li>
+        <li>フィルタの数字は<b>学習で自動的に決まる</b></li>
+      </ul>
+      <div class="card" style="margin-top:16px"><p>28×28 の絵に 7×7 フィルタ → <b>22×22</b> の「反応マップ」<br>フィルタ 10 枚 → 反応マップ 10 枚</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 ────────────────────────────── -->
+<section class="slide">
+  <h2>CNN ② まとめて、判断する</h2>
+  <div class="grid2" style="gap:22px">
+    <div class="card"><h3>プーリング（MaxPool 4×4）</h3><p>4×4 のマスの<b>一番大きい値だけ残す</b>。<br>22×22 → 5×5 に小さくなり、少しの位置ずれに強くなる。</p></div>
+    <div class="card"><h3>ReLU</h3><p>マイナスは 0 にする。<br>「反応した所だけ」を次に伝えるスイッチ。</p></div>
+    <div class="card"><h3>全結合（Affine）</h3><p>10枚 × 5×5 = <b>250 個</b>の数をすべて使い、<br>クラスごとの「点数」を計算（重み付きの足し算）。</p></div>
+    <div class="card"><h3>Softmax</h3><p>点数を<b>確率</b>に変換（合計 100%）。<br>一番高いものが答え：例「CIRCLE 98%」。</p></div>
+  </div>
+  <p class="sub" style="margin-top:24px">学習 ＝ 正解付きの絵をたくさん見せて、答えが合うように<b>フィルタと重みの数字を少しずつ直す</b>こと。</p>
+</section>
+
+<!-- 14 ────────────────────────────── -->
+<section class="slide">
+  <h2>杖の CNN はこんなに小さい</h2>
+  <svg viewBox="0 0 1136 250" width="1136" height="250" aria-label="杖の CNN の層構成">
+    <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd84d"/></marker></defs>
+    <g font-size="17" fill="#e9ecf5" text-anchor="middle">
+      <rect x="10" y="60" width="120" height="120" fill="#0b0e19" stroke="#5ad1ff"/><text x="70" y="215">入力 28×28</text><text x="70" y="238" fill="#a9b0c7" font-size="14">0 / 1 の絵</text>
+      <g fill="#171b2e" stroke="#ffd84d">
+        <rect x="230" y="80" width="96" height="96"/><rect x="238" y="72" width="96" height="96"/><rect x="246" y="64" width="96" height="96"/><rect x="254" y="56" width="96" height="96"/>
+      </g><text x="300" y="215">Conv 7×7 ×10</text><text x="300" y="238" fill="#a9b0c7" font-size="14">→ 22×22×10</text>
+      <g fill="#171b2e" stroke="#7cf29a">
+        <rect x="450" y="104" width="40" height="40"/><rect x="456" y="98" width="40" height="40"/><rect x="462" y="92" width="40" height="40"/><rect x="468" y="86" width="40" height="40"/>
+      </g><text x="480" y="215">MaxPool 4 + ReLU</text><text x="480" y="238" fill="#a9b0c7" font-size="14">→ 5×5×10</text>
+      <rect x="610" y="30" width="22" height="180" fill="#171b2e" stroke="#7cf29a"/><text x="621" y="238" fill="#a9b0c7" font-size="14">250</text>
+      <text x="700" y="215">Affine</text>
+      <g font-size="17">
+        <rect x="770" y="40" width="150" height="34" rx="6" fill="#171b2e" stroke="#ffd84d"/><text x="845" y="63">EIGHT</text>
+        <rect x="770" y="84" width="150" height="34" rx="6" fill="#171b2e" stroke="#ffd84d"/><text x="845" y="107">CIRCLE</text>
+        <rect x="770" y="128" width="150" height="34" rx="6" fill="#171b2e" stroke="#ffd84d"/><text x="845" y="151">MINUS</text>
+        <rect x="770" y="172" width="150" height="34" rx="6" fill="#171b2e" stroke="#ffd84d"/><text x="845" y="195">NON</text>
+      </g>
+      <text x="1030" y="125" fill="#ffd84d" font-size="22">Softmax</text><text x="1030" y="150" fill="#a9b0c7" font-size="14">→ 確率</text>
+    </g>
+    <g stroke="#ffd84d" stroke-width="2" fill="none" marker-end="url(#a2)">
+      <path d="M135,120 H220"/><path d="M360,110 H440"/><path d="M515,115 H600"/><path d="M640,120 H760"/><path d="M925,120 H975"/>
+    </g>
+  </svg>
+  <div class="grid4" style="margin-top:6px">
+    <div class="card kpi"><div class="v">1,504</div><div class="l">パラメータ（重み）の数</div></div>
+    <div class="card kpi"><div class="v">6 KB</div><div class="l">重みのサイズ（float32）</div></div>
+    <div class="card kpi"><div class="v">24万</div><div class="l">1回の判定の掛け算</div></div>
+    <div class="card kpi"><div class="v">2 ms</div><div class="l">ATOMS3 での典型的な判定時間</div></div>
+  </div>
+  <p class="note">スマホの画像認識 CNN は数百万〜数億パラメータ。これは約1500個 — マイコンに収まるサイズ</p>
+</section>
+
+<!-- 15 ────────────────────────────── -->
+<section class="slide">
+  <h2>マイコンで速く・正確に動かす工夫</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card" style="margin-bottom:16px"><h3>① 「線のある所」だけ計算する</h3>
+        <p>入力は 0/1 の絵で、線は 784 マスのうち数十マスだけ。<br>1 のマスからフィルタを「配る」計算に変えて、<b>結果は普通の計算とビット単位で同じ</b>まま、典型的に 12 ms → <b>約 2 ms</b>。</p></div>
+      <div class="card"><h3>② 3つの実装方法を比べた</h3>
+        <table style="font-size:17px">
+          <tr><th>方式</th><th>判定時間</th><th>RAM</th></tr>
+          <tr><td class="acc">A 自作 C（採用）</td><td>0.5〜12 ms</td><td>約 3.4 KB</td></tr>
+          <tr><td>B TensorFlow Lite</td><td colspan="2">PC で変換・精度確認のみ</td></tr>
+          <tr><td>C NNabla C Runtime（元と同じ）</td><td>58〜107 ms</td><td>約 24 KB</td></tr>
+        </table></div>
+    </div>
+    <div class="col" style="flex:.85">
+      <div class="card"><h3>③ ハマりどころ：FPU の共有</h3>
+        <p>最初、実機だけ CNN の結果が<b>毎回少し違う</b>…。<br>原因：姿勢計算スレッドが割り込んだとき、<b>浮動小数点レジスタが保存されていなかった</b>。<br><code>CONFIG_FPU_SHARING=y</code> で解決。</p>
+        <p class="dim" style="margin-top:10px">→ PC では起きない、実機ならではの不具合。</p></div>
+      <div class="card" style="margin-top:16px"><h3>④ 正しさの確認</h3>
+        <p>公式 NNabla C Runtime（PC）と同じ入力 16 枚で比較：<b>16/16 一致</b>。<br>実機でも起動時セルフテスト。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 section ────────────────────── -->
+<section class="slide section"><div class="num">PART 4</div><h1>データを集めて、学び直す</h1></section>
+
+<!-- 17 ────────────────────────────── -->
+<section class="slide">
+  <h2>移植してみたら「いつも CIRCLE」</h2>
+  <div class="row">
+    <div class="col">
+      <ul>
+        <li>移植は正しかった（公式ランタイムとビット一致）</li>
+        <li>でも GitHub 上の <code>model.nnb</code> を調べると、出力が <b class="warn">2 クラス</b>（EIGHT / CIRCLE）だけ</li>
+        <li>4,928 バイトのファイルに、4 クラス分の重みは入らない</li>
+        <li>→ 実際に使っていた 4 クラス版とは<b>別のファイル</b>がコミットされていたらしい</li>
+      </ul>
+      <p class="sub" style="margin-top:18px">そこで、<b>同じ CNN の形のまま</b>、ATOMS3 で自分のデータを集めて学習し直すことに。</p>
+    </div>
+    <div class="col" style="flex:.8">
+<pre>$ nnablart dump model.nnb
+Variable id: 3  shape: ( 250 2 )
+Variable id: 4  shape: ( 2 )
+Variable id: 9  shape: ( 1 2 )   ← 出力
+</pre>
+      <p class="dim" style="font-size:17px;margin-top:10px">Sony 公式ツールでの確認結果</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 ────────────────────────────── -->
+<section class="slide">
+  <h2>データ集めと学習</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card" style="margin-bottom:14px"><h3>① 集める（1クラス約5分）</h3>
+        <p>描く → <b>ボタン</b>で保存（PC に送信） → すぐ次を描く<br>失敗したら <b>強く振る</b>と捨ててやり直し<br>各クラス 30 回 × 4 = <b>119 件</b>（不良 1 件を除外）</p></div>
+      <div class="card"><h3>② 増やす（データ拡張）</h3>
+        <p>保存したのは絵だけでなく<b>動きの時系列</b>。<br>元と同じ描画処理で再生しながら、大きさ・回転・位置・速さを変えて <b>約 6,000 枚</b>に。<br>横線を回した「縦線」や途中で止めた「円弧」は NON として追加。</p></div>
+    </div>
+    <div class="col" style="flex:.8">
+      <div class="card" style="margin-bottom:14px"><h3>③ 確かめる</h3>
+        <p>学習に使っていないサンプルで<br><span class="big">95/96</span><br>（分け方を変えて4回）</p></div>
+      <div class="card"><h3>④ 戻す</h3>
+        <p>元と同じ <code>.nnb</code> 形式で書き出し → C の配列に変換 → 書き込み。<br>実機で「ほぼ正しく判定」を確認。</p></div>
+    </div>
+  </div>
+  <p class="note">注意：1人分のデータ。別の人・別の描き方での精度はまだ測っていない</p>
+</section>
+
+<!-- 19 ────────────────────────────── -->
+<section class="slide">
+  <h2>実機で分かったこと</h2>
+  <div class="grid3">
+    <div class="card"><h3>向きの罠</h3><p>「左右が逆！」→ 調べるとセンサの軸は正しく、<b>画面が 180° 逆さ</b>に見えていただけ。<br>動きを記録して数値で確かめてから直した。</p></div>
+    <div class="card"><h3>振る ≠ 傾ける</h3><p>左右に「傾ける」と、オイラー角の特異点（ジンバルロック）で線が飛ぶ。<br>描くときは先端を<b>水平に振る</b>のが正解。</p></div>
+    <div class="card"><h3>振ってリセット</h3><p>加速度の大きさが 1 g から <b>±0.7 g 以上</b>ずれる瞬間が 1 秒に 3 回 → リセット。<br>普段の描画 20 件では誤検出 0。</p></div>
+  </div>
+  <div class="grid4" style="margin-top:24px">
+    <div class="card kpi"><div class="v">166 KB</div><div class="l">ファーム（Flash 8MB 中）</div></div>
+    <div class="card kpi"><div class="v">63 KB</div><div class="l">静的 RAM</div></div>
+    <div class="card kpi"><div class="v">784 B</div><div class="l">軌跡バッファ</div></div>
+    <div class="card kpi"><div class="v">0 B</div><div class="l">PSRAM・アプリのヒープ</div></div>
+  </div>
+</section>
+
+<!-- 20 section ────────────────────── -->
+<section class="slide section"><div class="num">PART 5</div><h1>これから何に使える？</h1></section>
+
+<!-- 21 ────────────────────────────── -->
+<section class="slide">
+  <h2>応用の可能性</h2>
+  <div class="grid3">
+    <div class="card"><h3>📡 赤外線リモコン</h3><p>ATOMS3 は GPIO4 に赤外線 LED あり。<br>元の IR 版のように「円 → テレビ ON」など。</p></div>
+    <div class="card"><h3>📶 BLE コントローラ</h3><p>判定結果を BLE で通知（実装済み・未検証）。<br>スマホ・PC・ゲームの入力に。</p></div>
+    <div class="card"><h3>🏠 スマートホーム</h3><p>杖のジェスチャーで照明・音楽を操作。<br>カメラ不要でプライバシーにやさしい。</p></div>
+    <div class="card"><h3>✍️ ジェスチャーを増やす</h3><p>データ収集ツールで新しい形を集めて再学習。<br>CNN の形はそのまま、出力数を変えるだけ。</p></div>
+    <div class="card"><h3>🔁 ほかのボードへ</h3><p>ハード依存部を分けて設計。<br>例：XIAO nRF52840 Sense（IMU 付き、画面なし）。</p></div>
+    <div class="card"><h3>🎓 学習教材</h3><p>センサ → 姿勢 → 画像 → CNN → 出力 が<br>手のひらで全部見える TinyML 入門。</p></div>
+  </div>
+</section>
+
+<!-- 22 ────────────────────────────── -->
+<section class="slide">
+  <h2>動かしてみる</h2>
+  <div class="row">
+    <div class="col">
+<pre># 環境づくり（初回のみ）
+scripts/setup_workspace.sh
+
+# ビルドと書き込み
+scripts/build.sh
+scripts/flash.sh
+
+# データを集める（ボタン = 保存、振る = 捨てる）
+python tools/collect_dataset.py --port /dev/cu.usbmodem1101 \
+    --out dataset/real --button CIRCLE --count 30
+
+# 学び直して入れ替える
+python tools/train_model.py --data dataset/real --final \
+    --out models/trained/model.nnb
+scripts/update_model.sh &amp;&amp; scripts/build.sh &amp;&amp; scripts/flash.sh</pre>
+    </div>
+    <div class="col" style="flex:.6">
+      <div class="card"><h3>もっと詳しく</h3>
+        <p><a class="acc2" href="../">ランディングページ</a><br>
+        <a class="acc2" href="../architecture.html">アーキテクチャ</a><br>
+        <a class="acc2" href="../inference_report.html">推論レポート</a><br>
+        <a class="acc2" href="../memory_report.html">メモリレポート</a><br>
+        <a class="acc2" href="../hardware_checklist.html">実機チェックリスト</a><br>
+        <a class="acc2" href="../original_architecture.html">元実装の解析</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 ────────────────────────────── -->
+<section class="slide title-slide">
+  <h1>まとめ</h1>
+  <ul style="font-size:28px">
+    <li>ATOMS3 は センサ・画面・ボタン・無線が全部入りの小さなマイコン</li>
+    <li>Zephyr でスレッドに分けて、<b>正確な 100 ms 周期</b>で動かした</li>
+    <li>1,504 個の重みの CNN が、マイコンで <b>約 2 ms</b> で形を当てる</li>
+    <li>データを集めて学び直せば、<b>自分の杖</b>になる</li>
+  </ul>
+  <p class="dim" style="margin-top:36px;font-size:20px">Thanks: Spresense Magic Wand / Sony NNabla / Zephyr Project / M5Stack</p>
+</section>
+
+</div>
+<div id="nav"><a href="../">← トップ</a><button id="fs">全画面</button></div>
+<script>
+(function(){
+  // real 28x28 samples captured on the device (dataset/real)
+  var S = {
+    EIGHT:"0000000000000000000000000000000000000000000000000000000000000000000001100000000000000000000000000101000000000000000000000000100010000000000000000000000010001000000000000000000000010000010000000000000000000001000000100000000000000000001000000001000000000000000000100000000100000000000000000010000000010000000000000000001110000001000000000000000000111110000000000000000000000010001111110000000000000000001000111000000000000000000000100000010000000000000000000001000000100000000000000000000010000001000000000000000000000110000010000000000000000000000100001000000000000000000000001000100000000000000000000000011111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    CIRCLE:"0000000000000000000000000000000000000000000000000000000000000000000011110000000000000000000000011001000000000000000000000001000010000000000000000000001000000100000000000000000000100000000000000000000000000100000000100000000000000000010000000010000000000000000001000000001000000000000000000101000000100000000000000000010100000000000000000000000001010000001100000000000000000101110000100000000000000000001101111100000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    MINUS:"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010111111100000000000000000011110000111111111111100000001000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    NON:"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110000000000000000000000000011000000000000000000000000011100000000000000000000000001110000000000000000000000000111000000000000000000000000010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  };
+  var JP = {EIGHT:"8の字",CIRCLE:"円",MINUS:"横線",NON:"どれでもない"};
+  function pixsvg(bits, cell, on){
+    var n=28, s='<svg class="px" width="'+(n*cell)+'" height="'+(n*cell)+'" viewBox="0 0 '+(n*cell)+' '+(n*cell)+'"><rect width="100%" height="100%" fill="#101833"/>';
+    for(var i=0;i<784;i++) if(bits[i]==="1") s+='<rect x="'+(i%28)*cell+'" y="'+Math.floor(i/28)*cell+'" width="'+cell+'" height="'+cell+'" fill="'+on+'"/>';
+    return s+'</svg>';
+  }
+  var box=document.getElementById('samples');
+  Object.keys(S).forEach(function(k){
+    box.insertAdjacentHTML('beforeend','<div class="card" style="text-align:center">'+pixsvg(S[k],8,'#ffd84d')+
+      '<div style="font-size:20px;margin-top:8px"><b class="acc">'+k+'</b> <span class="sub">'+JP[k]+'</span></div></div>');
+  });
+  // convolution figure: the CIRCLE sample with a 7x7 window and the output map
+  (function(){
+    var c=12, g=document.getElementById('convsvg'), bits=S.CIRCLE, s='';
+    s+='<rect x="0" y="0" width="'+28*c+'" height="'+28*c+'" fill="#101833"/>';
+    for(var i=0;i<784;i++) if(bits[i]==="1") s+='<rect x="'+(i%28)*c+'" y="'+Math.floor(i/28)*c+'" width="'+c+'" height="'+c+'" fill="#ffd84d"/>';
+    for(var k=0;k<=28;k+=7) { s+='<line x1="'+k*c+'" y1="0" x2="'+k*c+'" y2="'+28*c+'" stroke="#1d2547"/>'; s+='<line x1="0" y1="'+k*c+'" x2="'+28*c+'" y2="'+k*c+'" stroke="#1d2547"/>'; }
+    s+='<rect id="win" x="'+5*c+'" y="'+3*c+'" width="'+7*c+'" height="'+7*c+'" fill="rgba(90,209,255,.18)" stroke="#5ad1ff" stroke-width="3"/>';
+    s+='<text x="0" y="'+(28*c+30)+'" fill="#a9b0c7" font-size="17">入力 28×28 と 7×7 のフィルタ窓</text>';
+    s+='<rect x="'+(28*c+24)+'" y="'+3*c+'" width="88" height="88" fill="#171b2e" stroke="#ffd84d"/>';
+    s+='<text x="'+(28*c+68)+'" y="'+(3*c+110)+'" fill="#a9b0c7" font-size="15" text-anchor="middle">22×22 の出力</text>';
+    s+='<rect id="dot" x="'+(28*c+24+5*4)+'" y="'+(3*c+3*4)+'" width="4" height="4" fill="#5ad1ff"/>';
+    g.innerHTML=s;
+    var p=0; setInterval(function(){
+      if(!document.querySelector('.slide.active #convsvg')) return;
+      p=(p+1)%(22*22); var x=p%22, y=Math.floor(p/22);
+      var w=document.getElementById('win'), d=document.getElementById('dot');
+      w.setAttribute('x',x*c); w.setAttribute('y',y*c);
+      d.setAttribute('x',28*c+24+x*4); d.setAttribute('y',3*c+y*4);
+    }, 60);
+  })();
+
+  var slides=[].slice.call(document.querySelectorAll('.slide')), cur=0, N=slides.length;
+  slides.forEach(function(s,i){
+    if(!s.classList.contains('title-slide')||i>0){
+      var f=document.createElement('div'); f.className='foot';
+      f.innerHTML='<span>Magic Wand on ATOMS3 × Zephyr</span><span>'+(i+1)+' / '+N+'</span>'; s.appendChild(f);
+    }
+  });
+  function fit(){
+    var k=Math.min(window.innerWidth/1280, window.innerHeight/720);
+    slides.forEach(function(s){ s.style.transform='scale('+k+')'; });
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(N-1,i));
+    slides.forEach(function(s,j){ s.classList.toggle('active', j===cur); });
+    document.getElementById('progress').style.width=((cur+1)/N*100)+'%';
+    if(location.hash!=='#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); show(cur+1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); show(cur-1); }
+    else if(e.key==='Home') show(0); else if(e.key==='End') show(N-1);
+    else if(e.key==='f'||e.key==='F'){ toggleFs(); }
+  });
+  document.getElementById('deck').addEventListener('click',function(e){
+    if(e.target.closest('a')) return;
+    if(e.clientX < window.innerWidth*0.25) show(cur-1); else show(cur+1);
+  });
+  var tx=null; document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>40) show(cur+(dx<0?1:-1)); tx=null; });
+  function toggleFs(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+  document.getElementById('fs').addEventListener('click',function(e){ e.stopPropagation(); toggleFs(); });
+  window.addEventListener('resize',fit);
+  fit(); show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

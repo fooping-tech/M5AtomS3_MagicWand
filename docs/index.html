@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5AtomS3 Magic Wand — 杖を振って形を当てる（ATOMS3 × Zephyr × CNN）</title>
+<meta name="description" content="M5Stack ATOMS3 と Zephyr RTOS で動く「魔法の杖」。6軸センサで空中に描いた形を、マイコン上の小さな CNN が約 2 ms で判定します。Spresense Magic Wand の移植版。">
+<style>
+:root{--bg:#0f1220;--panel:#171b2e;--ink:#e9ecf5;--sub:#a9b0c7;--dim:#6f7690;--acc:#ffd84d;--acc2:#5ad1ff;--acc3:#7cf29a;--line:#2a3050;
+  --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.7}
+a{color:var(--acc2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{background:radial-gradient(900px 480px at 85% 0%,#22305a 0%,var(--bg) 65%);padding:72px 0 48px}
+.tag{display:inline-block;font-size:13px;padding:2px 12px;border-radius:99px;border:1px solid var(--line);color:var(--sub)}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:14px 0 12px}
+h1 .acc{color:var(--acc)}
+.lead{font-size:clamp(17px,2vw,21px);color:var(--sub);max-width:760px;margin:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.btn.primary{background:var(--acc);color:#1a1a1a;border-color:var(--acc)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 20px;color:var(--acc)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.photos figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.photos img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
+.photos figcaption{padding:10px 14px;font-size:15px;color:var(--sub)}
+.photos b{color:var(--acc)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.step b{display:block;color:var(--acc2);font-size:18px}
+.step span{font-size:14px;color:var(--sub)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--acc2)}
+.card p{margin:0;font-size:15px;color:var(--sub)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.kpi .v{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--acc)}
+.kpi .l{font-size:14px;color:var(--sub)}
+pre{font-family:var(--mono);font-size:14px;background:#0b0e19;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;color:#cfe3ff}
+ul.docs{columns:2;padding-left:1.2em}
+.note{font-size:14px;color:var(--dim)}
+footer{padding:36px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:820px){.photos,.cards{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}ul.docs{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tag">M5Stack ATOMS3 × Zephyr RTOS × TinyML</span>
+    <h1>杖を振って、<span class="acc">形</span>を当てる。</h1>
+    <p class="lead">24 mm 角のマイコン ATOMS3 を杖の先に。空中に描いた <b>円・8の字・横線</b> を、6軸センサとマイコン上の小さな CNN が約 2 ミリ秒で見分けます。Sony Spresense 版「Magic Wand」を Zephyr RTOS に移植し、実機データで学び直しました。</p>
+    <div class="btns">
+      <a class="btn primary" href="slides/">はじめての人向け 解説スライド →</a>
+      <a class="btn" href="https://github.com/fooping-tech/M5AtomS3_MagicWand">GitHub リポジトリ</a>
+      <a class="btn" href="https://github.com/fooping-tech/Spresense_6dof_add_on">元ネタ: Spresense Magic Wand</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>実際に認識しているところ</h2>
+    <div class="photos">
+      <figure><img src="img/demo_circle.jpg" alt="ATOMS3 の画面に円の軌跡と CIRCLE 97% が表示されている" loading="lazy"><figcaption><b>CIRCLE 97%</b>　判定 1.45 ms</figcaption></figure>
+      <figure><img src="img/demo_eight.jpg" alt="ATOMS3 の画面に8の字の軌跡と EIGHT 94% が表示されている" loading="lazy"><figcaption><b>EIGHT 94%</b>　判定 1.58 ms</figcaption></figure>
+      <figure><img src="img/demo_minus.jpg" alt="ATOMS3 の画面に横線の軌跡と MINUS 100% が表示されている" loading="lazy"><figcaption><b>MINUS 100%</b>　判定 0.89 ms</figcaption></figure>
+    </div>
+    <p class="note">左上が 28×28 の軌跡画像（3倍表示）、下が判定結果と推論時間。写真は配色修正前のファームウェアで撮影（現在は軌跡が黄色で表示されます）。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>しくみ</h2>
+    <div class="flow">
+      <div class="step"><b>① 振る</b><span>画面を上・USB を手前に持ち、先端で形を描く</span></div>
+      <div class="step"><b>② 測る</b><span>MPU6886 の加速度とジャイロを 100 ms ごとに</span></div>
+      <div class="step"><b>③ 姿勢</b><span>Madgwick フィルタで向き（heading）と傾き（roll）</span></div>
+      <div class="step"><b>④ 絵にする</b><span>動きを 28×28 の白黒画像（784 バイト）に</span></div>
+      <div class="step"><b>⑤ 当てる</b><span>CNN（重み 1,504 個）が 4 クラスを判定</span></div>
+    </div>
+    <div class="cards" style="margin-top:18px">
+      <div class="card"><h3>ATOMS3</h3><p>ESP32-S3（240 MHz）、6軸 IMU、128×128 LCD、ボタン、赤外線 LED、BLE を 24 mm 角に。PSRAM なしでも動くよう全部静的メモリで実装。</p></div>
+      <div class="card"><h3>Zephyr RTOS</h3><p>センサ・キャンバス・推論・表示・イベントの 5 スレッドに分割。20 分連続でセンサ周期 99.996〜100.004 ms、取りこぼし 0。</p></div>
+      <div class="card"><h3>CNN</h3><p>Conv 7×7×10 → MaxPool → ReLU → 全結合 → Softmax。線のある所だけ計算する工夫で、元の計算とビット単位で同じまま約 2 ms。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>数字で見る</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="v">~2 ms</div><div class="l">典型的な判定時間（0.5〜12 ms）</div></div>
+      <div class="kpi"><div class="v">95/96</div><div class="l">学習に使っていないデータでの正解</div></div>
+      <div class="kpi"><div class="v">166 KB</div><div class="l">ファームウェア（Flash 8 MB 中）</div></div>
+      <div class="kpi"><div class="v">63 KB</div><div class="l">静的 RAM（PSRAM・ヒープ不使用）</div></div>
+    </div>
+    <p class="note">正解率は 1 人分・119 件のデータでの検証値です。詳しくは <a href="inference_report.html">推論レポート</a>。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>使い方</h2>
+    <div class="cards">
+      <div class="card"><h3>描く</h3><p>起動後 1 秒は静置（ジャイロ校正）。先端を左右・上下に<b>振って</b>形を描く。</p></div>
+      <div class="card"><h3>確定 / やり直し</h3><p>ボタン短押しで判定を確定してリセット。<b>強く左右に振る</b>と保存せずにリセット。</p></div>
+      <div class="card"><h3>自分用に学び直す</h3><p>ボタンで描いた形を PC に保存 → 学習 → 書き込み。新しいジェスチャーも追加可能。</p></div>
+    </div>
+<pre style="margin-top:18px">scripts/setup_workspace.sh          # 初回: Zephyr v4.4.2 + SDK
+scripts/build.sh &amp;&amp; scripts/flash.sh # ビルドと書き込み
+
+# データ収集（描いてボタン = 保存、振る = 捨てる）
+python tools/collect_dataset.py --port /dev/cu.usbmodem1101 --out dataset/real --button CIRCLE --count 30
+# 再学習して入れ替え
+python tools/train_model.py --data dataset/real --final --out models/trained/model.nnb
+scripts/update_model.sh &amp;&amp; scripts/build.sh &amp;&amp; scripts/flash.sh</pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>応用のアイデア</h2>
+    <div class="cards">
+      <div class="card"><h3>赤外線リモコン</h3><p>ATOMS3 の GPIO4 には赤外線 LED。元の IR 版のように、ジェスチャーで家電を操作。</p></div>
+      <div class="card"><h3>BLE 入力デバイス</h3><p>判定結果を BLE GATT で通知（実装済み・実機未検証）。スマホやゲームの入力に。</p></div>
+      <div class="card"><h3>他のボードへ</h3><p>ハード依存部と AI 部を分離。XIAO nRF52840 Sense などへの移植を想定。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>ドキュメント</h2>
+    <ul class="docs">
+      <li><a href="slides/">解説スライド（初学者向け）</a></li>
+      <li><a href="architecture.html">アーキテクチャ</a></li>
+      <li><a href="setup.html">開発環境の作り方</a></li>
+      <li><a href="original_architecture.html">元実装（Spresense）の解析</a></li>
+      <li><a href="inference_report.html">推論方式の比較・精度・速度</a></li>
+      <li><a href="memory_report.html">メモリレポート</a></li>
+      <li><a href="hardware_checklist.html">実機チェックリスト</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    元プロジェクト: <a href="https://github.com/fooping-tech/Spresense_6dof_add_on">Spresense_6dof_add_on</a>（Spresense Magic Wand）。
+    使用: Zephyr Project, Sony NNabla C Runtime（比較・検証用）, M5Stack ATOMS3。
+  </div>
+</footer>
+</body>
+</html>

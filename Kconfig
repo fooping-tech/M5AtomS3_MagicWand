@@ -1,0 +1,170 @@
+# SPDX-License-Identifier: MIT
+mainmenu "Magic wand application"
+
+rsource "drivers/sensor/mpu6886/Kconfig"
+
+menu "Magic wand"
+
+config APP_LOG_LEVEL
+	int "Application log level (0 off .. 4 debug)"
+	default 3
+
+config APP_IMU_PERIOD_MS
+	int "IMU sampling period [ms]"
+	default 100
+	help
+	  Period of the sensor thread timer. The original sketch ran the
+	  Madgwick update every 100 ms.
+
+config APP_IMU_OVERSAMPLE
+	int "IMU reads per attitude update"
+	default 1
+	range 1 50
+	help
+	  Number of IMU reads averaged (gyro) per Madgwick update. The AHRS
+	  period is APP_IMU_PERIOD_MS * APP_IMU_OVERSAMPLE. Example closer to
+	  the original Arduino loop (fast reads + averaged gyro):
+	  APP_IMU_PERIOD_MS=10, APP_IMU_OVERSAMPLE=10.
+
+config APP_SHAKE_RESET
+	bool "Reset the canvas when the wand is shaken hard"
+	default y
+	help
+	  A shake is detected when at least APP_SHAKE_COUNT IMU samples within
+	  APP_SHAKE_WINDOW_MS have | |a| - 1 g | > APP_SHAKE_DEV_X10 / 10 m/s^2.
+	  The canvas is reset (nothing is saved, also in collect mode) when the
+	  shake starts and again after APP_SHAKE_QUIET_MS without strong samples.
+
+config APP_SHAKE_DEV_X10
+	int "Shake threshold: deviation of |a| from 1 g [0.1 m/s^2]"
+	default 70
+	depends on APP_SHAKE_RESET
+
+config APP_SHAKE_COUNT
+	int "Shake: strong samples needed within the window"
+	default 3
+	range 1 64
+	depends on APP_SHAKE_RESET
+
+config APP_SHAKE_WINDOW_MS
+	int "Shake: detection window [ms]"
+	default 1000
+	depends on APP_SHAKE_RESET
+
+config APP_SHAKE_QUIET_MS
+	int "Shake: calm time that ends a shake [ms]"
+	default 500
+	depends on APP_SHAKE_RESET
+
+config APP_MADGWICK_BETA_X1000
+	int "Madgwick beta x 1000"
+	default 100
+	help
+	  Filter gain. 100 = 0.1, the Arduino Madgwick library default used by
+	  the original sketch.
+
+config APP_GYRO_CAL_SAMPLES
+	int "Gyro bias calibration samples (10 ms apart)"
+	default 100
+
+config APP_INFER_PERIOD_MS
+	int "Inference period [ms]"
+	default 100
+
+config APP_INFER_ONLY_ON_CHANGE
+	bool "Skip inference when the canvas did not change"
+	default y
+
+choice APP_INFER_BACKEND
+	prompt "Inference backend"
+	default APP_INFER_BACKEND_NATIVE
+
+config APP_INFER_BACKEND_NATIVE
+	bool "Native C engine (method A, static memory)"
+
+config APP_INFER_BACKEND_NNABLART
+	bool "NNabla C Runtime executing model.nnb (method C, evaluation)"
+	help
+	  Uses sony/nnabla-c-runtime (west project, modules/lib) with a
+	  reduced function set. Allocates its buffers from the system heap.
+
+endchoice
+
+config APP_CNN_SKIP_ZERO
+	bool "Skip zero input pixels in the convolution (result unchanged)"
+	default y
+
+config APP_CNN_SELFTEST
+	bool "Run the golden CNN/canvas self-test at boot"
+	default y
+
+config APP_BENCH_REPEAT
+	int "Repetitions per golden image for the 'b' benchmark command"
+	default 20
+
+config APP_DISPLAY_PERIOD_MS
+	int "Display refresh period [ms]"
+	default 100
+
+config APP_DISPLAY_BGR
+	bool "Panel expects BGR565 (swap red and blue)"
+	default y
+	help
+	  Measured on the AtomS3: with RGB order, yellow (255,220,0) was shown
+	  as cyan. Enable to compose colours in BGR order.
+
+config APP_DISPLAY_ROTATE_180
+	bool "Rotate the LCD output by 180 degrees"
+	default y
+	help
+	  With the wand held screen up and the USB-C connector toward the user,
+	  the panel's native orientation is upside down. The rotation is done
+	  in software when a stripe is sent (no panel register change).
+
+config APP_DATALOG_RECORDS
+	int "IMU records kept since the last reset (for 's')"
+	default 256
+
+config APP_BUTTON_DEBOUNCE_MS
+	int "Button debounce [ms]"
+	default 20
+
+config APP_BUTTON_LONG_MS
+	int "Button long press [ms]"
+	default 700
+
+config APP_BUTTON_DOUBLE_MS
+	int "Button double click window [ms]"
+	default 300
+
+config APP_STACK_SENSOR
+	int "Sensor thread stack"
+	default 2048
+
+config APP_STACK_CANVAS
+	int "Canvas thread stack"
+	default 1024
+
+config APP_STACK_INFER
+	int "Inference thread stack"
+	default 2048
+
+config APP_STACK_DISPLAY
+	int "Display thread stack"
+	default 2048
+
+config APP_STACK_EVENT
+	int "Event thread stack"
+	default 3072
+
+config APP_BLE
+	bool "BLE GATT result service"
+	select BT
+	select BT_PERIPHERAL
+	help
+	  Exposes gesture id, confidence, inference time and event number
+	  as a notify characteristic.
+
+endmenu
+
+source "Kconfig.zephyr"

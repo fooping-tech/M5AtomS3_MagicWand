@@ -1,0 +1,26 @@
+NNB version 2, api_level 1, index entries 50, data area 4672 B
+Buffers (bytes): [3136, 19360]  -> total 22496 B
+Inputs [0]  Outputs [9]
+
+Variables:
+  v0  [1, 1, 28, 28]   buffer[0]
+  v1  [10, 1, 7, 7]    param   490  min -0.2965 max +0.2376 mean +0.0125
+  v2  [10]             param    10  min -0.0820 max +0.1638 mean +0.0457
+  v3  [250, 2]         param   500  min -0.3518 max +0.3843 mean -0.0054
+  v4  [2]              param     2  min -0.0339 max +0.0339 mean -0.0000
+  v5  [1, 10, 22, 22]  buffer[1]
+  v6  [1, 10, 5, 5]    buffer[0]
+  v7  [1, 10, 5, 5]    buffer[1]
+  v8  [1, 2]           buffer[0]
+  v9  [1, 2]           buffer[1]
+
+Functions:
+  f0 Convolution_0 (id   1) in [0, 1, 2] -> out [5] [1, 10, 22, 22]  MACs 237160  args {'base_axis': 1, 'pad': [0, 0], 'stride': [1, 1], 'dilation': [1, 1], 'group': 1}
+  f1 MaxPooling_0  (id   5) in [5] -> out [6] [1, 10, 5, 5]  MACs      0  args {'kernel': [4, 4], 'stride': [4, 4], 'ignore_border': 1, 'pad': [0, 0]}
+  f2 ReLU          (id  14) in [6] -> out [7] [1, 10, 5, 5]  MACs      0  args {'inplace': 1}
+  f3 Affine        (id   0) in [7, 3, 4] -> out [8] [1, 2]  MACs    500  args {'base_axis': 1}
+  f4 Softmax       (id  16) in [8] -> out [9] [1, 2]  MACs      0  args {'axis': 1}
+
+Total MACs: 237660
+Parameters: 1002 (4008 B fp32)
+wrote models/converted/model_info.json

@@ -1,0 +1,32 @@
+# West manifest for zephyr_magic_wand (T2 topology: this app is the manifest repo)
+#
+#   west init -l zephyr_magic_wand && west update
+#
+# Zephyr is pinned to v4.4.2 (Zephyr SDK 1.0.1 per zephyr/SDK_VERSION).
+manifest:
+  self:
+    path: zephyr_magic_wand
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+    - name: sony
+      url-base: https://github.com/sony
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.4.2
+      import:
+        # Only the modules this application needs.
+        name-allowlist:
+          - hal_espressif      # ESP32-S3 SoC support + RF blobs
+          - mbedtls            # BLE host crypto (overlay-ble.conf)
+          - tf-psa-crypto      # required by mbedtls 4.x
+
+    # Only used for the inference-backend comparison (method C,
+    # CONFIG_APP_INFER_BACKEND_NNABLART). Not needed for the default build.
+    - name: nnabla-c-runtime
+      remote: sony
+      revision: 3841b62cf2970d9a9ee69673b0bbfd8dfaf45c5a
+      path: modules/lib/nnabla-c-runtime

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+config MPU6886
+	bool "TDK InvenSense MPU-6886 driver"
+	default y
+	depends on DT_HAS_INVENSENSE_MPU6886_ENABLED
+	select I2C
+	help
+	  Minimal polling driver for the MPU-6886 6-axis IMU using the
+	  Zephyr Sensor API (fetch/get, sampling frequency, full scale,
+	  offset). Axis remapping is configured in devicetree.

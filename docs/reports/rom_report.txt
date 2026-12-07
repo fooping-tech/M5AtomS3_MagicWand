@@ -1,0 +1,1290 @@
+-- west build: running target rom_report
+[0/1] cd <workspace>/zephyr_magic_wand/build/fw && <workspace>/.venv/bin/python3 <workspace>/zephyr/scripts/footprint/size_report -k <workspace>/zephyr_magic_wand/build/fw/zephyr/zephyr.elf -z <workspace>/zephyr -o <workspace>/zephyr_magic_wand/build/fw --workspace=<workspace> -d 99 --json rom.json rom
+WARN: Symbol '__divdi3' section 'None' is not in RAM or ROM.
+WARN: Symbol 'memcmp' section 'None' is not in RAM or ROM.
+WARN: Symbol 'vfscanf' section '' is not in RAM or ROM.
+WARN: Symbol 'strcmp' section 'None' is not in RAM or ROM.
+WARN: Symbol '__popcountsi2' section 'None' is not in RAM or ROM.
+WARN: Symbol 'memset' section 'None' is not in RAM or ROM.
+WARN: Symbol 'strcpy' section 'None' is not in RAM or ROM.
+WARN: Symbol '__bswapsi2' section 'None' is not in RAM or ROM.
+WARN: Symbol '__umoddi3' section 'None' is not in RAM or ROM.
+WARN: Symbol '__moddi3' section 'None' is not in RAM or ROM.
+WARN: Symbol 'strnlen' section 'None' is not in RAM or ROM.
+WARN: Symbol 'strchr' section 'None' is not in RAM or ROM.
+WARN: Symbol '__ashrdi3' section 'None' is not in RAM or ROM.
+WARN: Symbol '__bswapdi2' section 'None' is not in RAM or ROM.
+WARN: Symbol 'strncpy' section 'None' is not in RAM or ROM.
+WARN: Symbol '__ashldi3' section 'None' is not in RAM or ROM.
+WARN: Symbol '__udivdi3' section 'None' is not in RAM or ROM.
+WARN: Symbol '__lshrdi3' section 'None' is not in RAM or ROM.
+WARN: Symbol 'memcpy' section 'None' is not in RAM or ROM.
+WARN: Symbol 'strlen' section 'None' is not in RAM or ROM.
+Path                                                                                             Size       %  Address    Section    
+==========================================================================================================================================
+Root                                                                                           129212 100.00%  - 
+├── (hidden)                                                                                    14391  11.14%  - 
+├── (no paths)                                                                                  10300   7.97%  - 
+│   ├── CSWTCH$18                                                                                  12   0.01%  0x3fc91890 .loader.data
+│   ├── CSWTCH$263                                                                                  6   0.00%  0x3c017cfc .flash.rodata
+│   ├── CSWTCH$55                                                                                   4   0.00%  0x3fc91a8e .loader.data
+│   ├── CSWTCH$6                                                                                   44   0.03%  0x3c012ad4 .flash.rodata
+│   ├── CSWTCH$695                                                                                 44   0.03%  0x3c012ec4 .flash.rodata
+│   ├── CSWTCH$732                                                                                 16   0.01%  0x3c0123a8 .flash.rodata
+│   ├── CSWTCH$8                                                                                   44   0.03%  0x3c012aa8 .flash.rodata
+│   ├── CSWTCH$890                                                                                 12   0.01%  0x3c012f64 .flash.rodata
+│   ├── DOUBLE_POW5_INV_SPLIT2                                                                    240   0.19%  0x3c0101a8 .flash.rodata
+│   ├── DOUBLE_POW5_SPLIT2                                                                        208   0.16%  0x3c0100d8 .flash.rodata
+│   ├── DOUBLE_POW5_TABLE                                                                         208   0.16%  0x3c010008 .flash.rodata
+│   ├── POW5_INV_OFFSETS                                                                           88   0.07%  0x3c013188 .flash.rodata
+│   ├── POW5_OFFSETS                                                                               84   0.07%  0x3c013134 .flash.rodata
+│   ├── __FUNCTION__$0                                                                             29   0.02%  0x3c017cdf .flash.rodata
+│   ├── __FUNCTION__$1                                                                             28   0.02%  0x3fc91a92 .loader.data
+│   ├── __FUNCTION__$6                                                                             22   0.02%  0x3c017c5c .flash.rodata
+│   ├── __FUNCTION__$7                                                                             21   0.02%  0x3c017c72 .flash.rodata
+│   ├── __FUNCTION__$8                                                                             20   0.02%  0x3c017c87 .flash.rodata
+│   ├── __FUNCTION__$9                                                                             19   0.01%  0x3c017c9b .flash.rodata
+│   ├── __d_vfprintf                                                                             2752   2.13%  0x42008fd4 .text
+│   ├── __double_computeInvPow5                                                                   250   0.19%  0x4200a310 .text
+│   ├── __double_computePow5                                                                      247   0.19%  0x4200a218 .text
+│   ├── __dtoa_engine                                                                            1284   0.99%  0x42009cb4 .text
+│   ├── __dtox_engine                                                                             307   0.24%  0x4200acc4 .text
+│   ├── __file_str_put                                                                             22   0.02%  0x4200ba9c .text
+│   ├── __isnand                                                                                   34   0.03%  0x4200ba3c .text
+│   ├── __isnanf                                                                                   19   0.01%  0x4200ba60 .text
+│   ├── __log10Pow2                                                                                14   0.01%  0x4200a1b8 .text
+│   ├── __log10Pow5                                                                                14   0.01%  0x4200a1c8 .text
+│   ├── __math_inexactf                                                                            36   0.03%  0x4200bab4 .text
+│   ├── __math_invalid                                                                             52   0.04%  0x4200ac44 .text
+│   ├── __math_invalidf                                                                            44   0.03%  0x4200ac98 .text
+│   ├── __math_oflowf                                                                              31   0.02%  0x4200ac78 .text
+│   ├── __math_uflowf                                                                              38   0.03%  0x4200ba74 .text
+│   ├── __pow5Factor                                                                               48   0.04%  0x4200a1e8 .text
+│   ├── __pow5bits                                                                                 16   0.01%  0x4200a1d8 .text
+│   ├── __shiftright128                                                                            48   0.04%  0x4200a40c .text
+│   ├── __ultoa_invert                                                                            105   0.08%  0x42008df0 .text
+│   ├── __umul128                                                                                  67   0.05%  0x4200b9f8 .text
+│   ├── asinf                                                                                     594   0.46%  0x4200a5bc .text
+│   ├── atan2f                                                                                    404   0.31%  0x4200a810 .text
+│   ├── atanf                                                                                     457   0.35%  0x4200adf8 .text
+│   ├── atanhi                                                                                     16   0.01%  0x3c013208 .flash.rodata
+│   ├── atanlo                                                                                     16   0.01%  0x3c0131f8 .flash.rodata
+│   ├── cache_writeback_items_freeze                                                               86   0.07%  0x42006608 .text
+│   ├── div10                                                                                      36   0.03%  0x42009c90 .text
+│   ├── expf                                                                                      474   0.37%  0x4200a9a4 .text
+│   ├── fprintf                                                                                    41   0.03%  0x42008d64 .text
+│   ├── halF                                                                                        8   0.01%  0x3c0131f0 .flash.rodata
+│   ├── ln2HI                                                                                       8   0.01%  0x3c0131e8 .flash.rodata
+│   ├── ln2LO                                                                                       8   0.01%  0x3c0131e0 .flash.rodata
+│   ├── mulShiftAll64                                                                             427   0.33%  0x42009ae4 .text
+│   ├── skip_to_arg                                                                               374   0.29%  0x42008e5c .text
+│   ├── snprintf                                                                                   94   0.07%  0x42008d90 .text
+│   ├── spi_flash_hal_gpspi_supports_direct_read                                                    7   0.01%  0x4037c6c8 .iram0.text
+│   ├── spi_flash_hal_supports_direct_read                                                         18   0.01%  0x4037f8b4 .loader.text
+│   ├── sqrtf                                                                                     194   0.15%  0x4200ab80 .text
+│   ├── sqrtl                                                                                     382   0.30%  0x4200a43c .text
+│   └── vsnprintf                                                                                  79   0.06%  0x42009a94 .text
+├── /                                                                                              20   0.02%  - 
+│   └── Users                                                                                      20   0.02%  - 
+│       └── <user>                                                                                 20   0.02%  - 
+│           └── zephyr-sdk-1.0.1                                                                   20   0.02%  - 
+│               └── gnu                                                                            20   0.02%  - 
+│                   └── xtensa-espressif_esp32s3_zephyr-elf                                        20   0.02%  - 
+│                       └── xtensa-espressif_esp32s3_zephyr-elf                                    20   0.02%  - 
+│                           └── sys-include                                                        20   0.02%  - 
+│                               └── stdlib.h                                                       20   0.02%  - 
+│                                   └── abort                                                      20   0.02%  0x42006998 .text
+├── OUTPUT_DIR                                                                                    166   0.13%  - 
+│   └── zephyr                                                                                    166   0.13%  - 
+│       ├── include                                                                               161   0.12%  - 
+│       │   └── generated                                                                         161   0.12%  - 
+│       │       └── zephyr                                                                        161   0.12%  - 
+│       │           └── syscalls                                                                  161   0.12%  - 
+│       │               ├── kernel.h                                                              124   0.10%  - 
+│       │               │   ├── k_event_post$constprop$0$isra$0                                    16   0.01%  0x42002cf8 .text
+│       │               │   ├── k_mutex_lock$constprop$0$isra$0                                    18   0.01%  0x42001474 .text
+│       │               │   ├── k_mutex_lock$constprop$0$isra$0                                    18   0.01%  0x42003120 .text
+│       │               │   ├── k_mutex_unlock$constprop$0$isra$0                                  14   0.01%  0x42001488 .text
+│       │               │   ├── k_mutex_unlock$constprop$0$isra$0                                  14   0.01%  0x42002d14 .text
+│       │               │   ├── k_mutex_unlock$isra$0                                              14   0.01%  0x42003134 .text
+│       │               │   ├── k_sleep$isra$0                                                     15   0.01%  0x42007430 .text
+│       │               │   └── k_thread_name_set$isra$0                                           15   0.01%  0x420011f4 .text
+│       │               └── log_msg.h                                                              37   0.03%  - 
+│       │                   ├── z_log_msg_simple_create_0                                          18   0.01%  0x42008500 .text
+│       │                   └── z_log_msg_static_create$constprop$0                                19   0.01%  0x40376acc .iram0.text
+│       └── misc                                                                                    5   0.00%  - 
+│           └── generated                                                                           5   0.00%  - 
+│               └── configs.c                                                                       5   0.00%  - 
+│                   └── _ConfigAbsSyms                                                              5   0.00%  0x4200b2ac .text
+├── WORKSPACE                                                                                   57651  44.62%  - 
+│   ├── modules                                                                                 37485  29.01%  - 
+│   │   └── hal                                                                                 37485  29.01%  - 
+│   │       └── espressif                                                                       37485  29.01%  - 
+│   │           ├── components                                                                  33449  25.89%  - 
+│   │           │   ├── bootloader_support                                                        153   0.12%  - 
+│   │           │   │   └── bootloader_flash                                                      153   0.12%  - 
+│   │           │   │       └── src                                                               153   0.12%  - 
+│   │           │   │           └── bootloader_flash_config_esp32s3.c                             153   0.12%  - 
+│   │           │   │               └── bootloader_flash_cs_timing_config                         153   0.12%  0x40374efc .iram0.text
+│   │           │   ├── esp_driver_gpio                                                           452   0.35%  - 
+│   │           │   │   └── src                                                                   452   0.35%  - 
+│   │           │   │       └── rtc_io.c                                                          452   0.35%  - 
+│   │           │   │           ├── rtc_gpio_is_valid_gpio                                         30   0.02%  0x42005084 .text
+│   │           │   │           ├── rtc_gpio_pulldown_dis                                          94   0.07%  0x420051f0 .text
+│   │           │   │           ├── rtc_gpio_pulldown_en                                           94   0.07%  0x42005190 .text
+│   │           │   │           ├── rtc_gpio_pullup_dis                                           140   0.11%  0x42005104 .text
+│   │           │   │           └── rtc_gpio_pullup_en                                             94   0.07%  0x420050a4 .text
+│   │           │   ├── esp_hal_clock                                                             592   0.46%  - 
+│   │           │   │   └── esp32s3                                                               592   0.46%  - 
+│   │           │   │       ├── clk_tree_hal.c                                                    293   0.23%  - 
+│   │           │   │       │   ├── clk_hal_apb_get_freq_hz                                        30   0.02%  0x4200535c .text
+│   │           │   │       │   ├── clk_hal_cpu_get_freq_hz                                       134   0.10%  0x420052d4 .text
+│   │           │   │       │   ├── clk_hal_lp_slow_get_freq_hz                                    34   0.03%  0x42005250 .text
+│   │           │   │       │   ├── clk_hal_soc_root_get_freq_mhz                                  43   0.03%  0x420052a8 .text
+│   │           │   │       │   └── clk_hal_xtal_get_freq_mhz                                      52   0.04%  0x42005274 .text
+│   │           │   │       └── include                                                           299   0.23%  - 
+│   │           │   │           └── hal                                                           299   0.23%  - 
+│   │           │   │               └── clk_gate_ll.h                                             299   0.23%  - 
+│   │           │   │                   ├── periph_ll_disable_clk_set_rst                         150   0.12%  0x42005480 .text
+│   │           │   │                   └── periph_ll_enable_clk_clear_rst                        149   0.12%  0x420053e8 .text
+│   │           │   ├── esp_hal_gpio                                                             1281   0.99%  - 
+│   │           │   │   └── esp32s3                                                              1281   0.99%  - 
+│   │           │   │       └── rtc_io_periph.c                                                  1281   0.99%  - 
+│   │           │   │           ├── rtc_io_desc                                                  1232   0.95%  0x3c0124f0 .flash.rodata
+│   │           │   │           └── rtc_io_num_map                                                 49   0.04%  0x3c017cae .flash.rodata
+│   │           │   ├── esp_hal_gpspi                                                            2605   2.02%  - 
+│   │           │   │   ├── spi_hal.c                                                             289   0.22%  - 
+│   │           │   │   │   └── spi_hal_init                                                      289   0.22%  0x42004564 .text
+│   │           │   │   └── spi_hal_iram.c                                                       2316   1.79%  - 
+│   │           │   │       ├── spi_hal_cal_clock_conf                                            384   0.30%  0x42004988 .text
+│   │           │   │       ├── spi_hal_cal_timing                                                 84   0.07%  0x42004934 .text
+│   │           │   │       ├── spi_hal_enable_data_line                                           55   0.04%  0x42004e8c .text
+│   │           │   │       ├── spi_hal_fetch_result                                               73   0.06%  0x42004ec4 .text
+│   │           │   │       ├── spi_hal_push_tx_buffer                                             70   0.05%  0x4200b554 .text
+│   │           │   │       ├── spi_hal_setup_device                                              683   0.53%  0x42004688 .text
+│   │           │   │       ├── spi_hal_setup_trans                                               898   0.69%  0x42004b08 .text
+│   │           │   │       ├── spi_hal_user_start                                                 54   0.04%  0x4200b50c .text
+│   │           │   │       └── spi_hal_usr_is_done                                                15   0.01%  0x4200b544 .text
+│   │           │   ├── esp_hal_i2c                                                               852   0.66%  - 
+│   │           │   │   ├── i2c_hal.c                                                             566   0.44%  - 
+│   │           │   │   │   ├── _i2c_hal_init                                                      42   0.03%  0x42005058 .text
+│   │           │   │   │   ├── _i2c_hal_set_bus_timing                                           325   0.25%  0x42004f10 .text
+│   │           │   │   │   └── i2c_hal_master_init                                               199   0.15%  0x4200b59c .text
+│   │           │   │   └── i2c_hal_iram.c                                                        286   0.22%  - 
+│   │           │   │       ├── i2c_hal_master_handle_rx_event                                    143   0.11%  0x4037be1c .iram0.text
+│   │           │   │       └── i2c_hal_master_handle_tx_event                                    143   0.11%  0x4037bd8c .iram0.text
+│   │           │   ├── esp_hal_mspi                                                             5250   4.06%  - 
+│   │           │   │   ├── esp32s3                                                                88   0.07%  - 
+│   │           │   │   │   └── include                                                            88   0.07%  - 
+│   │           │   │   │       └── hal                                                            88   0.07%  - 
+│   │           │   │   │           └── gpspi_flash_ll.h                                           88   0.07%  - 
+│   │           │   │   │               └── gpspi_flash_ll_get_buffer_data                         88   0.07%  0x4037c048 .iram0.text
+│   │           │   │   ├── spi_flash_encrypt_hal_iram.c                                          171   0.13%  - 
+│   │           │   │   │   ├── spi_flash_encryption_hal_check                                     14   0.01%  0x4037bbd4 .iram0.text
+│   │           │   │   │   ├── spi_flash_encryption_hal_destroy                                   15   0.01%  0x4037bbc4 .iram0.text
+│   │           │   │   │   ├── spi_flash_encryption_hal_disable                                   23   0.02%  0x4037bb54 .iram0.text
+│   │           │   │   │   ├── spi_flash_encryption_hal_done                                      34   0.03%  0x4037bba0 .iram0.text
+│   │           │   │   │   ├── spi_flash_encryption_hal_enable                                    33   0.03%  0x4037bb30 .iram0.text
+│   │           │   │   │   └── spi_flash_encryption_hal_prepare                                   52   0.04%  0x4037bb6c .iram0.text
+│   │           │   │   ├── spi_flash_hal.c                                                       454   0.35%  - 
+│   │           │   │   │   ├── get_flash_clock_divider                                            51   0.04%  0x4037f6e8 .loader.text
+│   │           │   │   │   ├── spi_flash_hal_init                                                385   0.30%  0x4037f71c .loader.text
+│   │           │   │   │   └── spi_flash_hal_supports_direct_write                                18   0.01%  0x4037f8a0 .loader.text
+│   │           │   │   ├── spi_flash_hal_common.inc                                             3255   2.52%  - 
+│   │           │   │   │   ├── spi_flash_hal_common_command                                      424   0.33%  0x4037b2b0 .iram0.text
+│   │           │   │   │   ├── spi_flash_hal_configure_host_io_mode                              784   0.61%  0x4037afa0 .iram0.text
+│   │           │   │   │   ├── spi_flash_hal_device_config                                       275   0.21%  0x4037b86c .iram0.text
+│   │           │   │   │   ├── spi_flash_hal_gpspi_common_command                                416   0.32%  0x4037c448 .iram0.text
+│   │           │   │   │   ├── spi_flash_hal_gpspi_configure_host_io_mode                        607   0.47%  0x4037c1e8 .iram0.text
+│   │           │   │   │   ├── spi_flash_hal_gpspi_device_config                                 325   0.25%  0x4037c0a0 .iram0.text
+│   │           │   │   │   ├── spi_flash_hal_gpspi_poll_cmd_done                                  15   0.01%  0x4037c6b0 .iram0.text
+│   │           │   │   │   ├── spi_flash_hal_gpspi_read                                          200   0.15%  0x4037c5e8 .iram0.text
+│   │           │   │   │   ├── spi_flash_hal_poll_cmd_done                                        15   0.01%  0x4037b980 .iram0.text
+│   │           │   │   │   └── spi_flash_hal_read                                                194   0.15%  0x4037b458 .iram0.text
+│   │           │   │   ├── spi_flash_hal_gpspi.c                                                  27   0.02%  - 
+│   │           │   │   │   ├── spi_flash_hal_gpspi_check_status                                   20   0.02%  0x4037c6d0 .iram0.text
+│   │           │   │   │   └── spi_flash_hal_gpspi_supports_direct_write                           7   0.01%  0x4037c6c0 .iram0.text
+│   │           │   │   └── spi_flash_hal_iram.c                                                 1255   0.97%  - 
+│   │           │   │       ├── spi_flash_hal_check_status                                         32   0.02%  0x4037bac8 .iram0.text
+│   │           │   │       ├── spi_flash_hal_disable_auto_suspend_mode                           134   0.10%  0x4037b7e4 .iram0.text
+│   │           │   │       ├── spi_flash_hal_erase_block                                         108   0.08%  0x4037ba2c .iram0.text
+│   │           │   │       ├── spi_flash_hal_erase_chip                                           40   0.03%  0x4037b990 .iram0.text
+│   │           │   │       ├── spi_flash_hal_erase_sector                                        115   0.09%  0x4037b9b8 .iram0.text
+│   │           │   │       ├── spi_flash_hal_program_page                                        186   0.14%  0x4037b51c .iram0.text
+│   │           │   │       ├── spi_flash_hal_resume                                               34   0.03%  0x4037bae8 .iram0.text
+│   │           │   │       ├── spi_flash_hal_set_write_protect                                    48   0.04%  0x4037ba98 .iram0.text
+│   │           │   │       ├── spi_flash_hal_setup_auto_suspend_mode                             408   0.32%  0x4037b64c .iram0.text
+│   │           │   │       ├── spi_flash_hal_setup_read_suspend                                  116   0.09%  0x4037b5d8 .iram0.text
+│   │           │   │       └── spi_flash_hal_suspend                                              34   0.03%  0x4037bb0c .iram0.text
+│   │           │   ├── esp_hal_systimer                                                          221   0.17%  - 
+│   │           │   │   └── systimer_hal.c                                                        221   0.17%  - 
+│   │           │   │       ├── systimer_hal_connect_alarm_counter                                 33   0.03%  0x4037bfec .iram0.text
+│   │           │   │       ├── systimer_hal_counter_can_stall_by_cpu                              53   0.04%  0x4037c010 .iram0.text
+│   │           │   │       ├── systimer_hal_enable_counter                                        34   0.03%  0x4037bfc8 .iram0.text
+│   │           │   │       ├── systimer_hal_init                                                  28   0.02%  0x4037bf60 .iram0.text
+│   │           │   │       ├── systimer_hal_select_alarm_mode                                     60   0.05%  0x4037bf7c .iram0.text
+│   │           │   │       └── systimer_hal_set_tick_rate_ops                                     13   0.01%  0x4037bfb8 .iram0.text
+│   │           │   ├── esp_hal_uart                                                             1294   1.00%  - 
+│   │           │   │   ├── uart_hal.c                                                           1109   0.86%  - 
+│   │           │   │   │   ├── uart_hal_get_baudrate                                              56   0.04%  0x4200b320 .text
+│   │           │   │   │   ├── uart_hal_get_data_bit_num                                          17   0.01%  0x4200b3ac .text
+│   │           │   │   │   ├── uart_hal_get_hw_flow_ctrl                                          36   0.03%  0x4200b418 .text
+│   │           │   │   │   ├── uart_hal_get_parity                                                32   0.02%  0x4200b3f8 .text
+│   │           │   │   │   ├── uart_hal_get_sclk                                                  30   0.02%  0x4200b300 .text
+│   │           │   │   │   ├── uart_hal_get_stop_bits                                             17   0.01%  0x4200b378 .text
+│   │           │   │   │   ├── uart_hal_get_symb_len                                              67   0.05%  0x4200b45c .text
+│   │           │   │   │   ├── uart_hal_inverse_signal                                            89   0.07%  0x4200445c .text
+│   │           │   │   │   ├── uart_hal_set_data_bit_num                                          31   0.02%  0x4200b38c .text
+│   │           │   │   │   ├── uart_hal_set_hw_flow_ctrl                                         103   0.08%  0x42004240 .text
+│   │           │   │   │   ├── uart_hal_set_mode                                                 403   0.31%  0x420042c8 .text
+│   │           │   │   │   ├── uart_hal_set_parity                                                53   0.04%  0x4200b3c0 .text
+│   │           │   │   │   ├── uart_hal_set_rx_timeout                                            82   0.06%  0x420044b8 .text
+│   │           │   │   │   ├── uart_hal_set_rxfifo_full_thr                                       29   0.02%  0x4200b43c .text
+│   │           │   │   │   ├── uart_hal_set_stop_bits                                             32   0.02%  0x4200b358 .text
+│   │           │   │   │   └── uart_hal_set_txfifo_empty_thr                                      32   0.02%  0x420042a8 .text
+│   │           │   │   └── uart_hal_iram.c                                                       185   0.14%  - 
+│   │           │   │       ├── uart_hal_read_rxfifo                                               45   0.03%  0x4200b4dc .text
+│   │           │   │       ├── uart_hal_rxfifo_rst                                                41   0.03%  0x42004538 .text
+│   │           │   │       ├── uart_hal_txfifo_rst                                                41   0.03%  0x4200450c .text
+│   │           │   │       └── uart_hal_write_txfifo                                              58   0.04%  0x4200b4a0 .text
+│   │           │   ├── esp_hal_wdt                                                               174   0.13%  - 
+│   │           │   │   └── wdt_hal_iram.c                                                        174   0.13%  - 
+│   │           │   │       ├── wdt_hal_disable                                                    48   0.04%  0x4037bee8 .iram0.text
+│   │           │   │       ├── wdt_hal_set_flashboot_en                                           69   0.05%  0x4037bf18 .iram0.text
+│   │           │   │       ├── wdt_hal_write_protect_disable                                      29   0.02%  0x4037beac .iram0.text
+│   │           │   │       └── wdt_hal_write_protect_enable                                       28   0.02%  0x4037becc .iram0.text
+│   │           │   ├── esp_hw_support                                                           9399   7.27%  - 
+│   │           │   │   ├── clk_ctrl_os.c                                                          90   0.07%  - 
+│   │           │   │   │   ├── periph_rtc_dig_clk8m_enable                                        80   0.06%  0x4200537c .text
+│   │           │   │   │   └── periph_rtc_dig_clk8m_get_freq                                      10   0.01%  0x420053cc .text
+│   │           │   │   ├── esp_clk.c                                                              30   0.02%  - 
+│   │           │   │   │   ├── esp_clk_slowclk_cal_set                                            13   0.01%  0x420053d8 .text
+│   │           │   │   │   └── esp_clk_xtal_freq                                                  17   0.01%  0x40374f98 .iram0.text
+│   │           │   │   ├── mspi                                                                  355   0.27%  - 
+│   │           │   │   │   └── mspi_timing_tuning                                                355   0.27%  - 
+│   │           │   │   │       ├── mspi_timing_tuning.c                                          190   0.15%  - 
+│   │           │   │   │       │   ├── mspi_timing_change_speed_mode_cache_safe                   28   0.02%  0x4037f140 .iram0.text
+│   │           │   │   │       │   ├── mspi_timing_enter_high_speed_mode                          18   0.01%  0x4037f12c .iram0.text
+│   │           │   │   │       │   ├── mspi_timing_enter_low_speed_mode                           28   0.02%  0x4037f110 .iram0.text
+│   │           │   │   │       │   ├── mspi_timing_flash_tuning                                    5   0.00%  0x4037f1c8 .iram0.text
+│   │           │   │   │       │   ├── mspi_timing_set_pin_drive_strength                         95   0.07%  0x4037f168 .iram0.text
+│   │           │   │   │       │   ├── spi_flash_timing_is_tuned                                   7   0.01%  0x4037f1d0 .iram0.text
+│   │           │   │   │       │   └── spi_timing_get_flash_timing_param                           9   0.01%  0x4037f15c .iram0.text
+│   │           │   │   │       └── port                                                          165   0.13%  - 
+│   │           │   │   │           └── esp32s3                                                   165   0.13%  - 
+│   │           │   │   │               └── mspi_timing_config.c                                  165   0.13%  - 
+│   │           │   │   │                   ├── mspi_timing_config_set_flash_clock                 90   0.07%  0x4037f068 .iram0.text
+│   │           │   │   │                   └── mspi_timing_config_set_psram_clock                 75   0.06%  0x4037f0c4 .iram0.text
+│   │           │   │   ├── periph_ctrl.c                                                        1707   1.32%  - 
+│   │           │   │   │   ├── non_shared_periph_module_disable                                  380   0.29%  0x420059fc .text
+│   │           │   │   │   ├── non_shared_periph_module_enable                                  1101   0.85%  0x420055ac .text
+│   │           │   │   │   ├── periph_module_disable                                              52   0.04%  0x42005578 .text
+│   │           │   │   │   ├── periph_module_enable                                               50   0.04%  0x42005544 .text
+│   │           │   │   │   ├── periph_rcc_acquire_enter                                           19   0.01%  0x42005518 .text
+│   │           │   │   │   ├── periph_rcc_acquire_exit                                            22   0.02%  0x4200552c .text
+│   │           │   │   │   ├── periph_rcc_enter                                                   39   0.03%  0x40374fac .iram0.text
+│   │           │   │   │   └── periph_rcc_exit                                                    44   0.03%  0x40374fd4 .iram0.text
+│   │           │   │   ├── port                                                                 6617   5.12%  - 
+│   │           │   │   │   ├── esp32s3                                                          6321   4.89%  - 
+│   │           │   │   │   │   ├── esp_clk_tree.c                                                238   0.18%  - 
+│   │           │   │   │   │   │   └── esp_clk_tree_src_get_freq_hz                              238   0.18%  0x42005b78 .text
+│   │           │   │   │   │   ├── esp_cpu_intr.c                                                562   0.43%  - 
+│   │           │   │   │   │   │   ├── esp_cpu_intr_get_desc                                      50   0.04%  0x42005c68 .text
+│   │           │   │   │   │   │   └── intr_desc_table                                           512   0.40%  0x3c012b2c .flash.rodata
+│   │           │   │   │   │   ├── rtc_clk.c                                                    2273   1.76%  - 
+│   │           │   │   │   │   │   ├── rtc_clk_32k_enable                                        206   0.16%  0x4037e3f4 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_32k_enable_external                                89   0.07%  0x4037e4c4 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_8m_divider_set                                     68   0.05%  0x4037eab0 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_8m_enable                                         126   0.10%  0x4037e520 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_apb_freq_update                                    10   0.01%  0x403750f0 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_cpu_freq_get_config                               185   0.14%  0x40375034 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_cpu_freq_mhz_to_config                             86   0.07%  0x4037e69c .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_cpu_freq_set_config                               455   0.35%  0x4037e878 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_cpu_freq_set_xtal                                  37   0.03%  0x4037ea40 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_cpu_freq_to_pll_mhz                               347   0.27%  0x4037e71c .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_cpu_freq_to_xtal                                  173   0.13%  0x403750fc .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_cpu_set_to_default_config                          15   0.01%  0x403751ac .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_divider_set                                        70   0.05%  0x4037ea68 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_fast_src_set                                       66   0.05%  0x4037e658 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_slow_src_get                                       16   0.01%  0x4037e648 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_slow_src_set                                      168   0.13%  0x4037e5a0 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_xtal_freq_get                                      52   0.04%  0x40375000 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_xtal_freq_update                                   40   0.03%  0x4037e6f4 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_dig_clk8m_disable                                      32   0.02%  0x4037eb14 .iram0.text
+│   │           │   │   │   │   │   └── rtc_dig_clk8m_enable                                       32   0.02%  0x4037eaf4 .iram0.text
+│   │           │   │   │   │   ├── rtc_init.c                                                   1881   1.46%  - 
+│   │           │   │   │   │   │   ├── get_rtc_dbias_by_efuse$constprop$0                        170   0.13%  0x42005c9c .text
+│   │           │   │   │   │   │   └── rtc_init                                                 1711   1.32%  0x42005d48 .text
+│   │           │   │   │   │   ├── rtc_sleep.c                                                   393   0.30%  - 
+│   │           │   │   │   │   │   └── rtc_sleep_pu                                              393   0.30%  0x4037eb34 .iram0.text
+│   │           │   │   │   │   ├── rtc_time.c                                                    900   0.70%  - 
+│   │           │   │   │   │   │   ├── rtc_clk_cal                                               168   0.13%  0x4037eee0 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_cal_internal                                      542   0.42%  0x4037ecc0 .iram0.text
+│   │           │   │   │   │   │   ├── rtc_clk_freq_cal                                           28   0.02%  0x4037f02c .iram0.text
+│   │           │   │   │   │   │   ├── rtc_time_get                                               42   0.03%  0x4037f000 .iram0.text
+│   │           │   │   │   │   │   └── rtc_time_us_to_slowclk                                    120   0.09%  0x4037ef88 .iram0.text
+│   │           │   │   │   │   ├── sar_periph_ctrl.c                                              44   0.03%  - 
+│   │           │   │   │   │   │   └── sar_periph_ctrl_init                                       44   0.03%  0x420063f8 .text
+│   │           │   │   │   │   └── systimer.c                                                     30   0.02%  - 
+│   │           │   │   │   │       ├── systimer_ticks_to_us                                       14   0.01%  0x4037f048 .iram0.text
+│   │           │   │   │   │       └── systimer_us_to_ticks                                       16   0.01%  0x4037f058 .iram0.text
+│   │           │   │   │   └── esp_clk_tree_common.c                                             296   0.23%  - 
+│   │           │   │   │       ├── esp_clk_tree_lp_fast_get_freq_hz                               57   0.04%  0x42006518 .text
+│   │           │   │   │       ├── esp_clk_tree_lp_slow_get_freq_hz                               66   0.05%  0x420064c0 .text
+│   │           │   │   │       ├── esp_clk_tree_rc_fast_d256_get_freq_hz                          75   0.06%  0x42006424 .text
+│   │           │   │   │       ├── esp_clk_tree_rc_fast_get_freq_hz                               19   0.01%  0x42006504 .text
+│   │           │   │   │       └── esp_clk_tree_xtal32k_get_freq_hz                               79   0.06%  0x42006470 .text
+│   │           │   │   ├── regi2c_ctrl.c                                                         307   0.24%  - 
+│   │           │   │   │   ├── regi2c_ctrl_read_reg_mask                                          37   0.03%  0x4037f1d8 .iram0.text
+│   │           │   │   │   ├── regi2c_ctrl_write_reg                                              32   0.02%  0x4037f200 .iram0.text
+│   │           │   │   │   ├── regi2c_ctrl_write_reg_mask                                         38   0.03%  0x4037f220 .iram0.text
+│   │           │   │   │   ├── regi2c_enter_critical                                              39   0.03%  0x403751bc .iram0.text
+│   │           │   │   │   ├── regi2c_exit_critical                                               44   0.03%  0x403751e4 .iram0.text
+│   │           │   │   │   ├── regi2c_saradc_disable                                              52   0.04%  0x4037f28c .iram0.text
+│   │           │   │   │   └── regi2c_saradc_enable                                               65   0.05%  0x4037f248 .iram0.text
+│   │           │   │   ├── rtc_module.c                                                           83   0.06%  - 
+│   │           │   │   │   ├── rtc_isr_noniram_disable                                            52   0.04%  0x40375210 .iram0.text
+│   │           │   │   │   └── rtc_isr_noniram_enable                                             31   0.02%  0x40375244 .iram0.text
+│   │           │   │   └── sleep_modes.c                                                         210   0.16%  - 
+│   │           │   │       ├── esp_sleep_sub_mode_config                                          82   0.06%  0x42006554 .text
+│   │           │   │       ├── esp_sleep_sub_mode_dump_config                                     50   0.04%  0x420065d4 .text
+│   │           │   │       ├── esp_sleep_sub_mode_force_disable                                   42   0.03%  0x420065a8 .text
+│   │           │   │       └── s_submode2str                                                      36   0.03%  0x3c012d2c .flash.rodata
+│   │           │   ├── esp_mm                                                                    834   0.65%  - 
+│   │           │   │   ├── esp_cache_msync.c                                                     330   0.26%  - 
+│   │           │   │   │   ├── esp_cache_msync                                                   301   0.23%  0x4037f550 .iram0.text
+│   │           │   │   │   ├── esp_cache_sync_ops_enter_critical_section                          13   0.01%  0x4037f530 .iram0.text
+│   │           │   │   │   └── esp_cache_sync_ops_exit_critical_section                           16   0.01%  0x4037f540 .iram0.text
+│   │           │   │   ├── esp_cache_utils.c                                                      60   0.05%  - 
+│   │           │   │   │   ├── esp_cache_freeze_ext_mem_cache                                     15   0.01%  0x4037f510 .iram0.text
+│   │           │   │   │   ├── esp_cache_resume_ext_mem_cache                                     15   0.01%  0x4037f500 .iram0.text
+│   │           │   │   │   ├── esp_cache_suspend_ext_mem_cache                                    15   0.01%  0x4037f4f0 .iram0.text
+│   │           │   │   │   └── esp_cache_unfreeze_ext_mem_cache                                   15   0.01%  0x4037f520 .iram0.text
+│   │           │   │   ├── esp_mmu_map.c                                                         420   0.33%  - 
+│   │           │   │   │   ├── esp_mmu_map_init                                                  292   0.23%  0x4037aca8 .iram0.text
+│   │           │   │   │   ├── esp_mmu_paddr_find_caps                                            90   0.07%  0x40375264 .iram0.text
+│   │           │   │   │   └── s_get_bus_mask                                                     38   0.03%  0x4037ac80 .iram0.text
+│   │           │   │   └── port                                                                   24   0.02%  - 
+│   │           │   │       └── esp32s3                                                            24   0.02%  - 
+│   │           │   │           └── ext_mem_layout.c                                               24   0.02%  - 
+│   │           │   │               └── g_mmu_mem_regions                                          24   0.02%  0x3c012d50 .flash.rodata
+│   │           │   ├── esp_rom                                                                   564   0.44%  - 
+│   │           │   │   └── patches                                                               564   0.44%  - 
+│   │           │   │       ├── esp_rom_cache_esp32s2_esp32s3.c                                   271   0.21%  - 
+│   │           │   │       │   ├── Cache_Freeze_DCache_Enable                                     36   0.03%  0x4037f31c .iram0.text
+│   │           │   │       │   ├── Cache_Freeze_ICache_Enable                                     28   0.02%  0x4037f300 .iram0.text
+│   │           │   │       │   ├── Cache_Suspend_DCache                                           36   0.03%  0x4037f2dc .iram0.text
+│   │           │   │       │   ├── Cache_Suspend_ICache                                           27   0.02%  0x4037f2c0 .iram0.text
+│   │           │   │       │   └── Cache_WriteBack_Addr                                          144   0.11%  0x4037f340 .iram0.text
+│   │           │   │       ├── esp_rom_serial_output.c                                            17   0.01%  - 
+│   │           │   │       │   └── esp_rom_output_switch_buffer                                   17   0.01%  0x403752c0 .iram0.text
+│   │           │   │       ├── esp_rom_spiflash.c                                                230   0.18%  - 
+│   │           │   │       │   └── esp_rom_opiflash_cache_mode_config                            230   0.18%  0x4037f3d8 .iram0.text
+│   │           │   │       └── esp_rom_sys.c                                                      46   0.04%  - 
+│   │           │   │           └── esp_rom_install_channel_putc                                   46   0.04%  0x4037f4c0 .iram0.text
+│   │           │   ├── esp_system                                                                522   0.40%  - 
+│   │           │   │   └── port                                                                  522   0.40%  - 
+│   │           │   │       └── soc                                                               522   0.40%  - 
+│   │           │   │           └── esp32s3                                                       522   0.40%  - 
+│   │           │   │               ├── clk.c                                                     372   0.29%  - 
+│   │           │   │               │   ├── esp_perip_clk_init                                    328   0.25%  0x4200668c .text
+│   │           │   │               │   └── esp_rtc_init                                           44   0.03%  0x42006660 .text
+│   │           │   │               └── reset_reason.c                                            150   0.12%  - 
+│   │           │   │                   ├── esp_reset_reason_get_hint                              28   0.02%  0x420067d4 .text
+│   │           │   │                   └── esp_reset_reason_init                                 122   0.09%  0x420067f0 .text
+│   │           │   ├── esp_timer                                                                 178   0.14%  - 
+│   │           │   │   └── src                                                                   178   0.14%  - 
+│   │           │   │       ├── esp_timer_impl_systimer.c                                         168   0.13%  - 
+│   │           │   │       │   └── esp_timer_impl_early_init                                     168   0.13%  0x4200686c .text
+│   │           │   │       └── esp_timer_init.c                                                   10   0.01%  - 
+│   │           │   │           └── esp_timer_early_init                                           10   0.01%  0x42006914 .text
+│   │           │   ├── hal                                                                       778   0.60%  - 
+│   │           │   │   ├── cache_hal.c                                                           407   0.31%  - 
+│   │           │   │   │   ├── cache_hal_disable                                                  31   0.02%  0x4037bc28 .iram0.text
+│   │           │   │   │   ├── cache_hal_enable                                                   46   0.04%  0x4037bc48 .iram0.text
+│   │           │   │   │   ├── cache_hal_freeze                                                   28   0.02%  0x4037bd34 .iram0.text
+│   │           │   │   │   ├── cache_hal_get_cache_line_size                                      27   0.02%  0x4037bd70 .iram0.text
+│   │           │   │   │   ├── cache_hal_invalidate_addr                                          35   0.03%  0x4037bcf0 .iram0.text
+│   │           │   │   │   ├── cache_hal_resume                                                   46   0.04%  0x4037bc94 .iram0.text
+│   │           │   │   │   ├── cache_hal_suspend                                                  25   0.02%  0x4037bc78 .iram0.text
+│   │           │   │   │   ├── cache_hal_unfreeze                                                 31   0.02%  0x4037bd50 .iram0.text
+│   │           │   │   │   ├── cache_hal_vaddr_to_cache_level_id                                  41   0.03%  0x4037bcc4 .iram0.text
+│   │           │   │   │   ├── cache_hal_vaddr_to_cache_level_id$part$0                           66   0.05%  0x4037bbe4 .iram0.text
+│   │           │   │   │   └── cache_hal_writeback_addr                                           31   0.02%  0x4037bd14 .iram0.text
+│   │           │   │   ├── efuse_hal.c                                                            24   0.02%  - 
+│   │           │   │   │   └── efuse_hal_chip_revision                                            24   0.02%  0x40375350 .iram0.text
+│   │           │   │   ├── esp32s3                                                               122   0.09%  - 
+│   │           │   │   │   └── efuse_hal.c                                                       122   0.09%  - 
+│   │           │   │   │       ├── efuse_hal_get_major_chip_version                               64   0.05%  0x403752d4 .iram0.text
+│   │           │   │   │       └── efuse_hal_get_minor_chip_version                               58   0.04%  0x40375314 .iram0.text
+│   │           │   │   └── mmu_hal.c                                                             225   0.17%  - 
+│   │           │   │       ├── mmu_hal_ctx_init                                                   14   0.01%  0x4037aeb8 .iram0.text
+│   │           │   │       ├── mmu_hal_map_region                                                 66   0.05%  0x4037af5c .iram0.text
+│   │           │   │       ├── mmu_hal_paddr_to_vaddr                                             93   0.07%  0x4037aefc .iram0.text
+│   │           │   │       └── mmu_hal_unmap_all                                                  52   0.04%  0x4037aec8 .iram0.text
+│   │           │   ├── soc                                                                       196   0.15%  - 
+│   │           │   │   └── esp32s3                                                               196   0.15%  - 
+│   │           │   │       └── gpio_periph.c                                                     196   0.15%  - 
+│   │           │   │           └── GPIO_PIN_MUX_REG                                              196   0.15%  0x3c012dc0 .flash.rodata
+│   │           │   └── spi_flash                                                                8104   6.27%  - 
+│   │           │       ├── cache_utils.c                                                         143   0.11%  - 
+│   │           │       │   ├── esp_config_data_cache_mode                                         33   0.03%  0x40374ed8 .iram0.text
+│   │           │       │   ├── esp_config_instruction_cache_mode                                  60   0.05%  0x40374e9c .iram0.text
+│   │           │       │   ├── spi_flash_disable_interrupts_caches_and_other_cpu                  21   0.02%  0x40374e6c .iram0.text
+│   │           │       │   ├── spi_flash_enable_interrupts_caches_and_other_cpu                   24   0.02%  0x40374e84 .iram0.text
+│   │           │       │   └── spi_flash_init_lock                                                 5   0.00%  0x4037f3d0 .iram0.text
+│   │           │       ├── esp32s3                                                               491   0.38%  - 
+│   │           │       │   └── spi_flash_oct_flash_init.c                                        491   0.38%  - 
+│   │           │       │       ├── esp_opiflash_init                                              91   0.07%  0x4037e000 .iram0.text
+│   │           │       │       ├── s_flash_init_mxic                                             316   0.24%  0x4037dec4 .iram0.text
+│   │           │       │       ├── s_mxic_set_required_regs                                       30   0.02%  0x4037dea4 .iram0.text
+│   │           │       │       └── s_probe_mxic_chip                                              54   0.04%  0x4037de6c .iram0.text
+│   │           │       ├── esp_flash_api.c                                                       850   0.66%  - 
+│   │           │       │   ├── check_chip_pointer_default                                         31   0.02%  0x4037e0f8 .iram0.text
+│   │           │       │   ├── detect_spi_flash_chip                                             100   0.08%  0x4037e160 .iram0.text
+│   │           │       │   ├── esp_flash_get_physical_size                                        94   0.07%  0x4037e1e8 .iram0.text
+│   │           │       │   ├── esp_flash_init_main                                               288   0.22%  0x4037e268 .iram0.text
+│   │           │       │   ├── esp_flash_is_quad_mode                                             30   0.02%  0x4037e248 .iram0.text
+│   │           │       │   ├── esp_flash_read_chip_id                                             16   0.01%  0x4037e1d8 .iram0.text
+│   │           │       │   ├── flash_end_flush_cache                                              70   0.05%  0x4037e118 .iram0.text
+│   │           │       │   ├── read_id_core                                                       98   0.08%  0x40374d08 .iram0.text
+│   │           │       │   ├── spiflash_end_default                                               31   0.02%  0x4037e3d4 .iram0.text
+│   │           │       │   ├── spiflash_start_core                                                75   0.06%  0x4037e388 .iram0.text
+│   │           │       │   └── spiflash_start_default                                             17   0.01%  0x4037e1c4 .iram0.text
+│   │           │       ├── esp_flash_spi_init.c                                                  301   0.23%  - 
+│   │           │       │   ├── TAG                                                                10   0.01%  0x3fc91aae .loader.data
+│   │           │       │   ├── esp_flash_app_init                                                 23   0.02%  0x4037f9d4 .loader.text
+│   │           │       │   └── esp_flash_init_default_chip                                       268   0.21%  0x4037f8c8 .loader.text
+│   │           │       ├── flash_mmap.c                                                          125   0.10%  - 
+│   │           │       │   └── spi_flash_check_and_flush_cache                                   125   0.10%  0x40374d6c .iram0.text
+│   │           │       ├── flash_ops.c                                                            64   0.05%  - 
+│   │           │       │   ├── esp_mspi_32bit_address_flash_feature_check                          7   0.01%  0x403765a4 .iram0.text
+│   │           │       │   ├── esp_mspi_pin_init                                                  21   0.02%  0x40374df8 .iram0.text
+│   │           │       │   ├── spi_flash_guard_set                                                10   0.01%  0x40374dec .iram0.text
+│   │           │       │   └── spi_flash_init_chip_state                                          26   0.02%  0x40374e10 .iram0.text
+│   │           │       ├── memspi_host_driver.c                                                  636   0.49%  - 
+│   │           │       │   ├── memspi_host_erase_block                                            55   0.04%  0x4037dd40 .iram0.text
+│   │           │       │   ├── memspi_host_erase_chip                                             35   0.03%  0x4037dc1c .iram0.text
+│   │           │       │   ├── memspi_host_erase_sector                                           54   0.04%  0x4037dd08 .iram0.text
+│   │           │       │   ├── memspi_host_flush_cache                                            25   0.02%  0x4037dcec .iram0.text
+│   │           │       │   ├── memspi_host_init_pointers                                          84   0.07%  0x4037ddb8 .iram0.text
+│   │           │       │   ├── memspi_host_program_page                                           62   0.05%  0x4037dd78 .iram0.text
+│   │           │       │   ├── memspi_host_read_data_slicer                                       42   0.03%  0x4037de40 .iram0.text
+│   │           │       │   ├── memspi_host_read_id_hs                                            126   0.10%  0x4037dc6c .iram0.text
+│   │           │       │   ├── memspi_host_read_status_hs                                         58   0.04%  0x4037dbe0 .iram0.text
+│   │           │       │   ├── memspi_host_set_write_protect                                      44   0.03%  0x4037dc40 .iram0.text
+│   │           │       │   └── memspi_host_write_data_slicer                                      51   0.04%  0x4037de0c .iram0.text
+│   │           │       ├── spi_flash_chip_boya.c                                                  41   0.03%  - 
+│   │           │       │   ├── spi_flash_chip_boya_get_caps                                        7   0.01%  0x4037c708 .iram0.text
+│   │           │       │   └── spi_flash_chip_boya_probe                                          34   0.03%  0x4037c6e4 .iram0.text
+│   │           │       ├── spi_flash_chip_drivers.c                                                5   0.00%  - 
+│   │           │       │   └── spi_flash_chip_list_check                                           5   0.00%  0x4200b2f8 .text
+│   │           │       ├── spi_flash_chip_gd.c                                                   242   0.19%  - 
+│   │           │       │   ├── spi_flash_chip_gd_detect_size                                      52   0.04%  0x4037c798 .iram0.text
+│   │           │       │   ├── spi_flash_chip_gd_get_caps                                         20   0.02%  0x4037c784 .iram0.text
+│   │           │       │   ├── spi_flash_chip_gd_get_io_mode                                      26   0.02%  0x4037c730 .iram0.text
+│   │           │       │   ├── spi_flash_chip_gd_probe                                            59   0.05%  0x4037c7cc .iram0.text
+│   │           │       │   ├── spi_flash_chip_gd_set_io_mode                                      56   0.04%  0x4037c74c .iram0.text
+│   │           │       │   └── spi_flash_chip_gd_suspend_cmd_conf                                 29   0.02%  0x4037c710 .iram0.text
+│   │           │       ├── spi_flash_chip_generic.c                                             2571   1.99%  - 
+│   │           │       │   ├── spi_flash_chip_generic_config_host_io_mode                        246   0.19%  0x4037c860 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_detect_size                                 67   0.05%  0x4037d07c .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_erase_block                                194   0.15%  0x4037cd40 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_erase_chip                                 134   0.10%  0x4037d0c8 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_erase_sector                               194   0.15%  0x4037ce04 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_get_caps                                   105   0.08%  0x4037c958 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_get_io_mode                                 26   0.02%  0x4037cf80 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_get_write_protect                           44   0.03%  0x4037cb0c .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_page_program                               168   0.13%  0x4037cec8 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_probe                                        7   0.01%  0x4037d0c0 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_read                                       147   0.11%  0x4037c9e4 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_read_reg                                    18   0.01%  0x4037d1a0 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_read_unique_id                             108   0.08%  0x4037cb7c .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_read_unique_id_none                          8   0.01%  0x4037d234 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_reset                                       85   0.07%  0x4037c808 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_set_io_mode                                 24   0.02%  0x4037d064 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_set_write_protect                           79   0.06%  0x4037d150 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_suspend_cmd_conf                            29   0.02%  0x4037c9c4 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_wait_idle                                  126   0.10%  0x4037d1b4 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_write                                      148   0.11%  0x4037ca78 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_write_encrypted                            168   0.13%  0x4037cbe8 .iram0.text
+│   │           │       │   ├── spi_flash_chip_generic_yield                                       66   0.05%  0x4037cb38 .iram0.text
+│   │           │       │   ├── spi_flash_common_read_qe_sr$constprop$0$isra$0                     52   0.04%  0x4037cc90 .iram0.text
+│   │           │       │   ├── spi_flash_common_read_status_16b_rdsr_rdsr2                        52   0.04%  0x4037ccc4 .iram0.text
+│   │           │       │   ├── spi_flash_common_read_status_8b_rdsr                               16   0.01%  0x4037cf9c .iram0.text
+│   │           │       │   ├── spi_flash_common_read_status_8b_rdsr2                              16   0.01%  0x4037cf70 .iram0.text
+│   │           │       │   ├── spi_flash_common_set_io_mode                                      135   0.10%  0x4037cfdc .iram0.text
+│   │           │       │   ├── spi_flash_common_write_qe_sr$isra$0                                46   0.04%  0x4037ccf8 .iram0.text
+│   │           │       │   ├── spi_flash_common_write_status_16b_wrsr                             21   0.02%  0x4037cd28 .iram0.text
+│   │           │       │   ├── spi_flash_common_write_status_8b_wrsr                              21   0.02%  0x4037cfac .iram0.text
+│   │           │       │   └── spi_flash_common_write_status_8b_wrsr2                             21   0.02%  0x4037cfc4 .iram0.text
+│   │           │       ├── spi_flash_chip_issi.c                                                  89   0.07%  - 
+│   │           │       │   ├── spi_flash_chip_issi_get_caps                                        7   0.01%  0x4037d290 .iram0.text
+│   │           │       │   ├── spi_flash_chip_issi_get_io_mode                                    26   0.02%  0x4037d250 .iram0.text
+│   │           │       │   ├── spi_flash_chip_issi_probe                                          36   0.03%  0x4037d26c .iram0.text
+│   │           │       │   └── spi_flash_chip_issi_set_io_mode                                    20   0.02%  0x4037d23c .iram0.text
+│   │           │       ├── spi_flash_chip_mxic.c                                                 102   0.08%  - 
+│   │           │       │   ├── spi_flash_chip_mxic_detect_size                                    67   0.05%  0x4037d2b4 .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_get_caps                                        7   0.01%  0x4037d2f8 .iram0.text
+│   │           │       │   └── spi_flash_chip_mxic_probe                                          28   0.02%  0x4037d298 .iram0.text
+│   │           │       ├── spi_flash_chip_mxic_opi.c                                            1396   1.08%  - 
+│   │           │       │   ├── spi_flash_chip_mxic_opi_detect_size                                52   0.04%  0x4037d808 .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_erase_block                               137   0.11%  0x4037d480 .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_erase_chip                                134   0.10%  0x4037d36c .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_erase_sector                              137   0.11%  0x4037d3f4 .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_get_caps                                    7   0.01%  0x4037d83c .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_get_io_mode                               118   0.09%  0x4037d718 .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_get_write_protect                          44   0.03%  0x4037d5d0 .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_page_program                              136   0.11%  0x4037d690 .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_probe                                      28   0.02%  0x4037d7ec .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_read_id                                   195   0.15%  0x4037d50c .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_read_reg                                   91   0.07%  0x4037d790 .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_set_write_protect                         106   0.08%  0x4037d300 .iram0.text
+│   │           │       │   ├── spi_flash_chip_mxic_opi_write                                     148   0.11%  0x4037d5fc .iram0.text
+│   │           │       │   ├── spi_flash_chip_xmic_opi_config_host_io_mode                        56   0.04%  0x4037d84c .iram0.text
+│   │           │       │   └── spi_flash_chip_xmic_opi_set_io_mode                                 7   0.01%  0x4037d844 .iram0.text
+│   │           │       ├── spi_flash_chip_th.c                                                    41   0.03%  - 
+│   │           │       │   ├── spi_flash_chip_th_get_caps                                          7   0.01%  0x4037d8a8 .iram0.text
+│   │           │       │   └── spi_flash_chip_th_probe                                            34   0.03%  0x4037d884 .iram0.text
+│   │           │       ├── spi_flash_chip_winbond.c                                              808   0.63%  - 
+│   │           │       │   ├── spi_flash_chip_winbond_erase_block                                224   0.17%  0x4037d964 .iram0.text
+│   │           │       │   ├── spi_flash_chip_winbond_erase_sector                               220   0.17%  0x4037da44 .iram0.text
+│   │           │       │   ├── spi_flash_chip_winbond_get_caps                                    20   0.02%  0x4037dbcc .iram0.text
+│   │           │       │   ├── spi_flash_chip_winbond_page_program                               149   0.12%  0x4037db20 .iram0.text
+│   │           │       │   ├── spi_flash_chip_winbond_probe                                       19   0.01%  0x4037dbb8 .iram0.text
+│   │           │       │   ├── spi_flash_chip_winbond_read                                       147   0.11%  0x4037d8d0 .iram0.text
+│   │           │       │   └── spi_flash_chip_winbond_suspend_cmd_conf                            29   0.02%  0x4037d8b0 .iram0.text
+│   │           │       ├── spi_flash_os_func_app.c                                               149   0.12%  - 
+│   │           │       │   ├── delay_us                                                           16   0.01%  0x4037e0a0 .iram0.text
+│   │           │       │   ├── esp_flash_app_enable_os_functions                                  27   0.02%  0x4037e0c4 .iram0.text
+│   │           │       │   ├── get_buffer_malloc                                                  29   0.02%  0x4037e05c .iram0.text
+│   │           │       │   ├── main_flash_region_protected                                         7   0.01%  0x4037e0e0 .iram0.text
+│   │           │       │   ├── release_buffer_malloc                                              10   0.01%  0x4037e094 .iram0.text
+│   │           │       │   ├── spi1_end                                                           10   0.01%  0x40374e54 .iram0.text
+│   │           │       │   ├── spi1_start                                                         12   0.01%  0x40374e60 .iram0.text
+│   │           │       │   ├── spi_flash_os_check_yield                                           21   0.02%  0x4037e07c .iram0.text
+│   │           │       │   └── spi_flash_os_yield                                                 17   0.01%  0x4037e0b0 .iram0.text
+│   │           │       └── spi_flash_os_func_noos.c                                               50   0.04%  - 
+│   │           │           ├── delay_us                                                           16   0.01%  0x4037e0e8 .iram0.text
+│   │           │           ├── end                                                                17   0.01%  0x40374e2c .iram0.text
+│   │           │           └── start                                                              17   0.01%  0x40374e40 .iram0.text
+│   │           └── zephyr                                                                       4036   3.12%  - 
+│   │               ├── common                                                                    394   0.30%  - 
+│   │               │   ├── console_init.c                                                         36   0.03%  - 
+│   │               │   │   └── esp_console_init                                                   36   0.03%  0x4037a48c .iram0.text
+│   │               │   ├── flash_init.c                                                           66   0.05%  - 
+│   │               │   │   ├── esp_flash_config                                                   50   0.04%  0x4037a1f4 .iram0.text
+│   │               │   │   └── flash_is_octal_mode_enabled                                        16   0.01%  0x4037a1e4 .iram0.text
+│   │               │   └── soc_init.c                                                            292   0.23%  - 
+│   │               │       ├── check_bootloader_validity                                         146   0.11%  0x4037a548 .iram0.text
+│   │               │       ├── config_wdt                                                         66   0.05%  0x4037a504 .iram0.text
+│   │               │       ├── print_banner                                                       42   0.03%  0x4037a4b0 .iram0.text
+│   │               │       └── read_bootloader_header                                             38   0.03%  0x4037a4dc .iram0.text
+│   │               ├── esp32s3                                                                  2182   1.69%  - 
+│   │               │   └── src                                                                  2182   1.69%  - 
+│   │               │       ├── soc_flash_init.c                                                  600   0.46%  - 
+│   │               │       │   ├── configure_spi_pins                                            122   0.09%  0x4037a228 .iram0.text
+│   │               │       │   ├── flash_cs_timing_config                                        153   0.12%  0x4037a2dc .iram0.text
+│   │               │       │   ├── flash_dummy_config                                             13   0.01%  0x4037a2cc .iram0.text
+│   │               │       │   ├── flash_set_dummy_out                                            40   0.03%  0x4037a2a4 .iram0.text
+│   │               │       │   ├── flash_update_id                                                18   0.01%  0x4037a478 .iram0.text
+│   │               │       │   └── init_spi_flash                                                254   0.20%  0x4037a378 .iram0.text
+│   │               │       ├── soc_init.c                                                        542   0.42%  - 
+│   │               │       │   ├── ana_clock_glitch_reset_config                                  58   0.04%  0x4037a618 .iram0.text
+│   │               │       │   ├── ana_reset_config                                               58   0.04%  0x4037a654 .iram0.text
+│   │               │       │   ├── ana_super_wdt_reset_config                                     59   0.05%  0x4037a5dc .iram0.text
+│   │               │       │   ├── bootloader_clock_configure                                    130   0.10%  0x4037a77c .iram0.text
+│   │               │       │   ├── check_wdt_reset                                                46   0.04%  0x4037a74c .iram0.text
+│   │               │       │   ├── soc_hw_init                                                     5   0.00%  0x4037a800 .iram0.text
+│   │               │       │   ├── super_wdt_auto_feed                                            44   0.03%  0x4037a690 .iram0.text
+│   │               │       │   ├── wdt_reset_cpu0_info_enable                                     60   0.05%  0x4037a710 .iram0.text
+│   │               │       │   └── wdt_reset_info_dump                                            82   0.06%  0x4037a6bc .iram0.text
+│   │               │       └── soc_random.c                                                     1040   0.80%  - 
+│   │               │           ├── soc_random_disable                                            373   0.29%  0x4037ab08 .iram0.text
+│   │               │           └── soc_random_enable                                             667   0.52%  0x4037a86c .iram0.text
+│   │               └── port                                                                     1460   1.13%  - 
+│   │                   └── bootloader                                                           1460   1.13%  - 
+│   │                       └── bootloader_flash.c                                               1460   1.13%  - 
+│   │                           ├── bootloader_enable_wp                                           19   0.01%  0x4037aea4 .iram0.text
+│   │                           ├── bootloader_execute_flash_command                               32   0.02%  0x403755a8 .iram0.text
+│   │                           ├── bootloader_flash_execute_command_common                       574   0.44%  0x40375368 .iram0.text
+│   │                           ├── bootloader_flash_is_octal_mode_enabled                         16   0.01%  0x403757e0 .iram0.text
+│   │                           ├── bootloader_flash_read_sfdp                                     33   0.03%  0x40375700 .iram0.text
+│   │                           ├── bootloader_flash_unlock_default                               312   0.24%  0x403755c8 .iram0.text
+│   │                           ├── bootloader_flash_xmc_startup                                  150   0.12%  0x40375748 .iram0.text
+│   │                           ├── bootloader_read_flash_id                                       36   0.03%  0x40375724 .iram0.text
+│   │                           ├── esp_rom_flash_read                                            213   0.16%  0x4037adcc .iram0.text
+│   │                           └── is_xmc_chip_strict                                             75   0.06%  0x403765ac .iram0.text
+│   └── zephyr_magic_wand                                                                       20166  15.61%  - 
+│       ├── drivers                                                                              2153   1.67%  - 
+│       │   └── sensor                                                                           2153   1.67%  - 
+│       │       └── mpu6886                                                                      2153   1.67%  - 
+│       │           └── mpu6886.c                                                                2153   1.67%  - 
+│       │               ├── __device_dts_ord_94                                                    28   0.02%  0x3c017f6c device_area
+│       │               ├── __init___device_dts_ord_94                                              8   0.01%  0x3c017e30 initlevel
+│       │               ├── gyro_sens_x10                                                           8   0.01%  0x3c013218 .flash.rodata
+│       │               ├── log_const_mpu6886                                                       8   0.01%  0x3fc91d84 log_const_area
+│       │               ├── mpu6886_api                                                            28   0.02%  0x3c017fc4 sensor_driver_api_area
+│       │               ├── mpu6886_attr_get                                                      110   0.09%  0x42000bbc .text
+│       │               ├── mpu6886_attr_set                                                      310   0.24%  0x42000e6c .text
+│       │               ├── mpu6886_cfg_0                                                          24   0.02%  0x3c010298 .flash.rodata
+│       │               ├── mpu6886_channel_get                                                   486   0.38%  0x420009d4 .text
+│       │               ├── mpu6886_init                                                          590   0.46%  0x42000fa4 .text
+│       │               ├── mpu6886_sample_fetch                                                  181   0.14%  0x42000c2c .text
+│       │               ├── remap                                                                  53   0.04%  0x4200affc .text
+│       │               ├── set_accel_fs                                                           66   0.05%  0x42000df8 .text
+│       │               ├── set_gyro_fs                                                            74   0.06%  0x42000dac .text
+│       │               ├── set_odr                                                                48   0.04%  0x42000e3c .text
+│       │               └── write_verify$isra$0                                                   131   0.10%  0x42000d28 .text
+│       ├── models                                                                               4016   3.11%  - 
+│       │   └── converted                                                                        4016   3.11%  - 
+│       │       └── wand_model_data.c                                                            4016   3.11%  - 
+│       │           ├── wand_conv_b                                                                40   0.03%  0x3c010acc .flash.rodata
+│       │           ├── wand_conv_w                                                              1960   1.52%  0x3c010af4 .flash.rodata
+│       │           ├── wand_fc_b                                                                   8   0.01%  0x3c0102f4 .flash.rodata
+│       │           ├── wand_fc_w                                                                2000   1.55%  0x3c0102fc .flash.rodata
+│       │           └── wand_model_labels                                                           8   0.01%  0x3c0102ec .flash.rodata
+│       ├── src                                                                                  9633   7.46%  - 
+│       │   ├── ahrs                                                                              994   0.77%  - 
+│       │   │   └── madgwick.c                                                                    994   0.77%  - 
+│       │   │       ├── madgwick_init                                                              33   0.03%  0x42001df0 .text
+│       │   │       ├── madgwick_pitch                                                             93   0.07%  0x42002128 .text
+│       │   │       ├── madgwick_roll                                                              75   0.06%  0x420020dc .text
+│       │   │       ├── madgwick_update_imu                                                       709   0.55%  0x42001e14 .text
+│       │   │       └── madgwick_yaw                                                               84   0.07%  0x42002188 .text
+│       │   ├── canvas                                                                            414   0.32%  - 
+│       │   │   ├── canvas_thread.c                                                               103   0.08%  - 
+│       │   │   │   └── canvas_thread_fn                                                          103   0.08%  0x420022f8 .text
+│       │   │   └── wand_canvas.c                                                                 311   0.24%  - 
+│       │   │       ├── wand_canvas_count                                                          27   0.02%  0x4200b034 .text
+│       │   │       ├── wand_canvas_draw                                                          252   0.20%  0x420021fc .text
+│       │   │       └── wand_canvas_reset                                                          32   0.02%  0x420021dc .text
+│       │   ├── datalog                                                                           979   0.76%  - 
+│       │   │   └── datalog.c                                                                     979   0.76%  - 
+│       │   │       ├── datalog_clear                                                              40   0.03%  0x42003144 .text
+│       │   │       ├── datalog_print_image                                                        86   0.07%  0x4200323c .text
+│       │   │       ├── datalog_printf                                                             60   0.05%  0x42003200 .text
+│       │   │       ├── datalog_push                                                               85   0.07%  0x4200316c .text
+│       │   │       ├── datalog_send_sample                                                       482   0.37%  0x42003294 .text
+│       │   │       ├── datalog_write                                                              60   0.05%  0x420031c4 .text
+│       │   │       └── fmt_fixed$constprop$0                                                     166   0.13%  0x42003078 .text
+│       │   ├── display                                                                          1490   1.15%  - 
+│       │   │   └── display_thread.c                                                             1490   1.15%  - 
+│       │   │       ├── blit$isra$0                                                                50   0.04%  0x4200276c .text
+│       │   │       ├── display_module_init                                                       345   0.27%  0x4200288c .text
+│       │   │       ├── display_thread_fn                                                         757   0.59%  0x420029e8 .text
+│       │   │       ├── fmt1$constprop$0                                                           96   0.07%  0x4200270c .text
+│       │   │       ├── log_const_display                                                           8   0.01%  0x3fc91d14 log_const_area
+│       │   │       └── text$constprop$0                                                          234   0.18%  0x420027a0 .text
+│       │   ├── event                                                                            1075   0.83%  - 
+│       │   │   ├── button.c                                                                      196   0.15%  - 
+│       │   │   │   ├── button_init                                                                39   0.03%  0x4200b050 .text
+│       │   │   │   └── button_update                                                             157   0.12%  0x4200b078 .text
+│       │   │   └── event_thread.c                                                                879   0.68%  - 
+│       │   │       ├── btn_isr                                                                    10   0.01%  0x42002d08 .text
+│       │   │       ├── cfg$1                                                                      12   0.01%  0x3c012404 .flash.rodata
+│       │   │       ├── event_module_init                                                         158   0.12%  0x42002d24 .text
+│       │   │       ├── event_thread_fn                                                           691   0.53%  0x42002dc4 .text
+│       │   │       └── log_const_event                                                             8   0.01%  0x3fc91d2c log_const_area
+│       │   ├── imu                                                                              2419   1.87%  - 
+│       │   │   └── sensor_thread.c                                                              2419   1.87%  - 
+│       │   │       ├── gyro_calibrate$isra$0                                                    1130   0.87%  0x42001584 .text
+│       │   │       ├── imu_module_init                                                           123   0.10%  0x420019f0 .text
+│       │   │       ├── imu_read                                                                  152   0.12%  0x420014ec .text
+│       │   │       ├── log_const_sensor                                                            8   0.01%  0x3fc91dac log_const_area
+│       │   │       ├── send_reset_marker                                                          81   0.06%  0x42001498 .text
+│       │   │       ├── sensor_thread_fn                                                          897   0.69%  0x42001a6c .text
+│       │   │       └── tick_fn                                                                    28   0.02%  0x42001458 .text
+│       │   ├── inference                                                                        1605   1.24%  - 
+│       │   │   ├── cnn_selftest.c                                                                717   0.55%  - 
+│       │   │   │   ├── cnn_selftest_run                                                          664   0.51%  0x42002474 .text
+│       │   │   │   ├── log_const_selftest                                                          8   0.01%  0x3fc91da4 log_const_area
+│       │   │   │   └── unpack$constprop$0                                                         45   0.03%  0x42002444 .text
+│       │   │   ├── inference_thread.c                                                            235   0.18%  - 
+│       │   │   │   ├── inference_thread_fn                                                       227   0.18%  0x42002360 .text
+│       │   │   │   └── log_const_infer                                                             8   0.01%  0x3fc91d4c log_const_area
+│       │   │   └── wand_cnn.c                                                                    653   0.51%  - 
+│       │   │       ├── wand_cnn_infer                                                            623   0.48%  0x42003478 .text
+│       │   │       ├── wand_cnn_label                                                             22   0.02%  0x420036f0 .text
+│       │   │       └── wand_cnn_macs                                                               8   0.01%  0x420036e8 .text
+│       │   └── main.c                                                                            657   0.51%  - 
+│       │       ├── app_print_stacks                                                               83   0.06%  0x42001290 .text
+│       │       ├── app_set_status                                                                 46   0.04%  0x42001260 .text
+│       │       ├── app_snapshot_canvas                                                            44   0.03%  0x42001204 .text
+│       │       ├── app_snapshot_result                                                            46   0.04%  0x42001230 .text
+│       │       ├── log_const_main                                                                  8   0.01%  0x3fc91d74 log_const_area
+│       │       ├── main                                                                          370   0.29%  0x420012e4 .text
+│       │       └── threads                                                                        60   0.05%  0x3c0102b0 .flash.rodata
+│       └── tests                                                                                4364   3.38%  - 
+│           └── golden                                                                           4364   3.38%  - 
+│               └── wand_golden_data.c                                                           4364   3.38%  - 
+│                   ├── t0_h                                                                      120   0.09%  0x3c012330 .flash.rodata
+│                   ├── t0_r                                                                      120   0.09%  0x3c0122b8 .flash.rodata
+│                   ├── t10_h                                                                      24   0.02%  0x3c011ad0 .flash.rodata
+│                   ├── t10_r                                                                      24   0.02%  0x3c011ab8 .flash.rodata
+│                   ├── t1_h                                                                      120   0.09%  0x3c012240 .flash.rodata
+│                   ├── t1_r                                                                      120   0.09%  0x3c0121c8 .flash.rodata
+│                   ├── t2_h                                                                      120   0.09%  0x3c012150 .flash.rodata
+│                   ├── t2_r                                                                      120   0.09%  0x3c0120d8 .flash.rodata
+│                   ├── t3_h                                                                      120   0.09%  0x3c012060 .flash.rodata
+│                   ├── t3_r                                                                      120   0.09%  0x3c011fe8 .flash.rodata
+│                   ├── t4_h                                                                      120   0.09%  0x3c011f70 .flash.rodata
+│                   ├── t4_r                                                                      120   0.09%  0x3c011ef8 .flash.rodata
+│                   ├── t5_h                                                                      120   0.09%  0x3c011e80 .flash.rodata
+│                   ├── t5_r                                                                      120   0.09%  0x3c011e08 .flash.rodata
+│                   ├── t6_h                                                                      120   0.09%  0x3c011d90 .flash.rodata
+│                   ├── t6_r                                                                      120   0.09%  0x3c011d18 .flash.rodata
+│                   ├── t7_h                                                                      120   0.09%  0x3c011ca0 .flash.rodata
+│                   ├── t7_r                                                                      120   0.09%  0x3c011c28 .flash.rodata
+│                   ├── t8_h                                                                      120   0.09%  0x3c011bb0 .flash.rodata
+│                   ├── t8_r                                                                      120   0.09%  0x3c011b38 .flash.rodata
+│                   ├── t9_h                                                                       40   0.03%  0x3c011b10 .flash.rodata
+│                   ├── t9_r                                                                       40   0.03%  0x3c011ae8 .flash.rodata
+│                   ├── wand_golden_images                                                       1856   1.44%  0x3c011378 .flash.rodata
+│                   └── wand_golden_trajs                                                         220   0.17%  0x3c01129c .flash.rodata
+└── ZEPHYR_BASE                                                                                 46684  36.13%  - 
+    ├── arch                                                                                     1493   1.16%  - 
+    │   ├── common                                                                                 76   0.06%  - 
+    │   │   ├── dynamic_isr.c                                                                      34   0.03%  - 
+    │   │   │   ├── arch_irq_connect_dynamic                                                       14   0.01%  0x40376f6c .iram0.text
+    │   │   │   └── z_isr_install                                                                  20   0.02%  0x40376f58 .iram0.text
+    │   │   ├── init.c                                                                             37   0.03%  - 
+    │   │   │   ├── arch_bss_zero                                                                  19   0.01%  0x40376f90 .iram0.text
+    │   │   │   └── arch_early_memset                                                              18   0.01%  0x40376f7c .iram0.text
+    │   │   └── sw_isr_common.c                                                                     5   0.00%  - 
+    │   │       └── z_get_sw_isr_table_idx                                                          5   0.00%  0x40376fa4 .iram0.text
+    │   └── xtensa                                                                               1417   1.10%  - 
+    │       └── core                                                                             1417   1.10%  - 
+    │           ├── cpu_idle.c                                                                      8   0.01%  - 
+    │           │   └── arch_cpu_idle                                                               8   0.01%  0x40376f48 .iram0.text
+    │           ├── fatal.c                                                                        53   0.04%  - 
+    │           │   ├── xtensa_exccause                                                            23   0.02%  0x403766d4 .iram0.text
+    │           │   └── xtensa_fatal_error                                                         30   0.02%  0x403766ec .iram0.text
+    │           ├── irq_manage.c                                                                   63   0.05%  - 
+    │           │   └── z_irq_spurious                                                             63   0.05%  0x403769e8 .iram0.text
+    │           ├── prep_c.c                                                                       59   0.05%  - 
+    │           │   └── z_prep_c                                                                   59   0.05%  0x40376f0c .iram0.text
+    │           ├── thread.c                                                                       75   0.06%  - 
+    │           │   ├── arch_coprocessors_disable                                                   7   0.01%  0x40376f50 .iram0.text
+    │           │   └── arch_new_thread                                                            68   0.05%  0x40376a28 .iram0.text
+    │           └── vector_handlers.c                                                            1159   0.90%  - 
+    │               ├── return_to                                                                  20   0.02%  0x40376ab8 .iram0.text
+    │               ├── xtensa_dump_stack                                                          20   0.02%  0x40376ccc .iram0.text
+    │               ├── xtensa_dump_stack$part$0                                                  379   0.29%  0x40376ae0 .iram0.text
+    │               ├── xtensa_excint1_c                                                          436   0.34%  0x40376d58 .iram0.text
+    │               ├── xtensa_handle_irq_lvl                                                      76   0.06%  0x40376a6c .iram0.text
+    │               ├── xtensa_int2_c                                                              20   0.02%  0x40376ce0 .iram0.text
+    │               ├── xtensa_int3_c                                                              20   0.02%  0x40376cf4 .iram0.text
+    │               ├── xtensa_int4_c                                                              20   0.02%  0x40376d08 .iram0.text
+    │               ├── xtensa_int5_c                                                              20   0.02%  0x40376d1c .iram0.text
+    │               ├── xtensa_int6_c                                                              20   0.02%  0x40376d30 .iram0.text
+    │               ├── xtensa_int7_c                                                              20   0.02%  0x40376d44 .iram0.text
+    │               ├── xtensa_is_frame_pointer_valid                                              38   0.03%  0x40376ca4 .iram0.text
+    │               └── xtensa_is_outside_stack_bounds                                             70   0.05%  0x40376c5c .iram0.text
+    ├── drivers                                                                                 15251  11.80%  - 
+    │   ├── clock_control                                                                        1039   0.80%  - 
+    │   │   └── clock_control_esp32.c                                                            1039   0.80%  - 
+    │   │       ├── __device_dts_ord_20                                                            28   0.02%  0x3c017e38 device_area
+    │   │       ├── __init___device_dts_ord_20                                                      8   0.01%  0x3c017da8 initlevel
+    │   │       ├── clock_control_esp32_api                                                        28   0.02%  0x3c017fe8 clock_control_driver_api_area
+    │   │       ├── clock_control_esp32_configure                                                 120   0.09%  0x420071b4 .text
+    │   │       ├── clock_control_esp32_get_rate                                                   70   0.05%  0x42006f54 .text
+    │   │       ├── clock_control_esp32_get_status                                                 70   0.05%  0x42006f0c .text
+    │   │       ├── clock_control_esp32_init                                                      160   0.12%  0x4200722c .text
+    │   │       ├── clock_control_esp32_off                                                        38   0.03%  0x42006f9c .text
+    │   │       ├── clock_control_esp32_on                                                         38   0.03%  0x42006fc4 .text
+    │   │       ├── esp32_clock_config0                                                            20   0.02%  0x3c012ef0 .flash.rodata
+    │   │       ├── esp32_cpu_clock_configure                                                     250   0.19%  0x420070b8 .text
+    │   │       ├── esp32_select_rtc_slow_clk                                                     201   0.16%  0x42006fec .text
+    │   │       └── log_const_clock_control                                                         8   0.01%  0x3fc91d0c log_const_area
+    │   ├── console                                                                                78   0.06%  - 
+    │   │   └── uart_console.c                                                                     78   0.06%  - 
+    │   │       ├── __init_uart_console_init                                                        8   0.01%  0x3c017dd8 initlevel
+    │   │       ├── console_out                                                                    34   0.03%  0x403799c0 .iram0.text
+    │   │       └── uart_console_init                                                              36   0.03%  0x420072cc .text
+    │   ├── display                                                                              1230   0.95%  - 
+    │   │   └── display_st7789v.c                                                                1230   0.95%  - 
+    │   │       ├── __device_dts_ord_25                                                            28   0.02%  0x3c017f50 device_area
+    │   │       ├── __init___device_dts_ord_25                                                      8   0.01%  0x3c017e28 initlevel
+    │   │       ├── log_const_display_st7789v                                                       8   0.01%  0x3fc91d1c log_const_area
+    │   │       ├── st7789v_api                                                                    52   0.04%  0x3c018004 display_driver_api_area
+    │   │       ├── st7789v_blanking_off                                                           21   0.02%  0x42007400 .text
+    │   │       ├── st7789v_blanking_on                                                            21   0.02%  0x42007418 .text
+    │   │       ├── st7789v_config_0                                                               96   0.07%  0x3c012f04 .flash.rodata
+    │   │       ├── st7789v_get_capabilities                                                       37   0.03%  0x420072f0 .text
+    │   │       ├── st7789v_init                                                                  622   0.48%  0x42007490 .text
+    │   │       ├── st7789v_set_orientation                                                        15   0.01%  0x42007458 .text
+    │   │       ├── st7789v_set_orientation$part$0                                                 22   0.02%  0x42007440 .text
+    │   │       ├── st7789v_set_pixel_format                                                       16   0.01%  0x42007480 .text
+    │   │       ├── st7789v_set_pixel_format$part$0                                                22   0.02%  0x42007468 .text
+    │   │       ├── st7789v_transmit$isra$0                                                        30   0.02%  0x4200b68c .text
+    │   │       └── st7789v_write                                                                 232   0.18%  0x42007318 .text
+    │   ├── gpio                                                                                 1913   1.48%  - 
+    │   │   └── gpio_esp32.c                                                                     1913   1.48%  - 
+    │   │       ├── __device_dts_ord_17                                                            28   0.02%  0x3c017e54 device_area
+    │   │       ├── __device_dts_ord_8                                                             28   0.02%  0x3c017e70 device_area
+    │   │       ├── __init___device_dts_ord_17                                                      8   0.01%  0x3c017dc0 initlevel
+    │   │       ├── __init___device_dts_ord_8                                                       8   0.01%  0x3c017db8 initlevel
+    │   │       ├── __init_gpio_esp32_sys_init                                                      8   0.01%  0x3c017df8 initlevel
+    │   │       ├── gpio_esp32_config                                                             876   0.68%  0x40375944 .iram0.text
+    │   │       ├── gpio_esp32_driver_api                                                          36   0.03%  0x3c017f88 gpio_driver_api_area
+    │   │       ├── gpio_esp32_fire_callbacks                                                     106   0.08%  0x40376630 .iram0.text
+    │   │       ├── gpio_esp32_get_pending_int                                                     38   0.03%  0x4200b82c .text
+    │   │       ├── gpio_esp32_init                                                                61   0.05%  0x42007834 .text
+    │   │       ├── gpio_esp32_isr                                                                 17   0.01%  0x40375930 .iram0.text
+    │   │       ├── gpio_esp32_manage_callback                                                     88   0.07%  0x4200b7d4 .text
+    │   │       ├── gpio_esp32_pin_interrupt_configure                                            306   0.24%  0x42007700 .text
+    │   │       ├── gpio_esp32_port_clear_bits_raw                                                 46   0.04%  0x4200b75c .text
+    │   │       ├── gpio_esp32_port_get_raw                                                        38   0.03%  0x4200b6ac .text
+    │   │       ├── gpio_esp32_port_set_bits_raw                                                   46   0.04%  0x4200b72c .text
+    │   │       ├── gpio_esp32_port_set_masked_raw                                                 88   0.07%  0x4200b6d4 .text
+    │   │       ├── gpio_esp32_port_toggle_bits                                                    72   0.06%  0x4200b78c .text
+    │   │       ├── gpio_esp32_sys_init                                                             7   0.01%  0x4200b854 .text
+    │   │       └── log_const_gpio_esp32                                                            8   0.01%  0x3fc91d34 log_const_area
+    │   ├── i2c                                                                                  2923   2.26%  - 
+    │   │   ├── i2c_common.c                                                                        8   0.01%  - 
+    │   │   │   └── log_const_i2c                                                                   8   0.01%  0x3fc91d3c log_const_area
+    │   │   └── i2c_esp32.c                                                                      2915   2.26%  - 
+    │   │       ├── __device_dts_ord_40                                                            28   0.02%  0x3c017ec4 device_area
+    │   │       ├── __device_dts_ord_93                                                            28   0.02%  0x3c017ee0 device_area
+    │   │       ├── __init___device_dts_ord_40                                                      8   0.01%  0x3c017e08 initlevel
+    │   │       ├── __init___device_dts_ord_93                                                      8   0.01%  0x3c017e10 initlevel
+    │   │       ├── __pinctrl_dev_config__device_dts_ord_40                                         8   0.01%  0x3c012f98 .flash.rodata
+    │   │       ├── __pinctrl_dev_config__device_dts_ord_93                                         8   0.01%  0x3c012fe0 .flash.rodata
+    │   │       ├── __pinctrl_state_pins_0__device_dts_ord_40                                      16   0.01%  0x3c012fa8 .flash.rodata
+    │   │       ├── __pinctrl_state_pins_0__device_dts_ord_93                                      16   0.01%  0x3c012ff0 .flash.rodata
+    │   │       ├── __pinctrl_states__device_dts_ord_40                                             8   0.01%  0x3c012fa0 .flash.rodata
+    │   │       ├── __pinctrl_states__device_dts_ord_93                                             8   0.01%  0x3c012fe8 .flash.rodata
+    │   │       ├── i2c_esp32_config_0                                                             40   0.03%  0x3c012fb8 .flash.rodata
+    │   │       ├── i2c_esp32_config_1                                                             40   0.03%  0x3c012f70 .flash.rodata
+    │   │       ├── i2c_esp32_configure                                                           225   0.17%  0x420078ec .text
+    │   │       ├── i2c_esp32_driver_api                                                           24   0.02%  0x3c017fac i2c_driver_api_area
+    │   │       ├── i2c_esp32_get_config                                                           27   0.02%  0x420078d0 .text
+    │   │       ├── i2c_esp32_get_config$part$0                                                    21   0.02%  0x420078b8 .text
+    │   │       ├── i2c_esp32_init                                                                436   0.34%  0x40376058 .iram0.text
+    │   │       ├── i2c_esp32_isr                                                                  92   0.07%  0x40375ffc .iram0.text
+    │   │       ├── i2c_esp32_recover                                                              40   0.03%  0x420079d0 .text
+    │   │       ├── i2c_esp32_transfer                                                            917   0.71%  0x4037620c .iram0.text
+    │   │       ├── i2c_esp32_transmit                                                            100   0.08%  0x40375f1c .iram0.text
+    │   │       ├── i2c_esp32_write_addr                                                          122   0.09%  0x40375f80 .iram0.text
+    │   │       ├── i2c_get_src_clk_freq                                                           44   0.03%  0x4200788c .text
+    │   │       ├── i2c_get_src_clk_freq$part$0                                                    24   0.02%  0x42007874 .text
+    │   │       ├── i2c_hw_fsm_reset                                                              619   0.48%  0x40375cb0 .iram0.text
+    │   │       └── log_const_i2c_esp32                                                             8   0.01%  0x3fc91d44 log_const_area
+    │   ├── interrupt_controller                                                                 1624   1.26%  - 
+    │   │   └── intc_esp32.c                                                                     1624   1.26%  - 
+    │   │       ├── esp_intr_alloc                                                                 24   0.02%  0x42006ef4 .text
+    │   │       ├── esp_intr_alloc_intrstatus                                                     910   0.70%  0x42006b64 .text
+    │   │       ├── esp_intr_disable                                                              171   0.13%  0x403757f0 .iram0.text
+    │   │       ├── esp_intr_noniram_disable                                                       80   0.06%  0x4037589c .iram0.text
+    │   │       ├── esp_intr_noniram_enable                                                        65   0.05%  0x403758ec .iram0.text
+    │   │       ├── find_desc_for_int                                                              35   0.03%  0x42006a28 .text
+    │   │       ├── get_desc_for_int                                                              138   0.11%  0x42006ad8 .text
+    │   │       ├── is_vect_desc_usable                                                           140   0.11%  0x42006a4c .text
+    │   │       ├── log_const_intc_esp32                                                            8   0.01%  0x3fc91d54 log_const_area
+    │   │       └── shared_intr_isr                                                                53   0.04%  0x403765f8 .iram0.text
+    │   ├── mipi_dbi                                                                              517   0.40%  - 
+    │   │   └── mipi_dbi_spi.c                                                                    517   0.40%  - 
+    │   │       ├── __device_dts_ord_24                                                            28   0.02%  0x3c017f34 device_area
+    │   │       ├── __init___device_dts_ord_24                                                      8   0.01%  0x3c017e20 initlevel
+    │   │       ├── log_const_mipi_dbi_spi                                                          8   0.01%  0x3fc91d7c log_const_area
+    │   │       ├── mipi_dbi_spi_command_write                                                     26   0.02%  0x42004224 .text
+    │   │       ├── mipi_dbi_spi_config_0                                                          32   0.02%  0x3c0124d0 .flash.rodata
+    │   │       ├── mipi_dbi_spi_driver_api                                                        24   0.02%  0x3c018038 mipi_dbi_driver_api_area
+    │   │       ├── mipi_dbi_spi_init                                                             148   0.11%  0x420040e0 .text
+    │   │       ├── mipi_dbi_spi_release                                                           20   0.02%  0x4200b2e4 .text
+    │   │       ├── mipi_dbi_spi_reset                                                             50   0.04%  0x420040ac .text
+    │   │       ├── mipi_dbi_spi_write_display                                                     25   0.02%  0x42004208 .text
+    │   │       └── mipi_dbi_spi_write_helper                                                     148   0.11%  0x42004174 .text
+    │   ├── pinctrl                                                                               983   0.76%  - 
+    │   │   ├── common.c                                                                           45   0.03%  - 
+    │   │   │   └── pinctrl_lookup_state                                                           45   0.03%  0x4200b870 .text
+    │   │   └── pinctrl_esp32.c                                                                   938   0.73%  - 
+    │   │       ├── esp32_gpio_ports_addrs                                                          8   0.01%  0x3c013000 .flash.rodata
+    │   │       └── pinctrl_configure_pins                                                        930   0.72%  0x420079f8 .text
+    │   ├── regulator                                                                            1032   0.80%  - 
+    │   │   ├── regulator_common.c                                                                549   0.42%  - 
+    │   │   │   ├── regulator_common_data_init                                                     19   0.01%  0x42007dc0 .text
+    │   │   │   ├── regulator_common_init                                                         273   0.21%  0x42007e28 .text
+    │   │   │   ├── regulator_delay                                                                33   0.03%  0x42007d9c .text
+    │   │   │   ├── regulator_disable                                                              82   0.06%  0x42007dd4 .text
+    │   │   │   ├── regulator_set_current_limit                                                    40   0.03%  0x4200b8c8 .text
+    │   │   │   ├── regulator_set_mode                                                             62   0.05%  0x4200b8f0 .text
+    │   │   │   └── regulator_set_voltage                                                          40   0.03%  0x4200b8a0 .text
+    │   │   └── regulator_fixed.c                                                                 483   0.37%  - 
+    │   │       ├── __device_dts_ord_9                                                             28   0.02%  0x3c017f18 device_area
+    │   │       ├── __init___device_dts_ord_9                                                       8   0.01%  0x3c017e18 initlevel
+    │   │       ├── config0                                                                        48   0.04%  0x3c013008 .flash.rodata
+    │   │       ├── log_const_regulator_fixed                                                       8   0.01%  0x3fc91d9c log_const_area
+    │   │       ├── regulator_fixed_api                                                            64   0.05%  0x3c018050 regulator_driver_api_area
+    │   │       ├── regulator_fixed_count_voltages                                                 25   0.02%  0x4200b95c .text
+    │   │       ├── regulator_fixed_disable                                                        28   0.02%  0x42008020 .text
+    │   │       ├── regulator_fixed_enable                                                         27   0.02%  0x42007f3c .text
+    │   │       ├── regulator_fixed_get_voltage                                                    22   0.02%  0x4200b994 .text
+    │   │       ├── regulator_fixed_init                                                          199   0.15%  0x42007f58 .text
+    │   │       └── regulator_fixed_list_voltage                                                   26   0.02%  0x4200b978 .text
+    │   ├── serial                                                                               1361   1.05%  - 
+    │   │   ├── serial_esp32_usb.c                                                                335   0.26%  - 
+    │   │   │   ├── __device_dts_ord_66                                                            28   0.02%  0x3c017e8c device_area
+    │   │   │   ├── __init___device_dts_ord_66                                                      8   0.01%  0x3c017dd0 initlevel
+    │   │   │   ├── serial_esp32_usb_api                                                           20   0.02%  0x3c018090 uart_driver_api_area
+    │   │   │   ├── serial_esp32_usb_err_check                                                      7   0.01%  0x4200b9ac .text
+    │   │   │   ├── serial_esp32_usb_init                                                          60   0.05%  0x4200803c .text
+    │   │   │   ├── serial_esp32_usb_poll_in                                                       36   0.03%  0x42008078 .text
+    │   │   │   └── serial_esp32_usb_poll_out                                                     176   0.14%  0x4200809c .text
+    │   │   └── uart_esp32.c                                                                     1026   0.79%  - 
+    │   │       ├── __device_dts_ord_63                                                            28   0.02%  0x3c017ea8 device_area
+    │   │       ├── __init___device_dts_ord_63                                                      8   0.01%  0x3c017dc8 initlevel
+    │   │       ├── log_const_uart_esp32                                                            8   0.01%  0x3fc91dbc log_const_area
+    │   │       ├── uart_esp32_api                                                                 20   0.02%  0x3c0180a4 uart_driver_api_area
+    │   │       ├── uart_esp32_config_get                                                         292   0.23%  0x4200814c .text
+    │   │       ├── uart_esp32_configure                                                          449   0.35%  0x42008270 .text
+    │   │       ├── uart_esp32_err_check                                                           19   0.01%  0x4200b9b4 .text
+    │   │       ├── uart_esp32_init                                                               126   0.10%  0x42008480 .text
+    │   │       ├── uart_esp32_poll_in                                                             36   0.03%  0x4200845c .text
+    │   │       └── uart_esp32_poll_out                                                            40   0.03%  0x42008434 .text
+    │   ├── spi                                                                                  2332   1.80%  - 
+    │   │   ├── spi_context.h                                                                      46   0.04%  - 
+    │   │   │   └── spi_context_get_next_buf                                                       46   0.04%  0x4200b9c8 .text
+    │   │   └── spi_esp32_spim.c                                                                 2286   1.77%  - 
+    │   │       ├── __device_dts_ord_23                                                            28   0.02%  0x3c017efc device_area
+    │   │       ├── __init___device_dts_ord_23                                                      8   0.01%  0x3c017e00 initlevel
+    │   │       ├── __pinctrl_dev_config__device_dts_ord_23                                         8   0.01%  0x3c01307c .flash.rodata
+    │   │       ├── __pinctrl_state_pins_0__device_dts_ord_23                                      24   0.02%  0x3c01308c .flash.rodata
+    │   │       ├── __pinctrl_states__device_dts_ord_23                                             8   0.01%  0x3c013084 .flash.rodata
+    │   │       ├── log_const_esp32_spi                                                             8   0.01%  0x3fc91d24 log_const_area
+    │   │       ├── spi_api                                                                         8   0.01%  0x3c017fe0 spi_driver_api_area
+    │   │       ├── spi_config_0                                                                   68   0.05%  0x3c013038 .flash.rodata
+    │   │       ├── spi_esp32_gdma_config$isra$0                                                  211   0.16%  0x4200852c .text
+    │   │       ├── spi_esp32_init                                                                308   0.24%  0x42008c30 .text
+    │   │       ├── spi_esp32_release                                                              24   0.02%  0x42008514 .text
+    │   │       └── spi_esp32_transceive                                                         1583   1.23%  0x42008600 .text
+    │   └── timer                                                                                 219   0.17%  - 
+    │       └── xtensa_sys_timer.c                                                                219   0.17%  - 
+    │           ├── __init_sys_clock_driver_init                                                    8   0.01%  0x3c017de0 initlevel
+    │           ├── ccompare_isr                                                                   47   0.04%  0x403790a4 .iram0.text
+    │           ├── sys_clock_cycle_get_32                                                          8   0.01%  0x40379178 .iram0.text
+    │           ├── sys_clock_driver_init                                                          33   0.03%  0x40379154 .iram0.text
+    │           ├── sys_clock_elapsed                                                              25   0.02%  0x40379138 .iram0.text
+    │           └── sys_clock_set_timeout                                                          98   0.08%  0x403790d4 .iram0.text
+    ├── include                                                                                   567   0.44%  - 
+    │   └── zephyr                                                                                567   0.44%  - 
+    │       ├── arch                                                                               20   0.02%  - 
+    │       │   └── xtensa                                                                         20   0.02%  - 
+    │       │       └── irq.h                                                                      20   0.02%  - 
+    │       │           └── z_xt_ints_off                                                          20   0.02%  0x4200b678 .text
+    │       ├── drivers                                                                           319   0.25%  - 
+    │       │   ├── clock_control.h                                                                18   0.01%  - 
+    │       │   │   └── clock_control_on$isra$0                                                    18   0.01%  0x4200b85c .text
+    │       │   ├── gpio.h                                                                        207   0.16%  - 
+    │       │   │   ├── gpio_pin_configure_dt                                                      72   0.06%  0x42004064 .text
+    │       │   │   ├── gpio_pin_get                                                               43   0.03%  0x4200b118 .text
+    │       │   │   ├── gpio_pin_set                                                               44   0.03%  0x4200b930 .text
+    │       │   │   └── gpio_pin_set_dt                                                            48   0.04%  0x4200b2b4 .text
+    │       │   └── i2c.h                                                                          94   0.07%  - 
+    │       │       ├── i2c_reg_read_byte_dt                                                       48   0.04%  0x42000cf8 .text
+    │       │       └── z_impl_i2c_transfer                                                        46   0.04%  0x4200afcc .text
+    │       ├── kernel.h                                                                           43   0.03%  - 
+    │       │   ├── k_msleep$isra$0                                                                19   0.01%  0x42000ce4 .text
+    │       │   └── k_uptime_get_32                                                                24   0.02%  0x42002ce0 .text
+    │       ├── logging                                                                            96   0.07%  - 
+    │       │   ├── log_internal.h                                                                 10   0.01%  - 
+    │       │   │   └── z_log_notify_drop                                                          10   0.01%  0x4037936c .iram0.text
+    │       │   ├── log_msg.h                                                                      36   0.03%  - 
+    │       │   │   └── log_msg_generic_get_wlen                                                   36   0.03%  0x40379668 .iram0.text
+    │       │   └── log_output.h                                                                   50   0.04%  - 
+    │       │       ├── log_output_flush                                                           24   0.02%  0x403799e4 .iram0.text
+    │       │       └── log_output_write                                                           26   0.02%  0x40379d98 .iram0.text
+    │       └── sys                                                                                89   0.07%  - 
+    │           ├── atomic_builtin.h                                                               27   0.02%  - 
+    │           │   └── atomic_inc                                                                 27   0.02%  0x40379694 .iram0.text
+    │           ├── cbprintf.h                                                                     43   0.03%  - 
+    │           │   └── z_cbprintf_cpy                                                             43   0.03%  0x403796e4 .iram0.text
+    │           └── dlist.h                                                                        19   0.01%  - 
+    │               └── sys_dlist_remove                                                           19   0.01%  0x403787ac .iram0.text
+    ├── kernel                                                                                   6210   4.81%  - 
+    │   ├── banner.c                                                                               11   0.01%  - 
+    │   │   └── boot_banner                                                                        11   0.01%  0x40378650 .iram0.text
+    │   ├── busy_wait.c                                                                            32   0.02%  - 
+    │   │   └── z_impl_k_busy_wait                                                                 32   0.02%  0x40376fac .iram0.text
+    │   ├── device.c                                                                               81   0.06%  - 
+    │   │   ├── do_device_init                                                                     53   0.04%  0x403786c4 .iram0.text
+    │   │   └── z_impl_device_is_ready                                                             28   0.02%  0x403786fc .iram0.text
+    │   ├── events.c                                                                              300   0.23%  - 
+    │   │   ├── event_walk_op                                                                      66   0.05%  0x40378578 .iram0.text
+    │   │   ├── k_event_post_internal                                                              64   0.05%  0x403784c8 .iram0.text
+    │   │   ├── k_event_wait_internal                                                             112   0.09%  0x40378508 .iram0.text
+    │   │   ├── z_impl_k_event_clear                                                               16   0.01%  0x403785cc .iram0.text
+    │   │   ├── z_impl_k_event_post                                                                16   0.01%  0x403785bc .iram0.text
+    │   │   └── z_impl_k_event_wait                                                                26   0.02%  0x403785dc .iram0.text
+    │   ├── fatal.c                                                                               197   0.15%  - 
+    │   │   ├── arch_system_halt                                                                    9   0.01%  0x40378718 .iram0.text
+    │   │   ├── k_sys_fatal_error_handler                                                          24   0.02%  0x40376fcc .iram0.text
+    │   │   └── z_fatal_error                                                                     164   0.13%  0x40376fe4 .iram0.text
+    │   ├── idle.c                                                                                 12   0.01%  - 
+    │   │   └── idle                                                                               12   0.01%  0x40377238 .iram0.text
+    │   ├── include                                                                               111   0.09%  - 
+    │   │   ├── kernel_offsets.h                                                                    5   0.00%  - 
+    │   │   │   └── _OffsetAbsSyms                                                                  5   0.00%  0x4200afc4 .text
+    │   │   ├── ksched.h                                                                           57   0.04%  - 
+    │   │   │   ├── unpend_thread_no_timeout                                                       32   0.02%  0x40378724 .iram0.text
+    │   │   │   └── unpend_thread_no_timeout                                                       25   0.02%  0x403777d8 .iram0.text
+    │   │   └── kswap.h                                                                            49   0.04%  - 
+    │   │       └── z_swap$isra$0                                                                  49   0.04%  0x40377904 .iram0.text
+    │   ├── init.c                                                                                435   0.34%  - 
+    │   │   ├── bg_thread_main                                                                    158   0.12%  0x403770b4 .iram0.text
+    │   │   ├── log_const_os                                                                        8   0.01%  0x3fc91d8c log_const_area
+    │   │   ├── z_cstart                                                                          131   0.10%  0x403771b4 .iram0.text
+    │   │   ├── z_init_cpu                                                                         94   0.07%  0x40377154 .iram0.text
+    │   │   └── z_sys_init_run_level                                                               44   0.03%  0x40377088 .iram0.text
+    │   ├── kheap.c                                                                               109   0.08%  - 
+    │   │   ├── __init_statics_init_pre                                                             8   0.01%  0x3c017db0 initlevel
+    │   │   ├── k_heap_free                                                                        44   0.03%  0x40378698 .iram0.text
+    │   │   ├── k_heap_init                                                                        23   0.02%  0x4037865c .iram0.text
+    │   │   └── statics_init                                                                       34   0.03%  0x40378674 .iram0.text
+    │   ├── mempool.c                                                                             129   0.10%  - 
+    │   │   ├── k_calloc                                                                           40   0.03%  0x4037861c .iram0.text
+    │   │   ├── k_free                                                                             15   0.01%  0x403785f8 .iram0.text
+    │   │   ├── k_malloc                                                                           20   0.02%  0x40378608 .iram0.text
+    │   │   ├── k_thread_system_pool_assign                                                        11   0.01%  0x40378644 .iram0.text
+    │   │   └── z_alloc_helper                                                                     43   0.03%  0x40378830 .iram0.text
+    │   ├── msg_q.c                                                                               484   0.37%  - 
+    │   │   ├── put_msg_in_queue                                                                  189   0.15%  0x40377244 .iram0.text
+    │   │   ├── z_impl_k_msgq_get                                                                 176   0.14%  0x40377318 .iram0.text
+    │   │   ├── z_impl_k_msgq_purge                                                                99   0.08%  0x403773c8 .iram0.text
+    │   │   └── z_impl_k_msgq_put                                                                  20   0.02%  0x40377304 .iram0.text
+    │   ├── mutex.c                                                                               370   0.29%  - 
+    │   │   ├── adjust_owner_prio$isra$0                                                           28   0.02%  0x4037742c .iram0.text
+    │   │   ├── z_impl_k_mutex_init                                                                17   0.01%  0x40378744 .iram0.text
+    │   │   ├── z_impl_k_mutex_lock                                                               187   0.14%  0x40377448 .iram0.text
+    │   │   └── z_impl_k_mutex_unlock                                                             138   0.11%  0x40377504 .iram0.text
+    │   ├── sched.c                                                                              1839   1.42%  - 
+    │   │   ├── add_thread_timeout                                                                 27   0.02%  0x403778e8 .iram0.text
+    │   │   ├── add_to_waitq_locked                                                                84   0.07%  0x40377964 .iram0.text
+    │   │   ├── k_sched_lock                                                                       27   0.02%  0x40377bec .iram0.text
+    │   │   ├── k_sched_unlock                                                                     86   0.07%  0x40377c08 .iram0.text
+    │   │   ├── move_current_to_end_of_prio_q                                                     120   0.09%  0x403779b8 .iram0.text
+    │   │   ├── ready_thread                                                                      152   0.12%  0x403777f4 .iram0.text
+    │   │   ├── reschedule$isra$0                                                                  44   0.03%  0x40377938 .iram0.text
+    │   │   ├── unready_thread                                                                     90   0.07%  0x4037788c .iram0.text
+    │   │   ├── z_get_next_switch_handle                                                           20   0.02%  0x40377c60 .iram0.text
+    │   │   ├── z_impl_k_sched_current_thread_query                                                10   0.01%  0x40377e10 .iram0.text
+    │   │   ├── z_impl_k_sleep                                                                     47   0.04%  0x40377dac .iram0.text
+    │   │   ├── z_impl_k_thread_abort                                                              10   0.01%  0x40377f10 .iram0.text
+    │   │   ├── z_impl_k_wakeup                                                                    52   0.04%  0x40377ddc .iram0.text
+    │   │   ├── z_impl_k_yield                                                                    132   0.10%  0x40377cc8 .iram0.text
+    │   │   ├── z_pend_curr                                                                        37   0.03%  0x40377a9c .iram0.text
+    │   │   ├── z_ready_thread                                                                     19   0.01%  0x40377a30 .iram0.text
+    │   │   ├── z_reschedule                                                                       10   0.01%  0x40377be0 .iram0.text
+    │   │   ├── z_sched_init                                                                       15   0.01%  0x40377cb8 .iram0.text
+    │   │   ├── z_sched_waitq_walk                                                                 84   0.07%  0x403787c0 .iram0.text
+    │   │   ├── z_sched_wake_thread_locked                                                         42   0.03%  0x40377a5c .iram0.text
+    │   │   ├── z_thread_abort                                                                    244   0.19%  0x40377e1c .iram0.text
+    │   │   ├── z_thread_prio_set                                                                 247   0.19%  0x40377ae8 .iram0.text
+    │   │   ├── z_thread_timeout                                                                   20   0.02%  0x40377a88 .iram0.text
+    │   │   ├── z_tick_sleep                                                                       96   0.07%  0x40377d4c .iram0.text
+    │   │   ├── z_unpend1_no_timeout                                                               34   0.03%  0x40377ac4 .iram0.text
+    │   │   ├── z_unpend_all                                                                       24   0.02%  0x40377ca0 .iram0.text
+    │   │   ├── z_unpend_all_locked                                                                42   0.03%  0x40377c74 .iram0.text
+    │   │   └── z_unpend_thread_no_timeout                                                         24   0.02%  0x40377a44 .iram0.text
+    │   ├── sem.c                                                                                 278   0.22%  - 
+    │   │   ├── z_impl_k_sem_give                                                                  92   0.07%  0x40377590 .iram0.text
+    │   │   ├── z_impl_k_sem_init                                                                  25   0.02%  0x40378758 .iram0.text
+    │   │   ├── z_impl_k_sem_reset                                                                103   0.08%  0x40377628 .iram0.text
+    │   │   └── z_impl_k_sem_take                                                                  58   0.04%  0x403775ec .iram0.text
+    │   ├── thread.c                                                                              373   0.29%  - 
+    │   │   ├── k_is_in_isr                                                                        15   0.01%  0x40378774 .iram0.text
+    │   │   ├── k_thread_name_get                                                                   8   0.01%  0x40378784 .iram0.text
+    │   │   ├── z_dummy_thread_init                                                                39   0.03%  0x403777b0 .iram0.text
+    │   │   ├── z_impl_k_thread_create                                                             82   0.06%  0x40377744 .iram0.text
+    │   │   ├── z_impl_k_thread_name_set                                                           33   0.03%  0x40377690 .iram0.text
+    │   │   ├── z_impl_k_thread_stack_space_get                                                    21   0.02%  0x40377798 .iram0.text
+    │   │   ├── z_setup_new_thread                                                                144   0.11%  0x403776b4 .iram0.text
+    │   │   └── z_stack_space_get                                                                  31   0.02%  0x4037878c .iram0.text
+    │   ├── timeout.c                                                                             737   0.57%  - 
+    │   │   ├── elapsed                                                                            22   0.02%  0x40378044 .iram0.text
+    │   │   ├── first                                                                              15   0.01%  0x40377ff8 .iram0.text
+    │   │   ├── next_timeout                                                                       59   0.05%  0x40378008 .iram0.text
+    │   │   ├── remove_timeout                                                                     54   0.04%  0x4037805c .iram0.text
+    │   │   ├── sys_clock_announce_locked                                                         167   0.13%  0x40378200 .iram0.text
+    │   │   ├── sys_clock_tick_get                                                                 36   0.03%  0x403782a8 .iram0.text
+    │   │   ├── sys_clock_tick_get_32                                                              10   0.01%  0x403782cc .iram0.text
+    │   │   ├── z_abort_timeout                                                                    90   0.07%  0x403781a4 .iram0.text
+    │   │   ├── z_add_timeout                                                                     269   0.21%  0x40378094 .iram0.text
+    │   │   └── z_impl_k_uptime_ticks                                                              15   0.01%  0x403782d8 .iram0.text
+    │   ├── timer.c                                                                               501   0.39%  - 
+    │   │   ├── k_timer_init                                                                       26   0.02%  0x40378814 .iram0.text
+    │   │   ├── z_impl_k_timer_start                                                               82   0.06%  0x403783fc .iram0.text
+    │   │   ├── z_impl_k_timer_status_sync                                                         49   0.04%  0x40378494 .iram0.text
+    │   │   ├── z_impl_k_timer_stop                                                                68   0.05%  0x40378450 .iram0.text
+    │   │   └── z_timer_expiration_handler                                                        276   0.21%  0x403782e8 .iram0.text
+    │   └── timeslicing.c                                                                         211   0.16%  - 
+    │       ├── slice_timeout                                                                      30   0.02%  0x40377f60 .iram0.text
+    │       ├── z_reset_time_slice                                                                 58   0.04%  0x40377f80 .iram0.text
+    │       ├── z_time_slice                                                                       57   0.04%  0x40377fbc .iram0.text
+    │       └── z_time_slice_size                                                                  66   0.05%  0x40377f1c .iram0.text
+    ├── lib                                                                                      5014   3.88%  - 
+    │   ├── heap                                                                                 1462   1.13%  - 
+    │   │   ├── heap.c                                                                           1136   0.88%  - 
+    │   │   │   ├── alloc_chunk                                                                   131   0.10%  0x42003808 .text
+    │   │   │   ├── free_list_add                                                                 146   0.11%  0x42003908 .text
+    │   │   │   ├── free_list_remove                                                               38   0.03%  0x420037e0 .text
+    │   │   │   ├── free_list_remove_bidx                                                          99   0.08%  0x4200377c .text
+    │   │   │   ├── log_const_os_heap                                                               8   0.01%  0x3fc91d94 log_const_area
+    │   │   │   ├── mem_to_chunkid                                                                 28   0.02%  0x4200b1c8 .text
+    │   │   │   ├── merge_chunks                                                                   50   0.04%  0x420038d4 .text
+    │   │   │   ├── split_chunks                                                                   70   0.05%  0x4200388c .text
+    │   │   │   ├── sys_heap_alloc                                                                137   0.11%  0x42003a8c .text
+    │   │   │   ├── sys_heap_free                                                                 240   0.19%  0x4200399c .text
+    │   │   │   ├── sys_heap_init                                                                 172   0.13%  0x42003b2c .text
+    │   │   │   └── sys_heap_noalign_alloc                                                         17   0.01%  0x42003b18 .text
+    │   │   ├── heap.h                                                                            274   0.21%  - 
+    │   │   │   ├── bucket_idx                                                                     34   0.03%  0x4200b1e4 .text
+    │   │   │   ├── chunk_field                                                                    36   0.03%  0x4200b144 .text
+    │   │   │   ├── chunk_set                                                                      36   0.03%  0x4200b168 .text
+    │   │   │   ├── chunk_size                                                                     17   0.01%  0x42003708 .text
+    │   │   │   ├── chunk_usable_bytes                                                             33   0.03%  0x42003758 .text
+    │   │   │   ├── set_chunk_size                                                                 19   0.01%  0x4200371c .text
+    │   │   │   ├── set_chunk_used                                                                 59   0.05%  0x4200b18c .text
+    │   │   │   └── undersized_chunk                                                               40   0.03%  0x42003730 .text
+    │   │   └── heap_stats.c                                                                       52   0.04%  - 
+    │   │       └── sys_heap_runtime_stats_get                                                     52   0.04%  0x4200b208 .text
+    │   ├── libc                                                                                  170   0.13%  - 
+    │   │   ├── common                                                                             41   0.03%  - 
+    │   │   │   └── source                                                                         41   0.03%  - 
+    │   │   │       └── stdlib                                                                     41   0.03%  - 
+    │   │   │           └── malloc.c                                                               41   0.03%  - 
+    │   │   │               ├── __init_malloc_prepare                                               8   0.01%  0x3c017df0 initlevel
+    │   │   │               └── malloc_prepare                                                     33   0.03%  0x420069ac .text
+    │   │   └── picolibc                                                                          129   0.10%  - 
+    │   │       ├── assert.c                                                                        6   0.00%  - 
+    │   │       │   └── __assert_no_args                                                            6   0.00%  0x42006920 .text
+    │   │       ├── cbprintf.c                                                                     63   0.05%  - 
+    │   │       │   ├── cbputc                                                                     17   0.01%  0x4200b664 .text
+    │   │       │   └── cbvprintf                                                                  46   0.04%  0x42006928 .text
+    │   │       └── stdio.c                                                                        60   0.05%  - 
+    │   │           ├── __stdout_hook_install                                                      24   0.02%  0x42006980 .text
+    │   │           ├── picolibc_put                                                               18   0.01%  0x4200696c .text
+    │   │           └── z_impl_zephyr_fputc                                                        18   0.01%  0x42006958 .text
+    │   ├── os                                                                                   3374   2.61%  - 
+    │   │   ├── cbprintf_packaged.c                                                              2125   1.64%  - 
+    │   │   │   ├── cbpprintf_external                                                            114   0.09%  0x40378c28 .iram0.text
+    │   │   │   ├── cbprintf_package_convert                                                      952   0.74%  0x40378c9c .iram0.text
+    │   │   │   ├── cbvprintf_package                                                             972   0.75%  0x4037885c .iram0.text
+    │   │   │   ├── is_ptr                                                                         79   0.06%  0x40379054 .iram0.text
+    │   │   │   └── log_const_cbprintf_package                                                      8   0.01%  0x3fc91cfc log_const_area
+    │   │   ├── mpsc_pbuf.c                                                                      1172   0.91%  - 
+    │   │   │   ├── add_skip_item                                                                  60   0.05%  0x42003c3c .text
+    │   │   │   ├── drop_item_locked                                                              220   0.17%  0x42003c78 .text
+    │   │   │   ├── free_space                                                                     40   0.03%  0x4200b23c .text
+    │   │   │   ├── get_usage                                                                      36   0.03%  0x42003bfc .text
+    │   │   │   ├── idx_inc                                                                        32   0.02%  0x4200b264 .text
+    │   │   │   ├── max_utilization_update                                                         23   0.02%  0x42003d94 .text
+    │   │   │   ├── mpsc_pbuf_alloc                                                               235   0.18%  0x42003df4 .text
+    │   │   │   ├── mpsc_pbuf_claim                                                               170   0.13%  0x42003f10 .text
+    │   │   │   ├── mpsc_pbuf_commit                                                               48   0.04%  0x42003ee0 .text
+    │   │   │   ├── mpsc_pbuf_free                                                                110   0.09%  0x42003fbc .text
+    │   │   │   ├── mpsc_pbuf_init                                                                 70   0.05%  0x42003dac .text
+    │   │   │   ├── mpsc_pbuf_is_pending                                                           39   0.03%  0x4200b284 .text
+    │   │   │   ├── post_drop_action                                                               64   0.05%  0x42003d54 .text
+    │   │   │   └── rd_idx_inc                                                                     25   0.02%  0x42003c20 .text
+    │   │   ├── printk.c                                                                           53   0.04%  - 
+    │   │   │   ├── __printk_hook_install                                                          10   0.01%  0x42003bd8 .text
+    │   │   │   └── printk                                                                         43   0.03%  0x403796b8 .iram0.text
+    │   │   └── thread_entry.c                                                                     24   0.02%  - 
+    │   │       └── z_thread_entry                                                                 24   0.02%  0x42003be4 .text
+    │   └── utils                                                                                   8   0.01%  - 
+    │       └── getopt                                                                              8   0.01%  - 
+    │           └── getopt.c                                                                        8   0.01%  - 
+    │               └── log_const_sys_getopt                                                        8   0.01%  0x3fc91db4 log_const_area
+    ├── soc                                                                                      1091   0.84%  - 
+    │   └── espressif                                                                            1091   0.84%  - 
+    │       ├── common                                                                            889   0.69%  - 
+    │       │   └── loader.c                                                                      889   0.69%  - 
+    │       │       ├── __start                                                                    99   0.08%  0x4037a180 .iram0.text
+    │       │       └── map_rom_segments                                                          790   0.61%  0x40379e68 .iram0.text
+    │       └── esp32s3                                                                           202   0.16%  - 
+    │           ├── hw_init.c                                                                     100   0.08%  - 
+    │           │   └── hardware_init                                                             100   0.08%  0x4037a808 .iram0.text
+    │           └── soc.c                                                                         102   0.08%  - 
+    │               ├── __esp_platform_app_start                                                   75   0.06%  0x40374ca0 .iram0.text
+    │               └── arch_printk_char_out                                                       27   0.02%  0x40374cec .iram0.text
+    └── subsys                                                                                  17058  13.20%  - 
+        ├── crc                                                                                   150   0.12%  - 
+        │   └── crc32_sw.c                                                                        150   0.12%  - 
+        │       ├── crc32_ieee                                                                     16   0.01%  0x42006a18 .text
+        │       ├── crc32_ieee_update                                                              70   0.05%  0x420069d0 .text
+        │       └── table$0                                                                        64   0.05%  0x3c012e84 .flash.rodata
+        ├── fb                                                                                  13819  10.69%  - 
+        │   ├── cfb.c                                                                               8   0.01%  - 
+        │   │   └── log_const_cfb                                                                   8   0.01%  0x3fc91d04 log_const_area
+        │   └── cfb_fonts.c                                                                     13811  10.69%  - 
+        │       ├── cfb_font_1016                                                                1900   1.47%  0x3c0174f0 .flash.rodata
+        │       ├── cfb_font_1524                                                                4275   3.31%  0x3c01643d .flash.rodata
+        │       ├── cfb_font_2032                                                                7600   5.88%  0x3c01468d .flash.rodata
+        │       ├── font1016                                                                       12   0.01%  0x3c0180b8 cfb_font_area
+        │       ├── font1524                                                                       12   0.01%  0x3c0180c4 cfb_font_area
+        │       └── font2032                                                                       12   0.01%  0x3c0180d0 cfb_font_area
+        └── logging                                                                              3089   2.39%  - 
+            ├── backends                                                                          195   0.15%  - 
+            │   └── log_backend_uart.c                                                            195   0.15%  - 
+            │       ├── char_out                                                                   37   0.03%  0x40379de8 .iram0.text
+            │       ├── dropped                                                                    19   0.01%  0x40379db4 .iram0.text
+            │       ├── format_set                                                                 15   0.01%  0x40379e10 .iram0.text
+            │       ├── log_backend_uart                                                           16   0.01%  0x3fc91dc4 log_backend_area
+            │       ├── log_backend_uart_init                                                      15   0.01%  0x40379e20 .iram0.text
+            │       ├── log_const_log_uart                                                          8   0.01%  0x3fc91d6c log_const_area
+            │       ├── panic                                                                      55   0.04%  0x40379e30 .iram0.text
+            │       └── process                                                                    30   0.02%  0x40379dc8 .iram0.text
+            ├── log_core.c                                                                       1242   0.96%  - 
+            │   ├── __init_enable_logger                                                            8   0.01%  0x3c017de8 initlevel
+            │   ├── activate_foreach_backend                                                       93   0.07%  0x40379180 .iram0.text
+            │   ├── default_lf_get_timestamp                                                       20   0.02%  0x40379220 .iram0.text
+            │   ├── dropped_notify                                                                 48   0.04%  0x40379398 .iram0.text
+            │   ├── dummy_timestamp                                                                 7   0.01%  0x4037968c .iram0.text
+            │   ├── enable_logger                                                                  62   0.05%  0x403791e0 .iram0.text
+            │   ├── log_const_log                                                                   8   0.01%  0x3fc91d5c log_const_area
+            │   ├── log_core_init                                                                  70   0.05%  0x403793e0 .iram0.text
+            │   ├── log_format_func_t_get                                                          13   0.01%  0x403792d0 .iram0.text
+            │   ├── log_process_thread_func                                                       133   0.10%  0x40379568 .iram0.text
+            │   ├── log_process_thread_timer_expiry_fn                                             11   0.01%  0x40379234 .iram0.text
+            │   ├── log_set_timestamp_func                                                         26   0.02%  0x40379300 .iram0.text
+            │   ├── z_impl_log_panic                                                               66   0.05%  0x40379524 .iram0.text
+            │   ├── z_impl_log_process                                                            174   0.13%  0x40379474 .iram0.text
+            │   ├── z_log_dropped                                                                  52   0.04%  0x40379338 .iram0.text
+            │   ├── z_log_dropped_read_and_clear                                                   29   0.02%  0x40379378 .iram0.text
+            │   ├── z_log_get_tag                                                                   7   0.01%  0x403796b0 .iram0.text
+            │   ├── z_log_init                                                                    144   0.11%  0x40379240 .iram0.text
+            │   ├── z_log_msg_alloc                                                                22   0.02%  0x40379428 .iram0.text
+            │   ├── z_log_msg_commit                                                               29   0.02%  0x40379648 .iram0.text
+            │   ├── z_log_msg_free                                                                 18   0.01%  0x40379450 .iram0.text
+            │   ├── z_log_msg_init                                                                 24   0.02%  0x403793c8 .iram0.text
+            │   ├── z_log_msg_local_claim                                                          16   0.01%  0x40379440 .iram0.text
+            │   ├── z_log_msg_pending                                                              16   0.01%  0x40379464 .iram0.text
+            │   ├── z_log_msg_post_finalize                                                        88   0.07%  0x403795f0 .iram0.text
+            │   ├── z_log_notify_backend_enabled                                                   27   0.02%  0x4037931c .iram0.text
+            │   └── z_log_vprintk                                                                  31   0.02%  0x403792e0 .iram0.text
+            ├── log_mgmt.c                                                                         62   0.05%  - 
+            │   ├── log_backend_enable                                                             27   0.02%  0x42004048 .text
+            │   ├── log_const_log_mgmt                                                              8   0.01%  0x3fc91d64 log_const_area
+            │   └── log_source_name_get                                                            27   0.02%  0x4200402c .text
+            ├── log_msg.c                                                                         677   0.52%  - 
+            │   ├── log_msg_get_source_id                                                          23   0.02%  0x403799a8 .iram0.text
+            │   ├── z_impl_z_log_msg_simple_create_0                                               18   0.01%  0x403797a4 .iram0.text
+            │   ├── z_impl_z_log_msg_simple_create_1                                               23   0.02%  0x403797b8 .iram0.text
+            │   ├── z_impl_z_log_msg_simple_create_2                                               22   0.02%  0x403797d0 .iram0.text
+            │   ├── z_impl_z_log_msg_static_create                                                262   0.20%  0x403797e8 .iram0.text
+            │   ├── z_log_msg_finalize                                                             50   0.04%  0x40379710 .iram0.text
+            │   ├── z_log_msg_runtime_vcreate                                                     184   0.14%  0x403798f0 .iram0.text
+            │   └── z_log_msg_simple_create                                                        95   0.07%  0x40379744 .iram0.text
+            └── log_output.c                                                                      913   0.71%  - 
+                ├── cr_out_func                                                                    26   0.02%  0x40379a74 .iram0.text
+                ├── log_output_dropped_process                                                     72   0.06%  0x40379d24 .iram0.text
+                ├── log_output_msg_process                                                         78   0.06%  0x40379cd4 .iram0.text
+                ├── log_output_process                                                            578   0.45%  0x40379a90 .iram0.text
+                ├── log_output_timestamp_freq_set                                                  43   0.03%  0x40379d6c .iram0.text
+                ├── newline_print                                                                  22   0.02%  0x40379a28 .iram0.text
+                ├── out_func                                                                       50   0.04%  0x40379a40 .iram0.text
+                └── print_formatted                                                                44   0.03%  0x403799fc .iram0.text
+==========================================================================================================================================
+                                                                                               129212

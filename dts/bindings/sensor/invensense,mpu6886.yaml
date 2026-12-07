@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: MIT
+description: |
+  TDK InvenSense MPU-6886 6-axis IMU (I2C).
+  Register map: DS-000193 rev 1.1 (WHO_AM_I = 0x19).
+
+compatible: "invensense,mpu6886"
+
+include: [sensor-device.yaml, i2c-device.yaml]
+
+properties:
+  accel-fs:
+    type: int
+    default: 2
+    enum: [2, 4, 8, 16]
+    description: Accelerometer full-scale range in g (ACCEL_CONFIG.ACCEL_FS_SEL).
+
+  gyro-fs:
+    type: int
+    default: 2000
+    enum: [250, 500, 1000, 2000]
+    description: Gyroscope full-scale range in deg/s (GYRO_CONFIG.FS_SEL).
+
+  odr-hz:
+    type: int
+    default: 100
+    description: |
+      Output data rate in Hz with the DLPF enabled:
+      ODR = 1 kHz / (1 + SMPLRT_DIV), valid 4..1000.
+
+  gyro-dlpf:
+    type: int
+    default: 4
+    enum: [1, 2, 3, 4, 5, 6]
+    description: |
+      CONFIG.DLPF_CFG (FCHOICE_B = 00). 1:176 Hz 2:92 Hz 3:41 Hz 4:20 Hz 5:10 Hz 6:5 Hz.
+
+  accel-dlpf:
+    type: int
+    default: 4
+    enum: [1, 2, 3, 4, 5, 6]
+    description: |
+      ACCEL_CONFIG2.A_DLPF_CFG (ACCEL_FCHOICE_B = 0). 1:218 Hz 2:99 Hz 3:44.8 Hz
+      4:21.2 Hz 5:10.2 Hz 6:5.1 Hz.
+
+  axis-order:
+    type: array
+    default: [0, 1, 2]
+    description: |
+      Output axis i (X,Y,Z) takes sensor axis axis-order[i] (0=X, 1=Y, 2=Z).
+      Applied to accelerometer and gyroscope alike.
+
+  axis-invert:
+    type: array
+    default: [0, 0, 0]
+    description: Output axis i is negated when axis-invert[i] is 1 (after mapping).

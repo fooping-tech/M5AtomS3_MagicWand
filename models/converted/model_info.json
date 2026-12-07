@@ -1,0 +1,297 @@
+{
+  "version": 2,
+  "api_level": 1,
+  "num_of_data": 50,
+  "data_size": 4672,
+  "buffers_bytes": [
+    3136,
+    19360
+  ],
+  "inputs": [
+    0
+  ],
+  "outputs": [
+    9
+  ],
+  "variables": [
+    {
+      "id": 0,
+      "shape": [
+        1,
+        1,
+        28,
+        28
+      ],
+      "type": "FLOAT",
+      "fp_pos": 0,
+      "kind": "buffer",
+      "buffer": 0
+    },
+    {
+      "id": 1,
+      "shape": [
+        10,
+        1,
+        7,
+        7
+      ],
+      "type": "FLOAT",
+      "fp_pos": 0,
+      "kind": "parameter",
+      "data_index": 6,
+      "count": 490,
+      "min": -0.2965073585510254,
+      "max": 0.2375628650188446,
+      "mean": 0.012510369531810284,
+      "std": 0.08606652915477753
+    },
+    {
+      "id": 2,
+      "shape": [
+        10
+      ],
+      "type": "FLOAT",
+      "fp_pos": 0,
+      "kind": "parameter",
+      "data_index": 9,
+      "count": 10,
+      "min": -0.0819954052567482,
+      "max": 0.16380824148654938,
+      "mean": 0.045681219547986984,
+      "std": 0.0959046259522438
+    },
+    {
+      "id": 3,
+      "shape": [
+        250,
+        2
+      ],
+      "type": "FLOAT",
+      "fp_pos": 0,
+      "kind": "parameter",
+      "data_index": 12,
+      "count": 500,
+      "min": -0.3517882227897644,
+      "max": 0.3842669725418091,
+      "mean": -0.005409489385783672,
+      "std": 0.13791993260383606
+    },
+    {
+      "id": 4,
+      "shape": [
+        2
+      ],
+      "type": "FLOAT",
+      "fp_pos": 0,
+      "kind": "parameter",
+      "data_index": 15,
+      "count": 2,
+      "min": -0.033919502049684525,
+      "max": 0.033919498324394226,
+      "mean": -1.862645149230957e-09,
+      "std": 0.033919498324394226
+    },
+    {
+      "id": 5,
+      "shape": [
+        1,
+        10,
+        22,
+        22
+      ],
+      "type": "FLOAT",
+      "fp_pos": 0,
+      "kind": "buffer",
+      "buffer": 1
+    },
+    {
+      "id": 6,
+      "shape": [
+        1,
+        10,
+        5,
+        5
+      ],
+      "type": "FLOAT",
+      "fp_pos": 0,
+      "kind": "buffer",
+      "buffer": 0
+    },
+    {
+      "id": 7,
+      "shape": [
+        1,
+        10,
+        5,
+        5
+      ],
+      "type": "FLOAT",
+      "fp_pos": 0,
+      "kind": "buffer",
+      "buffer": 1
+    },
+    {
+      "id": 8,
+      "shape": [
+        1,
+        2
+      ],
+      "type": "FLOAT",
+      "fp_pos": 0,
+      "kind": "buffer",
+      "buffer": 0
+    },
+    {
+      "id": 9,
+      "shape": [
+        1,
+        2
+      ],
+      "type": "FLOAT",
+      "fp_pos": 0,
+      "kind": "buffer",
+      "buffer": 1
+    }
+  ],
+  "functions": [
+    {
+      "index": 0,
+      "type_id": 1,
+      "name": "Convolution_0",
+      "impl": 0,
+      "inputs": [
+        0,
+        1,
+        2
+      ],
+      "outputs": [
+        5
+      ],
+      "args": {
+        "base_axis": 1,
+        "pad": [
+          0,
+          0
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "group": 1
+      },
+      "out_shape": [
+        1,
+        10,
+        22,
+        22
+      ],
+      "macs": 237160
+    },
+    {
+      "index": 1,
+      "type_id": 5,
+      "name": "MaxPooling_0",
+      "impl": 0,
+      "inputs": [
+        5
+      ],
+      "outputs": [
+        6
+      ],
+      "args": {
+        "kernel": [
+          4,
+          4
+        ],
+        "stride": [
+          4,
+          4
+        ],
+        "ignore_border": 1,
+        "pad": [
+          0,
+          0
+        ]
+      },
+      "out_shape": [
+        1,
+        10,
+        5,
+        5
+      ],
+      "macs": 0
+    },
+    {
+      "index": 2,
+      "type_id": 14,
+      "name": "ReLU",
+      "impl": 0,
+      "inputs": [
+        6
+      ],
+      "outputs": [
+        7
+      ],
+      "args": {
+        "inplace": 1
+      },
+      "out_shape": [
+        1,
+        10,
+        5,
+        5
+      ],
+      "macs": 0
+    },
+    {
+      "index": 3,
+      "type_id": 0,
+      "name": "Affine",
+      "impl": 0,
+      "inputs": [
+        7,
+        3,
+        4
+      ],
+      "outputs": [
+        8
+      ],
+      "args": {
+        "base_axis": 1
+      },
+      "out_shape": [
+        1,
+        2
+      ],
+      "macs": 500
+    },
+    {
+      "index": 4,
+      "type_id": 16,
+      "name": "Softmax",
+      "impl": 0,
+      "inputs": [
+        8
+      ],
+      "outputs": [
+        9
+      ],
+      "args": {
+        "axis": 1
+      },
+      "out_shape": [
+        1,
+        2
+      ],
+      "macs": 0
+    }
+  ],
+  "total_macs": 237660,
+  "param_count": 1002,
+  "param_bytes_fp32": 4008,
+  "activation_buffer_bytes": 22496
+}

@@ -1,0 +1,389 @@
+-- west build: running target ram_report
+[0/1] cd <workspace>/zephyr_magic_wand/build/fw && <workspace>/.venv/bin/python3 <workspace>/zephyr/scripts/footprint/size_report -k <workspace>/zephyr_magic_wand/build/fw/zephyr/zephyr.elf -z <workspace>/zephyr -o <workspace>/zephyr_magic_wand/build/fw --workspace=<workspace> -d 99 --json ram.json ram
+WARN: Symbol '__divdi3' section 'None' is not in RAM or ROM.
+WARN: Symbol 'memcmp' section 'None' is not in RAM or ROM.
+WARN: Symbol 'vfscanf' section '' is not in RAM or ROM.
+WARN: Symbol 'strcmp' section 'None' is not in RAM or ROM.
+WARN: Symbol '__popcountsi2' section 'None' is not in RAM or ROM.
+WARN: Symbol 'memset' section 'None' is not in RAM or ROM.
+WARN: Symbol 'strcpy' section 'None' is not in RAM or ROM.
+WARN: Symbol '__bswapsi2' section 'None' is not in RAM or ROM.
+WARN: Symbol '__umoddi3' section 'None' is not in RAM or ROM.
+WARN: Symbol '__moddi3' section 'None' is not in RAM or ROM.
+WARN: Symbol 'strnlen' section 'None' is not in RAM or ROM.
+WARN: Symbol 'strchr' section 'None' is not in RAM or ROM.
+WARN: Symbol '__ashrdi3' section 'None' is not in RAM or ROM.
+WARN: Symbol '__bswapdi2' section 'None' is not in RAM or ROM.
+WARN: Symbol 'strncpy' section 'None' is not in RAM or ROM.
+WARN: Symbol '__ashldi3' section 'None' is not in RAM or ROM.
+WARN: Symbol '__udivdi3' section 'None' is not in RAM or ROM.
+WARN: Symbol '__lshrdi3' section 'None' is not in RAM or ROM.
+WARN: Symbol 'memcpy' section 'None' is not in RAM or ROM.
+WARN: Symbol 'strlen' section 'None' is not in RAM or ROM.
+Path                                                                                             Size       %  Address    Section    
+==========================================================================================================================================
+Root                                                                                           167700 100.00%  - 
+├── (hidden)                                                                                   109994  65.59%  - 
+├── (no paths)                                                                                    402   0.24%  - 
+│   ├── CSWTCH$10                                                                                  64   0.04%  0x3fc90d14 .dram0.data
+│   ├── CSWTCH$11                                                                                  32   0.02%  0x3fc90cf4 .dram0.data
+│   ├── CSWTCH$3                                                                                  260   0.16%  0x3fc8fd30 .dram0.data
+│   ├── CSWTCH$406                                                                                 20   0.01%  0x3fc8fe50 .dram0.data
+│   ├── CSWTCH$57                                                                                   4   0.00%  0x3fc90dfc .dram0.data
+│   ├── CSWTCH$82                                                                                   6   0.00%  0x3fc90dac .dram0.data
+│   └── __FUNCTION__$1                                                                             16   0.01%  0x3fc916a2 .dram0.data
+├── OUTPUT_DIR                                                                                    256   0.15%  - 
+│   └── zephyr                                                                                    256   0.15%  - 
+│       └── isr_tables.c                                                                          256   0.15%  - 
+│           └── _sw_isr_table                                                                     256   0.15%  0x3fc91ab8 sw_isr_table
+├── WORKSPACE                                                                                   40734  24.29%  - 
+│   ├── modules                                                                                  2276   1.36%  - 
+│   │   └── hal                                                                                  2276   1.36%  - 
+│   │       └── espressif                                                                        2276   1.36%  - 
+│   │           ├── components                                                                   2272   1.35%  - 
+│   │           │   ├── esp_driver_gpio                                                             4   0.00%  - 
+│   │           │   │   └── src                                                                     4   0.00%  - 
+│   │           │   │       └── rtc_io.c                                                            4   0.00%  - 
+│   │           │   │           └── rtc_spinlock                                                    4   0.00%  0x3fc9d530 .dram0.bss
+│   │           │   ├── esp_hw_support                                                            237   0.14%  - 
+│   │           │   │   ├── clk_ctrl_os.c                                                           9   0.01%  - 
+│   │           │   │   │   ├── periph_spinlock                                                     4   0.00%  0x3fc9d538 .dram0.bss
+│   │           │   │   │   ├── s_periph_ref_counts                                                 1   0.00%  0x3fc9efc7 .dram0.bss
+│   │           │   │   │   └── s_rc_fast_freq_hz                                                   4   0.00%  0x3fc9d534 .dram0.bss
+│   │           │   │   ├── periph_ctrl.c                                                          20   0.01%  - 
+│   │           │   │   │   ├── periph_spinlock                                                     4   0.00%  0x3fc9d540 .dram0.bss
+│   │           │   │   │   ├── rcc_lock_counter                                                    4   0.00%  0x3fc9d53c .dram0.bss
+│   │           │   │   │   └── ref_counts                                                         12   0.01%  0x3fc9efc8 .dram0.bss
+│   │           │   │   ├── port                                                                   36   0.02%  - 
+│   │           │   │   │   ├── esp32s3                                                            28   0.02%  - 
+│   │           │   │   │   │   ├── rtc_clk.c                                                      12   0.01%  - 
+│   │           │   │   │   │   │   ├── s_apb_freq                                                  4   0.00%  0x3fc9d548 .dram0.bss
+│   │           │   │   │   │   │   ├── s_bbpll_digi_consumers_ref_count                            4   0.00%  0x3fc9d544 .dram0.bss
+│   │           │   │   │   │   │   └── s_cur_pll_freq                                              4   0.00%  0x3fc9d54c .dram0.bss
+│   │           │   │   │   │   └── rtc_init.c                                                     16   0.01%  - 
+│   │           │   │   │   │       ├── g_dig_dbias_pvt_240m                                        4   0.00%  0x3fc8fc70 .dram0.data
+│   │           │   │   │   │       ├── g_dig_dbias_pvt_non_240m                                    4   0.00%  0x3fc8fc68 .dram0.data
+│   │           │   │   │   │       ├── g_rtc_dbias_pvt_240m                                        4   0.00%  0x3fc8fc6c .dram0.data
+│   │           │   │   │   │       └── g_rtc_dbias_pvt_non_240m                                    4   0.00%  0x3fc8fc64 .dram0.data
+│   │           │   │   │   └── esp_clk_tree_common.c                                               8   0.00%  - 
+│   │           │   │   │       └── s_calibrated_freq                                               8   0.00%  0x3fc9d550 .dram0.bss
+│   │           │   │   ├── regi2c_ctrl.c                                                          12   0.01%  - 
+│   │           │   │   │   ├── regi2c_lock                                                         4   0.00%  0x3fc9d560 .dram0.bss
+│   │           │   │   │   ├── regi2c_lock_counter                                                 4   0.00%  0x3fc9d55c .dram0.bss
+│   │           │   │   │   └── s_i2c_saradc_enable_cnt                                             4   0.00%  0x3fc9d558 .dram0.bss
+│   │           │   │   ├── rtc_module.c                                                           12   0.01%  - 
+│   │           │   │   │   ├── rtc_intr_cache                                                      4   0.00%  0x3fc91840 .dram0.data
+│   │           │   │   │   ├── rtc_intr_enabled                                                    4   0.00%  0x3fc9183c .dram0.data
+│   │           │   │   │   └── rtc_isr_cpu                                                         4   0.00%  0x3fc91838 .dram0.data
+│   │           │   │   └── sleep_modes.c                                                         148   0.09%  - 
+│   │           │   │       ├── s_config                                                          112   0.07%  0x3fc8fa00 .dram0.data
+│   │           │   │       └── s_sleep_sub_mode_ref_cnt                                           36   0.02%  0x50000000 .rtc.force_slow
+│   │           │   ├── esp_mm                                                                     68   0.04%  - 
+│   │           │   │   ├── esp_cache_msync.c                                                       4   0.00%  - 
+│   │           │   │   │   └── s_spinlock                                                          4   0.00%  0x3fc9d564 .dram0.bss
+│   │           │   │   └── esp_mmu_map.c                                                          64   0.04%  - 
+│   │           │   │       └── s_mmu_ctx                                                          64   0.04%  0x3fc9d568 .dram0.bss
+│   │           │   ├── esp_rom                                                                     8   0.00%  - 
+│   │           │   │   └── patches                                                                 8   0.00%  - 
+│   │           │   │       └── esp_rom_sys.c                                                       8   0.00%  - 
+│   │           │   │           ├── _putc1                                                          4   0.00%  0x3fc8fc74 .dram0.data
+│   │           │   │           └── _putc2                                                          4   0.00%  0x3fc9d5a8 .dram0.bss
+│   │           │   ├── esp_system                                                                  4   0.00%  - 
+│   │           │   │   └── port                                                                    4   0.00%  - 
+│   │           │   │       └── soc                                                                 4   0.00%  - 
+│   │           │   │           └── esp32s3                                                         4   0.00%  - 
+│   │           │   │               └── reset_reason.c                                              4   0.00%  - 
+│   │           │   │                   └── s_reset_reason                                          4   0.00%  0x3fc9d5ac .dram0.bss
+│   │           │   ├── esp_timer                                                                  12   0.01%  - 
+│   │           │   │   └── src                                                                    12   0.01%  - 
+│   │           │   │       └── esp_timer_impl_systimer.c                                          12   0.01%  - 
+│   │           │   │           └── systimer_hal                                                   12   0.01%  0x3fc9d5b0 .dram0.bss
+│   │           │   ├── hal                                                                         5   0.00%  - 
+│   │           │   │   ├── cache_hal.c                                                             4   0.00%  - 
+│   │           │   │   │   └── ctx                                                                 4   0.00%  0x3fc9efd4 .dram0.bss
+│   │           │   │   └── mmu_hal.c                                                               1   0.00%  - 
+│   │           │   │       └── s_ctx                                                               1   0.00%  0x3fc9efd8 .dram0.bss
+│   │           │   └── spi_flash                                                                1934   1.15%  - 
+│   │           │       ├── cache_utils.c                                                           4   0.00%  - 
+│   │           │       │   └── s_intr_saved_state                                                  4   0.00%  0x3fc9d52c .dram0.bss
+│   │           │       ├── esp32s3                                                               172   0.10%  - 
+│   │           │       │   └── spi_flash_oct_flash_init.c                                        172   0.10%  - 
+│   │           │       │       ├── opi_flash_func_mxic                                            12   0.01%  0x3fc91320 .dram0.data
+│   │           │       │       ├── opiflash_cmd_def_mxic$1                                        92   0.05%  0x3fc912c4 .dram0.data
+│   │           │       │       ├── registered_chip_funcs                                           8   0.00%  0x3fc8fc34 .dram0.data
+│   │           │       │       ├── rom_func$0                                                     52   0.03%  0x3fc8fc00 .dram0.data
+│   │           │       │       ├── s_chip_func                                                     4   0.00%  0x3fc9d51c .dram0.bss
+│   │           │       │       └── s_chip_id                                                       4   0.00%  0x3fc9d520 .dram0.bss
+│   │           │       ├── esp_flash_api.c                                                       210   0.13%  - 
+│   │           │       │   ├── TAG                                                                10   0.01%  0x3fc91874 .dram0.data
+│   │           │       │   ├── esp_flash_api_funcs_patched                                        16   0.01%  0x3fc916dc .dram0.data
+│   │           │       │   ├── esp_flash_api_funcs_patched_ptr                                     4   0.00%  0x3fc916d8 .dram0.data
+│   │           │       │   └── io_mode_str                                                       180   0.11%  0x3fc915ee .dram0.data
+│   │           │       ├── esp_flash_spi_init.c                                                   88   0.05%  - 
+│   │           │       │   ├── default_chip                                                       36   0.02%  0x3fc916ec .dram0.data
+│   │           │       │   ├── esp_flash_default_chip                                              4   0.00%  0x3fc9d524 .dram0.bss
+│   │           │       │   └── esp_flash_default_host                                             48   0.03%  0x3fc91710 .dram0.data
+│   │           │       ├── flash_ops.c                                                            12   0.01%  - 
+│   │           │       │   ├── g_flash_guard_default_ops                                           8   0.00%  0x3fc91740 .dram0.data
+│   │           │       │   └── s_flash_guard_ops                                                   4   0.00%  0x3fc9d528 .dram0.bss
+│   │           │       ├── memspi_host_driver.c                                                  183   0.11%  - 
+│   │           │       │   ├── TAG                                                                 7   0.00%  0x3fc912bc .dram0.data
+│   │           │       │   ├── esp_flash_default_host                                             88   0.05%  0x3fc91748 .dram0.data
+│   │           │       │   └── esp_flash_gpspi_host                                               88   0.05%  0x3fc91264 .dram0.data
+│   │           │       ├── spi_flash_chip_boya.c                                                 129   0.08%  - 
+│   │           │       │   ├── chip_name                                                           5   0.00%  0x3fc90e94 .dram0.data
+│   │           │       │   └── esp_flash_chip_boya                                               124   0.07%  0x3fc90e18 .dram0.data
+│   │           │       ├── spi_flash_chip_drivers.c                                               40   0.02%  - 
+│   │           │       │   ├── default_registered_chips                                           36   0.02%  0x3fc8fc40 .dram0.data
+│   │           │       │   └── esp_flash_registered_chips                                          4   0.00%  0x3fc8fc3c .dram0.data
+│   │           │       ├── spi_flash_chip_gd.c                                                   127   0.08%  - 
+│   │           │       │   ├── chip_name                                                           3   0.00%  0x3fc90f18 .dram0.data
+│   │           │       │   └── esp_flash_chip_gd                                                 124   0.07%  0x3fc90e9c .dram0.data
+│   │           │       ├── spi_flash_chip_generic.c                                              209   0.12%  - 
+│   │           │       │   ├── TAG                                                                13   0.01%  0x3fc90fb8 .dram0.data
+│   │           │       │   ├── chip_name                                                           8   0.00%  0x3fc90fb0 .dram0.data
+│   │           │       │   ├── default_flash_chip_dummy                                            6   0.00%  0x3fc91884 .dram0.data
+│   │           │       │   ├── esp_flash_chip_generic                                            124   0.07%  0x3fc90f34 .dram0.data
+│   │           │       │   ├── esp_flash_encryption_default                                       24   0.01%  0x3fc917b4 .dram0.data
+│   │           │       │   ├── hpm_flash_chip_dummy                                                6   0.00%  0x3fc9187e .dram0.data
+│   │           │       │   ├── rom_flash_chip_dummy                                                4   0.00%  0x3fc917d0 .dram0.data
+│   │           │       │   ├── rom_flash_chip_dummy_hpm                                            4   0.00%  0x3fc917cc .dram0.data
+│   │           │       │   └── spi_flash_chip_generic_timeout                                     20   0.01%  0x3fc917a0 .dram0.data
+│   │           │       ├── spi_flash_chip_issi.c                                                 129   0.08%  - 
+│   │           │       │   ├── chip_name                                                           5   0.00%  0x3fc91044 .dram0.data
+│   │           │       │   └── esp_flash_chip_issi                                               124   0.07%  0x3fc90fc8 .dram0.data
+│   │           │       ├── spi_flash_chip_mxic.c                                                 129   0.08%  - 
+│   │           │       │   ├── chip_name                                                           5   0.00%  0x3fc910c8 .dram0.data
+│   │           │       │   └── esp_flash_chip_mxic                                               124   0.07%  0x3fc9104c .dram0.data
+│   │           │       ├── spi_flash_chip_mxic_opi.c                                             135   0.08%  - 
+│   │           │       │   ├── chip_name                                                          11   0.01%  0x3fc9114c .dram0.data
+│   │           │       │   └── esp_flash_chip_mxic_opi                                           124   0.07%  0x3fc910d0 .dram0.data
+│   │           │       ├── spi_flash_chip_th.c                                                   127   0.08%  - 
+│   │           │       │   ├── chip_name                                                           3   0.00%  0x3fc911d4 .dram0.data
+│   │           │       │   └── esp_flash_chip_th                                                 124   0.07%  0x3fc91158 .dram0.data
+│   │           │       ├── spi_flash_chip_winbond.c                                              140   0.08%  - 
+│   │           │       │   ├── TAG                                                                 8   0.00%  0x3fc9125c .dram0.data
+│   │           │       │   ├── chip_name                                                           8   0.00%  0x3fc91254 .dram0.data
+│   │           │       │   └── esp_flash_chip_winbond                                            124   0.07%  0x3fc911d8 .dram0.data
+│   │           │       ├── spi_flash_os_func_app.c                                                60   0.04%  - 
+│   │           │       │   ├── esp_flash_spi1_default_os_functions                                40   0.02%  0x3fc917fc .dram0.data
+│   │           │       │   └── main_flash_arg                                                     20   0.01%  0x3fc91824 .dram0.data
+│   │           │       └── spi_flash_os_func_noos.c                                               40   0.02%  - 
+│   │           │           └── esp_flash_noos_functions                                           40   0.02%  0x3fc917d4 .dram0.data
+│   │           └── zephyr                                                                          4   0.00%  - 
+│   │               └── port                                                                        4   0.00%  - 
+│   │                   └── bootloader                                                              4   0.00%  - 
+│   │                       └── bootloader_flash.c                                                  4   0.00%  - 
+│   │                           └── current_read_mapping                                            4   0.00%  0x3fc8fc78 .dram0.data
+│   └── zephyr_magic_wand                                                                       38458  22.93%  - 
+│       ├── drivers                                                                                82   0.05%  - 
+│       │   └── sensor                                                                             82   0.05%  - 
+│       │       └── mpu6886                                                                        82   0.05%  - 
+│       │           └── mpu6886.c                                                                  82   0.05%  - 
+│       │               ├── __devstate_dts_ord_94                                                   2   0.00%  0x3fc91bb8 device_states
+│       │               └── mpu6886_data_0                                                         80   0.05%  0x3fc97f80 .dram0.bss
+│       └── src                                                                                 38376  22.88%  - 
+│           ├── datalog                                                                         12650   7.54%  - 
+│           │   └── datalog.c                                                                   12650   7.54%  - 
+│           │       ├── img$0                                                                     785   0.47%  0x3fc9ecb2 .dram0.bss
+│           │       ├── ring                                                                    10240   6.11%  0x3fc9acac .dram0.bss
+│           │       ├── ring_count                                                                  4   0.00%  0x3fc9aca4 .dram0.bss
+│           │       ├── ring_dropped                                                                4   0.00%  0x3fc9aca0 .dram0.bss
+│           │       ├── ring_frozen                                                                 1   0.00%  0x3fc9efc3 .dram0.bss
+│           │       ├── ring_head                                                                   4   0.00%  0x3fc9aca8 .dram0.bss
+│           │       ├── ring_lock                                                                  20   0.01%  0x3fc91c94 k_mutex_area
+│           │       ├── snap$1                                                                    796   0.47%  0x3fc9a668 .dram0.bss
+│           │       └── snap$2                                                                    796   0.47%  0x3fc9a984 .dram0.bss
+│           ├── display                                                                          5769   3.44%  - 
+│           │   └── display_thread.c                                                             5769   3.44%  - 
+│           │       ├── font                                                                        4   0.00%  0x3fc9a654 .dram0.bss
+│           │       ├── lcd_ok                                                                      1   0.00%  0x3fc9ecb0 .dram0.bss
+│           │       ├── prev_l1$3                                                                  24   0.01%  0x3fc9e988 .dram0.bss
+│           │       ├── prev_l2$2                                                                  48   0.03%  0x3fc9e958 .dram0.bss
+│           │       ├── prev_s1$1                                                                   8   0.00%  0x3fc9e950 .dram0.bss
+│           │       ├── prev_s2$0                                                                   8   0.00%  0x3fc9e948 .dram0.bss
+│           │       ├── shown$4                                                                   784   0.47%  0x3fc9e9a0 .dram0.bss
+│           │       ├── snap$5                                                                    796   0.47%  0x3fc9a338 .dram0.bss
+│           │       └── strip                                                                    4096   2.44%  0x3fc9d638 .dram0.bss
+│           ├── event                                                                              17   0.01%  - 
+│           │   └── event_thread.c                                                                 17   0.01%  - 
+│           │       ├── btn_cb                                                                     12   0.01%  0x3fc9a65c .dram0.bss
+│           │       ├── btn_ok                                                                      1   0.00%  0x3fc9ecb1 .dram0.bss
+│           │       └── sample_seq$0                                                                4   0.00%  0x3fc9a658 .dram0.bss
+│           ├── imu                                                                               100   0.06%  - 
+│           │   └── sensor_thread.c                                                               100   0.06%  - 
+│           │       ├── filt$0                                                                     24   0.01%  0x3fc98884 .dram0.bss
+│           │       ├── tick_missed                                                                 4   0.00%  0x3fc9889c .dram0.bss
+│           │       ├── tick_sem                                                                   16   0.01%  0x3fc91ce0 k_sem_area
+│           │       └── tick_timer                                                                 56   0.03%  0x3fc91c48 k_timer_area
+│           ├── inference                                                                        7648   4.56%  - 
+│           │   ├── cnn_selftest.c                                                               4188   2.50%  - 
+│           │   │   ├── c$0                                                                       796   0.47%  0x3fc995ec .dram0.bss
+│           │   │   ├── img$2                                                                     784   0.47%  0x3fc9e638 .dram0.bss
+│           │   │   └── s$1                                                                      2608   1.56%  0x3fc99908 .dram0.bss
+│           │   └── inference_thread.c                                                           3460   2.06%  - 
+│           │       ├── infer_timer                                                                56   0.03%  0x3fc91c10 k_timer_area
+│           │       ├── scratch$0                                                                2608   1.56%  0x3fc988a0 .dram0.bss
+│           │       └── snap$1                                                                    796   0.47%  0x3fc992d0 .dram0.bss
+│           └── main.c                                                                          12192   7.27%  - 
+│               ├── _k_fifo_buf_pose_q                                                            320   0.19%  0x3fc97634 .dram0.noinit
+│               ├── app                                                                           900   0.54%  0x3fc98500 .dram0.bss
+│               ├── app_events                                                                     12   0.01%  0x3fc91cf0 k_event_area
+│               ├── canvas_stack                                                                 1024   0.61%  0x3fc939e0 .dram0.noinit
+│               ├── canvas_thread                                                                 136   0.08%  0x3fc98168 .dram0.bss
+│               ├── display_stack                                                                2048   1.22%  0x3fc929e0 .dram0.noinit
+│               ├── display_thread                                                                136   0.08%  0x3fc98058 .dram0.bss
+│               ├── event_stack                                                                  3072   1.83%  0x3fc91de0 .dram0.noinit
+│               ├── event_thread                                                                  136   0.08%  0x3fc97fd0 .dram0.bss
+│               ├── infer_stack                                                                  2048   1.22%  0x3fc931e0 .dram0.noinit
+│               ├── infer_thread                                                                  136   0.08%  0x3fc980e0 .dram0.bss
+│               ├── pose_q                                                                         40   0.02%  0x3fc91ca8 k_msgq_area
+│               ├── sensor_stack                                                                 2048   1.22%  0x3fc93de0 .dram0.noinit
+│               └── sensor_thread                                                                 136   0.08%  0x3fc981f0 .dram0.bss
+└── ZEPHYR_BASE                                                                                 16314   9.73%  - 
+    ├── arch                                                                                       28   0.02%  - 
+    │   └── xtensa                                                                                 28   0.02%  - 
+    │       └── core                                                                               28   0.02%  - 
+    │           └── vector_handlers.c                                                              28   0.02%  - 
+    │               └── xtensa_lvl_mask                                                            28   0.02%  0x3fc8fe34 .dram0.data
+    ├── drivers                                                                                   713   0.43%  - 
+    │   ├── clock_control                                                                           3   0.00%  - 
+    │   │   └── clock_control_esp32.c                                                               3   0.00%  - 
+    │   │       ├── __devstate_dts_ord_20                                                           2   0.00%  0x3fc91bbc device_states
+    │   │       └── clock_init_done                                                                 1   0.00%  0x3fc9efda .dram0.bss
+    │   ├── display                                                                                 6   0.00%  - 
+    │   │   └── display_st7789v.c                                                                   6   0.00%  - 
+    │   │       ├── __devstate_dts_ord_25                                                           2   0.00%  0x3fc91bbe device_states
+    │   │       └── st7789v_data_0                                                                  4   0.00%  0x3fc8fd2c .dram0.data
+    │   ├── gpio                                                                                   61   0.04%  - 
+    │   │   └── gpio_esp32.c                                                                       61   0.04%  - 
+    │   │       ├── __devstate_dts_ord_17                                                           2   0.00%  0x3fc91bc0 device_states
+    │   │       ├── __devstate_dts_ord_8                                                            2   0.00%  0x3fc91bc2 device_states
+    │   │       ├── gpio_config_0                                                                  16   0.01%  0x3fc8fc9c .dram0.data
+    │   │       ├── gpio_config_1                                                                  16   0.01%  0x3fc8fc8c .dram0.data
+    │   │       ├── gpio_data_0                                                                    12   0.01%  0x3fc9d5e4 .dram0.bss
+    │   │       ├── gpio_data_1                                                                    12   0.01%  0x3fc9d5d8 .dram0.bss
+    │   │       └── isr_connected$0                                                                 1   0.00%  0x3fc9efdb .dram0.bss
+    │   ├── i2c                                                                                   108   0.06%  - 
+    │   │   └── i2c_esp32.c                                                                       108   0.06%  - 
+    │   │       ├── __devstate_dts_ord_40                                                           2   0.00%  0x3fc91bc4 device_states
+    │   │       ├── __devstate_dts_ord_93                                                           2   0.00%  0x3fc91bc6 device_states
+    │   │       ├── i2c_esp32_data_0                                                               52   0.03%  0x3fc8fce0 .dram0.data
+    │   │       └── i2c_esp32_data_1                                                               52   0.03%  0x3fc8fcac .dram0.data
+    │   ├── interrupt_controller                                                                   13   0.01%  - 
+    │   │   └── intc_esp32.c                                                                       13   0.01%  - 
+    │   │       ├── non_iram_int_disabled                                                           4   0.00%  0x3fc9d5cc .dram0.bss
+    │   │       ├── non_iram_int_disabled_flag                                                      1   0.00%  0x3fc9efd9 .dram0.bss
+    │   │       ├── non_iram_int_mask                                                               4   0.00%  0x3fc9d5d0 .dram0.bss
+    │   │       └── vector_desc_head                                                                4   0.00%  0x3fc9d5d4 .dram0.bss
+    │   ├── mipi_dbi                                                                               26   0.02%  - 
+    │   │   └── mipi_dbi_spi.c                                                                     26   0.02%  - 
+    │   │       ├── __devstate_dts_ord_24                                                           2   0.00%  0x3fc91bba device_states
+    │   │       └── mipi_dbi_spi_data_0                                                            24   0.01%  0x3fc9d504 .dram0.bss
+    │   ├── regulator                                                                              26   0.02%  - 
+    │   │   └── regulator_fixed.c                                                                  26   0.02%  - 
+    │   │       ├── __devstate_dts_ord_9                                                            2   0.00%  0x3fc91bc8 device_states
+    │   │       └── data0                                                                          24   0.01%  0x3fc9d5f0 .dram0.bss
+    │   ├── serial                                                                                104   0.06%  - 
+    │   │   ├── serial_esp32_usb.c                                                                 30   0.02%  - 
+    │   │   │   ├── __devstate_dts_ord_66                                                           2   0.00%  0x3fc91bca device_states
+    │   │   │   ├── serial_esp32_usb_cfg                                                           20   0.01%  0x3fc91844 .dram0.data
+    │   │   │   └── serial_esp32_usb_data_0                                                         8   0.00%  0x3fc98340 .dram0.bss
+    │   │   └── uart_esp32.c                                                                       74   0.04%  - 
+    │   │       ├── __devstate_dts_ord_63                                                           2   0.00%  0x3fc91bcc device_states
+    │   │       ├── __pinctrl_dev_config__device_dts_ord_63                                         8   0.00%  0x3fc90d8c .dram0.data
+    │   │       ├── __pinctrl_state_pins_0__device_dts_ord_63                                      16   0.01%  0x3fc90d9c .dram0.data
+    │   │       ├── __pinctrl_states__device_dts_ord_63                                             8   0.00%  0x3fc90d94 .dram0.data
+    │   │       ├── uart_esp32_cfg_port_0                                                          28   0.02%  0x3fc91858 .dram0.data
+    │   │       └── uart_esp32_data_0                                                              12   0.01%  0x3fc8fd14 .dram0.data
+    │   ├── spi                                                                                   362   0.22%  - 
+    │   │   └── spi_esp32_spim.c                                                                  362   0.22%  - 
+    │   │       ├── __devstate_dts_ord_23                                                           2   0.00%  0x3fc91bce device_states
+    │   │       └── spi_data_0                                                                    360   0.21%  0x3fc8fa70 .dram0.data
+    │   └── timer                                                                                   4   0.00%  - 
+    │       └── xtensa_sys_timer.c                                                                  4   0.00%  - 
+    │           └── last_count                                                                      4   0.00%  0x3fc9d608 .dram0.bss
+    ├── kernel                                                                                  11890   7.09%  - 
+    │   ├── init.c                                                                               7501   4.47%  - 
+    │   │   ├── _kernel                                                                            36   0.02%  0x3fc9d60c .dram0.bss
+    │   │   ├── levels$0                                                                           24   0.01%  0x3fc8fe64 .dram0.data
+    │   │   ├── z_idle_stacks                                                                    1024   0.61%  0x3fc951e0 .dram0.noinit
+    │   │   ├── z_idle_threads                                                                    136   0.08%  0x3fc98348 .dram0.bss
+    │   │   ├── z_interrupt_stacks                                                               2048   1.22%  0x3fc949e0 .dram0.noinit
+    │   │   ├── z_main_stack                                                                     4096   2.44%  0x3fc955e0 .dram0.noinit
+    │   │   ├── z_main_thread                                                                     136   0.08%  0x3fc983d0 .dram0.bss
+    │   │   └── z_sys_post_kernel                                                                   1   0.00%  0x3fc9efdc .dram0.bss
+    │   ├── mempool.c                                                                            4200   2.50%  - 
+    │   │   ├── _system_heap                                                                       20   0.01%  0x3fc91c80 k_heap_area
+    │   │   └── kheap__system_heap                                                               4180   2.49%  0x3fc965e0 .dram0.noinit
+    │   ├── sched.c                                                                               136   0.08%  - 
+    │   │   └── _thread_dummy                                                                     136   0.08%  0x3fc98458 .dram0.bss
+    │   ├── timeout.c                                                                              20   0.01%  - 
+    │   │   ├── announce_remaining                                                                  4   0.00%  0x3fc9d634 .dram0.bss
+    │   │   ├── curr_tick                                                                           8   0.00%  0x3fc984f8 .dram0.bss
+    │   │   └── timeout_list                                                                        8   0.00%  0x3fc8fd24 .dram0.data
+    │   └── timeslicing.c                                                                          33   0.02%  - 
+    │       ├── slice_expired                                                                       1   0.00%  0x3fc9efdd .dram0.bss
+    │       ├── slice_max_prio                                                                      4   0.00%  0x3fc9d630 .dram0.bss
+    │       ├── slice_ticks                                                                         4   0.00%  0x3fc8fd20 .dram0.data
+    │       └── slice_timeouts                                                                     24   0.01%  0x3fc984e0 .dram0.bss
+    ├── lib                                                                                        36   0.02%  - 
+    │   ├── libc                                                                                   32   0.02%  - 
+    │   │   ├── common                                                                             12   0.01%  - 
+    │   │   │   └── source                                                                         12   0.01%  - 
+    │   │   │       └── stdlib                                                                     12   0.01%  - 
+    │   │   │           └── malloc.c                                                               12   0.01%  - 
+    │   │   │               └── z_malloc_heap                                                      12   0.01%  0x3fc9d5c0 .dram0.bss
+    │   │   └── picolibc                                                                           20   0.01%  - 
+    │   │       └── stdio.c                                                                        20   0.01%  - 
+    │   │           ├── __stdout                                                                   16   0.01%  0x3fc8fc7c .dram0.data
+    │   │           └── _stdout_hook                                                                4   0.00%  0x3fc9d5bc .dram0.bss
+    │   └── os                                                                                      4   0.00%  - 
+    │       └── printk.c                                                                            4   0.00%  - 
+    │           └── _char_out                                                                       4   0.00%  0x3fc8fbd8 .dram0.data
+    ├── soc                                                                                        52   0.03%  - 
+    │   └── espressif                                                                              52   0.03%  - 
+    │       └── common                                                                             52   0.03%  - 
+    │           └── loader.c                                                                       52   0.03%  - 
+    │               ├── bootloader_image_hdr                                                       24   0.01%  0x3fc9d4ac .dram0.bss
+    │               ├── libc_heap_size                                                              4   0.00%  0x3fc8ff24 .dram0.data
+    │               └── map                                                                        24   0.01%  0x3fc8fbdc .dram0.data
+    └── subsys                                                                                   3595   2.14%  - 
+        └── logging                                                                              3595   2.14%  - 
+            ├── backends                                                                           97   0.06%  - 
+            │   └── log_backend_uart.c                                                             97   0.06%  - 
+            │       ├── backend_cb_log_backend_uart                                                 8   0.00%  0x3fc8fbf8 .dram0.data
+            │       ├── lbu_buffer                                                                  1   0.00%  0x3fc9efc6 .dram0.bss
+            │       ├── lbu_cb_ctx                                                                  8   0.00%  0x3fc8fea0 .dram0.data
+            │       ├── lbu_data                                                                   24   0.01%  0x3fc9d4e0 .dram0.bss
+            │       ├── lbu_output                                                                 16   0.01%  0x3fc8fea8 .dram0.data
+            │       ├── lbu_output_control_block                                                   12   0.01%  0x3fc9d4f8 .dram0.bss
+            │       └── log_backend_uart_api                                                       28   0.02%  0x3fc8feb8 .dram0.data
+            ├── log_core.c                                                                       3410   2.03%  - 
+            │   ├── backend_attached                                                                1   0.00%  0x3fc9efc4 .dram0.bss
+            │   ├── buf32                                                                        2048   1.22%  0x3fc97780 .dram0.bss
+            │   ├── buffered_cnt                                                                    4   0.00%  0x3fc9d4d0 .dram0.bss
+            │   ├── curr_log_buffer                                                                 4   0.00%  0x3fc9d4c4 .dram0.bss
+            │   ├── dropped_cnt                                                                     4   0.00%  0x3fc9d4cc .dram0.bss
+            │   ├── format_table                                                                   16   0.01%  0x3fc8fe90 .dram0.data
+            │   ├── initialized                                                                     4   0.00%  0x3fc9d4d4 .dram0.bss
+            │   ├── last_failure_report                                                             8   0.00%  0x3fc98300 .dram0.bss
+            │   ├── log_buffer                                                                     56   0.03%  0x3fc91bd0 log_mpsc_pbuf_area
+            │   ├── log_msg_ptr                                                                     4   0.00%  0x3fc91c08 log_msg_ptr_area
+            │   ├── log_process_thread_sem                                                         16   0.01%  0x3fc91cd0 k_sem_area
+            │   ├── log_process_thread_timer                                                       56   0.03%  0x3fc98308 .dram0.bss
+            │   ├── logging_stack                                                                1024   0.61%  0x3fc945e0 .dram0.noinit
+            │   ├── logging_thread                                                                136   0.08%  0x3fc98278 .dram0.bss
+            │   ├── mpsc_config                                                                    20   0.01%  0x3fc8fe7c .dram0.data
+            │   ├── panic_mode                                                                      1   0.00%  0x3fc9efc5 .dram0.bss
+            │   ├── proc_tid                                                                        4   0.00%  0x3fc9d4c8 .dram0.bss
+            │   └── timestamp_func                                                                  4   0.00%  0x3fc8fbf4 .dram0.data
+            └── log_output.c                                                                       88   0.05%  - 
+                ├── colors                                                                         20   0.01%  0x3fc8fed4 .dram0.data
+                ├── freq                                                                            4   0.00%  0x3fc9d4dc .dram0.bss
+                ├── postfix$0                                                                      28   0.02%  0x3fc8fefc .dram0.data
+                ├── prefix$1                                                                       12   0.01%  0x3fc8ff18 .dram0.data
+                ├── severity                                                                       20   0.01%  0x3fc8fee8 .dram0.data
+                └── timestamp_div                                                                   4   0.00%  0x3fc9d4d8 .dram0.bss
+==========================================================================================================================================
+                                                                                               167700

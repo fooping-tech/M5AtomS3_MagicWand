@@ -1,0 +1,25 @@
+/*
+ * AtomS3 (not AtomS3R) application overlay.
+ * The board file declares the MPU6886 at i2c0/0x68 (SDA G38, SCL G39) with
+ * compatible "invensense,mpu6050"; use the dedicated MPU6886 driver instead.
+ * SPDX-License-Identifier: MIT
+ */
+&mpu6886 {
+	compatible = "invensense,mpu6886";
+	accel-fs = <2>;      /* original BMI270 config: +-2 g   */
+	gyro-fs = <2000>;    /* original BMI270 config: +-2000 dps */
+	odr-hz = <100>;
+	gyro-dlpf = <4>;     /* 20 Hz */
+	accel-dlpf = <4>;    /* 21.2 Hz */
+	/*
+	 * Sensor -> wand frame. Wand pose: screen up, USB-C toward the user,
+	 * pointing forward. Measured on the device (2026-12-08): raw MPU6886
+	 * +X = right, +Y = forward (away from the USB-C connector), +Z = up,
+	 * which is already the frame the canvas expects (tip up -> roll > 0 ->
+	 * upper part of the image, tip left -> heading > 0 -> left part), so no
+	 * remapping is needed. The LCD is rotated in software instead
+	 * (CONFIG_APP_DISPLAY_ROTATE_180).
+	 */
+	axis-order = <0 1 2>;
+	axis-invert = <0 0 0>;
+};
