@@ -1,0 +1,12 @@
+title: M5AtomS3 Magic Wand
+description: M5Stack ATOMS3 と Zephyr RTOS で動く「魔法の杖」。空中に描いた形をマイコン上の CNN が約 2 ms で判定。
+lang: ja_JP
+url: https://fooping-tech.github.io
+baseurl: /M5AtomS3_MagicWand
+twitter:
+  card: summary_large_image
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /img/og.jpg
